@@ -5,7 +5,7 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/aviraltrip/OS-Engine-Mini-Project/internal/ports"
+	"os-engine/internal/ports"
 )
 
 type Locker struct {

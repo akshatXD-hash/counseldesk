@@ -1,3 +1,3 @@
-module github.com/aviraltrip/OS-Engine-Mini-Project
+module os-engine
 
-go 1.24
+go 1.22

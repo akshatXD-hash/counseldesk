@@ -288,3 +288,96 @@ func TestFailedUpgradeKeepsOldSeat(t *testing.T) {
 		t.Fatalf("seat A counts modified on failed upgrade")
 	}
 }
+
+func TestRepeatedRequestsAreIdempotent(t *testing.T) {
+	store := fakes.NewStore(map[ports.PoolID]int{"CS": 10})
+	store.AddStudent("S1", 1, "CS")
+	eng := New(DefaultConfig(), fakes.NewPlanner(store), store)
+
+	ctx := context.Background()
+	var wg sync.WaitGroup
+	results := make([]ports.Result, 50)
+	for i := 0; i < 50; i++ {
+		wg.Add(1)
+		go func(idx int) {
+			defer wg.Done()
+			res, err := eng.Allocate(ctx, 1, "S1", "CS")
+			if err != nil {
+				t.Errorf("allocate error: %v", err)
+			}
+			results[idx] = res
+		}(i)
+	}
+	wg.Wait()
+
+	if calls := store.Calls(); calls != 1 {
+		t.Fatalf("store calls = %d, want 1", calls)
+	}
+	for _, r := range results {
+		if r.Outcome != ports.Allotted || r.PoolID != "CS" {
+			t.Fatalf("unexpected result: %v", r)
+		}
+	}
+
+	for i := 0; i < 3; i++ {
+		err := eng.Release(ctx, ports.SeatRequest{
+			StudentID: "S1",
+			Round:     1,
+			PoolID:    "CS",
+		})
+		if err != nil {
+			t.Fatalf("release error: %v", err)
+		}
+	}
+
+	if store.Holding("S1") != "" {
+		t.Fatalf("seat should be released, still holding %s", store.Holding("S1"))
+	}
+	if store.Free("CS") != 10 {
+		t.Fatalf("free count = %d, want 10", store.Free("CS"))
+	}
+}
+
+func TestRetriesThenLogsFailure(t *testing.T) {
+	store := fakes.NewStore(map[ports.PoolID]int{"CS": 10})
+	store.AddStudent("S1", 1, "CS")
+	store.AddStudent("S2", 2, "CS")
+	store.AddStudent("S3", 3, "CS")
+
+	store.Inject("S1", 2)
+	store.Inject("S2", -1)
+
+	cfg := DefaultConfig()
+	cfg.Attempts = 3
+	cfg.Backoff = 5 * time.Millisecond
+	eng := New(cfg, fakes.NewPlanner(store), store)
+
+	round, err := eng.StartRound(1)
+	if err != nil {
+		t.Fatalf("start round: %v", err)
+	}
+	round.Wait()
+
+	res := round.Results(0, 10)
+	if len(res) != 3 {
+		t.Fatalf("got %d results, want 3", len(res))
+	}
+
+	if res[0].StudentID != "S1" || res[0].Outcome != ports.Allotted {
+		t.Fatalf("S1 should be allotted on 3rd try, got %v", res[0])
+	}
+	if res[1].StudentID != "S2" || res[1].Outcome != ports.Failed {
+		t.Fatalf("S2 should fail, got %v", res[1])
+	}
+	if res[2].StudentID != "S3" || res[2].Outcome != ports.Allotted {
+		t.Fatalf("S3 should succeed without being blocked, got %v", res[2])
+	}
+
+	failures := eng.Failures()
+	if len(failures) != 1 {
+		t.Fatalf("failures count = %d, want 1", len(failures))
+	}
+	if failures[0].StudentID != "S2" || failures[0].Attempts != 3 {
+		t.Fatalf("unexpected failure record: %v", failures[0])
+	}
+}

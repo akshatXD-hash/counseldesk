@@ -505,3 +505,52 @@ func TestRoundRules(t *testing.T) {
 		t.Fatalf("round 2 state = %s, want Completed", r2.Status().State)
 	}
 }
+
+func TestTenThousandStudents(t *testing.T) {
+	if testing.Short() {
+		t.Skip("skipping scale test in short mode")
+	}
+
+	store := fakes.NewStore(map[ports.PoolID]int{
+		"CS": 3000,
+		"EE": 3000,
+		"ME": 3000,
+		"CE": 2000,
+	})
+	store.AddStudents(10000, 123)
+
+	planner := fakes.NewPlanner(store)
+	cfg := DefaultConfig()
+	cfg.Workers = 16
+	cfg.QueueSize = 256
+	cfg.RoundTimeout = 2 * time.Minute
+	eng := New(cfg, planner, store)
+
+	round, err := eng.StartRound(1)
+	if err != nil {
+		t.Fatalf("start round: %v", err)
+	}
+	round.Wait()
+
+	st := round.Status()
+	if st.State != Completed {
+		t.Fatalf("round state = %s, want %s (err: %s)", st.State, Completed, st.Error)
+	}
+	if st.Processed != 10000 {
+		t.Fatalf("processed = %d, want 10000", st.Processed)
+	}
+
+	order := store.Order()
+	if len(order) != 10000 {
+		t.Fatalf("committed count = %d, want 10000", len(order))
+	}
+	for i := 1; i < len(order); i++ {
+		if order[i] < order[i-1] {
+			t.Fatalf("store committed out of rank order at %d: %s after %s", i, order[i], order[i-1])
+		}
+	}
+
+	if oversold := store.Oversold(); len(oversold) > 0 {
+		t.Fatalf("oversold pools: %v", oversold)
+	}
+}

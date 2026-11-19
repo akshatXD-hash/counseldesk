@@ -3,35 +3,61 @@ package main
 import (
 	"context"
 	"errors"
-	"log/slog"
+	"fmt"
 	"net/http"
 	"os"
 	"os/signal"
+	"syscall"
 	"time"
 
-	"github.com/aviraltrip/OS-Engine-Mini-Project/internal/api"
+	"os-engine/internal/api"
+	"os-engine/internal/engine"
+	"os-engine/internal/fakes"
+	"os-engine/internal/ports"
 )
 
 func main() {
-	addr := ":8080"
-	if p := os.Getenv("PORT"); p != "" {
-		addr = ":" + p
+	store := fakes.NewStore(map[ports.PoolID]int{
+		"CS": 80,
+		"EE": 80,
+		"ME": 80,
+		"CE": 60,
+	})
+	store.AddStudents(250, 42)
+
+	planner := fakes.NewPlanner(store)
+	eng := engine.New(engine.DefaultConfig(), planner, store)
+
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
 	}
-	srv := &http.Server{Addr: addr, Handler: api.Router()}
+	addr := ":" + port
+
+	srv := &http.Server{
+		Addr:    addr,
+		Handler: api.Router(eng),
+	}
 
 	go func() {
-		slog.Info("listening", "addr", addr)
-		if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
-			slog.Error("server failed", "err", err)
+		fmt.Printf("E2 server listening on %s\n", addr)
+		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			fmt.Fprintf(os.Stderr, "server error: %v\n", err)
 			os.Exit(1)
 		}
 	}()
 
-	stop, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
-	defer cancel()
-	<-stop.Done()
+	sig := make(chan os.Signal, 1)
+	signal.Notify(sig, os.Interrupt, syscall.SIGTERM)
+	<-sig
 
-	ctx, done := context.WithTimeout(context.Background(), 5*time.Second)
-	defer done()
-	srv.Shutdown(ctx)
+	fmt.Println("\nShutting down E2 server gracefully...")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	if err := srv.Shutdown(ctx); err != nil {
+		fmt.Fprintf(os.Stderr, "shutdown error: %v\n", err)
+		os.Exit(1)
+	}
+	fmt.Println("Server stopped")
 }

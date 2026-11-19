@@ -1,13 +1,11 @@
-.PHONY: run test race vet
+.PHONY: run demo test
 
 run:
 	go run ./cmd/e2
 
+demo:
+	go run ./cmd/demo
+
 test:
-	go test ./...
-
-race:
-	go test -race ./...
-
-vet:
 	go vet ./...
+	go test -race ./...

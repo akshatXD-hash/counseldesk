@@ -376,3 +376,45 @@ func (s *Store) Upgrade(ctx context.Context, r ports.UpgradeRequest) (bool, erro
 	}
 	return true, nil
 }
+
+type Planner struct {
+	store  *Store
+	mu     sync.Mutex
+	delays map[string]time.Duration
+}
+
+func NewPlanner(s *Store) *Planner {
+	return &Planner{
+		store:  s,
+		delays: make(map[string]time.Duration),
+	}
+}
+
+func (p *Planner) SetDelay(studentID string, d time.Duration) {
+	p.mu.Lock()
+	p.delays[studentID] = d
+	p.mu.Unlock()
+}
+
+func (p *Planner) RoundJobs(ctx context.Context, round int) ([]ports.Job, error) {
+	return p.store.Jobs(), nil
+}
+
+func (p *Planner) Propose(ctx context.Context, j ports.Job) (ports.PoolID, error) {
+	p.mu.Lock()
+	d := p.delays[j.StudentID]
+	p.mu.Unlock()
+	if d > 0 {
+		select {
+		case <-time.After(d):
+		case <-ctx.Done():
+			return "", ctx.Err()
+		}
+	}
+	for _, pref := range p.store.Prefs(j.StudentID) {
+		if p.store.Free(pref) > 0 {
+			return pref, nil
+		}
+	}
+	return "", nil
+}

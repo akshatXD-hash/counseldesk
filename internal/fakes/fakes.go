@@ -226,3 +226,153 @@ func (s *Store) Jobs() []ports.Job {
 	})
 	return list
 }
+
+func (s *Store) ProcessStudent(ctx context.Context, r ports.Request) (ports.Result, error) {
+	s.calls.Add(1)
+	if s.Latency > 0 {
+		select {
+		case <-time.After(s.Latency):
+		case <-ctx.Done():
+			return ports.Result{}, ctx.Err()
+		}
+	}
+	if err := s.checkInjected(r.StudentID); err != nil {
+		return ports.Result{}, err
+	}
+
+	if !s.Racy {
+		s.tx.Lock()
+		defer s.tx.Unlock()
+	}
+
+	key := fmt.Sprintf("%s:%d", r.StudentID, r.Round)
+	s.mu.Lock()
+	if prev, ok := s.results[key]; ok {
+		s.mu.Unlock()
+		return prev, nil
+	}
+	st, ok := s.students[r.StudentID]
+	if !ok {
+		s.mu.Unlock()
+		return ports.Result{}, errors.New("unknown student")
+	}
+	if s.Strict {
+		if last, exists := s.lastRank[r.Round]; exists && st.rank <= last {
+			s.mu.Unlock()
+			return ports.Result{}, ports.ErrRankOrder
+		}
+	}
+	s.mu.Unlock()
+
+	var allottedPool ports.PoolID
+	if r.ProposedPool != "" {
+		s.mu.Lock()
+		p := s.pools[r.ProposedPool]
+		s.mu.Unlock()
+		if p == nil || !p.take(s.Racy) {
+			return ports.Result{}, ports.ErrStale
+		}
+		allottedPool = r.ProposedPool
+	} else {
+		for _, pref := range st.prefs {
+			s.mu.Lock()
+			p := s.pools[pref]
+			s.mu.Unlock()
+			if p != nil && p.take(s.Racy) {
+				allottedPool = pref
+				break
+			}
+		}
+	}
+
+	res := ports.Result{
+		StudentID: r.StudentID,
+		Outcome:   ports.Unallocated,
+	}
+	if allottedPool != "" {
+		res.Outcome = ports.Allotted
+		res.PoolID = allottedPool
+	}
+
+	s.mu.Lock()
+	s.results[key] = res
+	if allottedPool != "" {
+		s.holdings[r.StudentID] = allottedPool
+	}
+	if s.Strict {
+		s.lastRank[r.Round] = st.rank
+	}
+	s.order = append(s.order, r.StudentID)
+	s.mu.Unlock()
+
+	return res, nil
+}
+
+func (s *Store) Release(ctx context.Context, r ports.SeatRequest) error {
+	s.calls.Add(1)
+	if s.Latency > 0 {
+		select {
+		case <-time.After(s.Latency):
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}
+
+	if !s.Racy {
+		s.tx.Lock()
+		defer s.tx.Unlock()
+	}
+
+	s.mu.Lock()
+	held, ok := s.holdings[r.StudentID]
+	if ok && held == r.PoolID {
+		delete(s.holdings, r.StudentID)
+		p := s.pools[r.PoolID]
+		s.mu.Unlock()
+		if p != nil {
+			p.give()
+		}
+	} else {
+		s.mu.Unlock()
+	}
+	return nil
+}
+
+func (s *Store) Upgrade(ctx context.Context, r ports.UpgradeRequest) (bool, error) {
+	s.calls.Add(1)
+	if s.Latency > 0 {
+		select {
+		case <-time.After(s.Latency):
+		case <-ctx.Done():
+			return false, ctx.Err()
+		}
+	}
+
+	if !s.Racy {
+		s.tx.Lock()
+		defer s.tx.Unlock()
+	}
+
+	s.mu.Lock()
+	held, ok := s.holdings[r.StudentID]
+	if !ok || held != r.OldPool {
+		s.mu.Unlock()
+		return false, nil
+	}
+	newP := s.pools[r.NewPool]
+	oldP := s.pools[r.OldPool]
+	s.mu.Unlock()
+
+	if newP == nil || !newP.take(s.Racy) {
+		return false, nil
+	}
+
+	s.mu.Lock()
+	s.holdings[r.StudentID] = r.NewPool
+	s.mu.Unlock()
+
+	if oldP != nil {
+		oldP.give()
+	}
+	return true, nil
+}

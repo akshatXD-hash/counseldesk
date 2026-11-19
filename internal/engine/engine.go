@@ -134,3 +134,30 @@ func retryable(err error) bool {
 		errors.Is(err, ports.ErrRankOrder) ||
 		errors.Is(err, context.DeadlineExceeded)
 }
+
+func (e *Engine) Release(ctx context.Context, r ports.SeatRequest) error {
+	key := fmt.Sprintf("%s:%d:release", r.StudentID, r.Round)
+	r.RequestID = "e2-" + key
+	_, _, err := e.moves.Do(ctx, key, func() (bool, error) {
+		_, err := e.withLocks(ctx, []ports.PoolID{r.PoolID}, func(ctx context.Context) error {
+			return e.store.Release(ctx, r)
+		})
+		return err == nil, err
+	})
+	return err
+}
+
+func (e *Engine) Upgrade(ctx context.Context, r ports.UpgradeRequest) (bool, error) {
+	key := fmt.Sprintf("%s:%d:upgrade", r.StudentID, r.Round)
+	r.RequestID = "e2-" + key
+	ok, _, err := e.moves.Do(ctx, key, func() (bool, error) {
+		var upgraded bool
+		_, err := e.withLocks(ctx, []ports.PoolID{r.OldPool, r.NewPool}, func(ctx context.Context) error {
+			var uerr error
+			upgraded, uerr = e.store.Upgrade(ctx, r)
+			return uerr
+		})
+		return upgraded, err
+	})
+	return ok, err
+}

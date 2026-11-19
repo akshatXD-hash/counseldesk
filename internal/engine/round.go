@@ -135,3 +135,107 @@ func (e *Engine) StartRound(n int) (*Round, error) {
 	}()
 	return r, nil
 }
+
+func (e *Engine) propose(ctx context.Context, j ports.Job) ports.PoolID {
+	var pool ports.PoolID
+	_, err := retry.Do(ctx, e.cfg.Attempts, e.cfg.Backoff, retryable, func() error {
+		ctx, cancel := context.WithTimeout(ctx, e.cfg.JobTimeout)
+		defer cancel()
+		var err error
+		pool, err = e.planner.Propose(ctx, j)
+		return err
+	})
+	if err != nil {
+		return ""
+	}
+	return pool
+}
+
+func (e *Engine) run(ctx context.Context, r *Round, n int) {
+	jobs, err := e.planner.RoundJobs(ctx, n)
+	if err != nil {
+		r.finish(Failed, err)
+		return
+	}
+	sort.SliceStable(jobs, func(i, j int) bool { return jobs[i].Rank < jobs[j].Rank })
+
+	queue := make(chan item, e.cfg.QueueSize)
+	ready := make(chan item, e.cfg.QueueSize)
+	r.mu.Lock()
+	r.st.Total = len(jobs)
+	r.queue = queue
+	r.mu.Unlock()
+
+	go func() {
+		defer close(queue)
+		for i, j := range jobs {
+			select {
+			case queue <- item{idx: i, job: j}:
+			case <-ctx.Done():
+				return
+			}
+		}
+	}()
+
+	var wg sync.WaitGroup
+	for w := 0; w < e.cfg.Workers; w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for it := range queue {
+				it.pool = e.propose(ctx, it.job)
+				select {
+				case ready <- it:
+				case <-ctx.Done():
+					return
+				}
+			}
+		}()
+	}
+	go func() { wg.Wait(); close(ready) }()
+
+	pending := make(map[int]item)
+	next := 0
+loop:
+	for it := range ready {
+		pending[it.idx] = it
+		for {
+			p, ok := pending[next]
+			if !ok {
+				break
+			}
+			delete(pending, next)
+			if !e.commit(ctx, r, p) {
+				break loop
+			}
+			next++
+		}
+	}
+
+	switch {
+	case next == len(jobs):
+		r.finish(Completed, nil)
+	case errors.Is(ctx.Err(), context.DeadlineExceeded):
+		r.finish(Failed, errors.New("round timed out"))
+	default:
+		r.finish(Cancelled, nil)
+	}
+}
+
+func (e *Engine) commit(ctx context.Context, r *Round, it item) bool {
+	res, tries, err := e.allocate(ctx, r.number, it.job.StudentID, it.pool)
+	if err != nil {
+		if ctx.Err() != nil {
+			return false
+		}
+		res = ports.Result{StudentID: it.job.StudentID, Outcome: ports.Failed}
+		e.logFailure(Failure{
+			StudentID: it.job.StudentID,
+			Round:     r.number,
+			Attempts:  tries,
+			Error:     err.Error(),
+		})
+	}
+	r.record(res)
+	return true
+}

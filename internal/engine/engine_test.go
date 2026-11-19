@@ -15,6 +15,7 @@ import (
 
 type instrumentedPlanner struct {
 	*fakes.Planner
+	orderMu      sync.Mutex
 	proposeOrder []string
 	active       int64
 	maxActive    int64
@@ -42,7 +43,9 @@ func (p *instrumentedPlanner) Propose(ctx context.Context, j ports.Job) (ports.P
 
 	res, err := p.Planner.Propose(ctx, j)
 	if err == nil {
+		p.orderMu.Lock()
 		p.proposeOrder = append(p.proposeOrder, j.StudentID)
+		p.orderMu.Unlock()
 	}
 	return res, err
 }
@@ -90,9 +93,13 @@ func TestRoundCommitsInRankOrder(t *testing.T) {
 		}
 	}
 
+	planner.orderMu.Lock()
+	proposeOrder := append([]string(nil), planner.proposeOrder...)
+	planner.orderMu.Unlock()
+
 	outOfOrderFinishers := 0
-	for i := 1; i < len(planner.proposeOrder); i++ {
-		if planner.proposeOrder[i] < planner.proposeOrder[i-1] {
+	for i := 1; i < len(proposeOrder); i++ {
+		if proposeOrder[i] < proposeOrder[i-1] {
 			outOfOrderFinishers++
 		}
 	}

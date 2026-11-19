@@ -2,6 +2,7 @@ package engine
 
 import (
 	"context"
+	"errors"
 	"math/rand"
 	"sync"
 	"sync/atomic"
@@ -379,5 +380,128 @@ func TestRetriesThenLogsFailure(t *testing.T) {
 	}
 	if failures[0].StudentID != "S2" || failures[0].Attempts != 3 {
 		t.Fatalf("unexpected failure record: %v", failures[0])
+	}
+}
+
+func TestCancelThenRestartResumes(t *testing.T) {
+	store := fakes.NewStore(map[ports.PoolID]int{"CS": 50})
+	store.AddStudents(20, 7)
+
+	basePlanner := fakes.NewPlanner(store)
+	for _, j := range store.Jobs() {
+		basePlanner.SetDelay(j.StudentID, 10*time.Millisecond)
+	}
+
+	cfg := DefaultConfig()
+	cfg.Workers = 2
+	cfg.QueueSize = 4
+	eng := New(cfg, basePlanner, store)
+
+	r1, err := eng.StartRound(1)
+	if err != nil {
+		t.Fatalf("start r1: %v", err)
+	}
+
+	time.Sleep(30 * time.Millisecond)
+	r1.Cancel()
+	r1.Wait()
+
+	st1 := r1.Status()
+	if st1.State != Cancelled {
+		t.Fatalf("expected r1 Cancelled, got %s", st1.State)
+	}
+	callsAfterR1 := store.Calls()
+
+	r2, err := eng.StartRound(1)
+	if err != nil {
+		t.Fatalf("restart round 1: %v", err)
+	}
+	r2.Wait()
+
+	st2 := r2.Status()
+	if st2.State != Completed || st2.Processed != 20 {
+		t.Fatalf("expected r2 Completed with 20 processed, got state=%s processed=%d", st2.State, st2.Processed)
+	}
+
+	totalCalls := store.Calls()
+	if totalCalls != 20 {
+		t.Fatalf("total store calls = %d, want 20 (had %d before resume)", totalCalls, callsAfterR1)
+	}
+}
+
+func TestRoundTimeout(t *testing.T) {
+	store := fakes.NewStore(map[ports.PoolID]int{"CS": 10})
+	store.AddStudents(5, 1)
+
+	basePlanner := fakes.NewPlanner(store)
+	block := make(chan struct{})
+	defer close(block)
+	planner := &instrumentedPlanner{
+		Planner: basePlanner,
+		block:   block,
+	}
+
+	cfg := DefaultConfig()
+	cfg.RoundTimeout = 30 * time.Millisecond
+	eng := New(cfg, planner, store)
+
+	r, err := eng.StartRound(1)
+	if err != nil {
+		t.Fatalf("start round: %v", err)
+	}
+	r.Wait()
+
+	st := r.Status()
+	if st.State != Failed || st.Error != "round timed out" {
+		t.Fatalf("expected Failed with 'round timed out', got state=%s error=%q", st.State, st.Error)
+	}
+}
+
+func TestRoundRules(t *testing.T) {
+	store := fakes.NewStore(map[ports.PoolID]int{"CS": 10})
+	store.AddStudents(5, 1)
+
+	basePlanner := fakes.NewPlanner(store)
+	block := make(chan struct{})
+	planner := &instrumentedPlanner{
+		Planner: basePlanner,
+		block:   block,
+	}
+
+	eng := New(DefaultConfig(), planner, store)
+
+	if _, err := eng.StartRound(0); !errors.Is(err, ErrBadRound) {
+		t.Fatalf("round 0: want ErrBadRound, got %v", err)
+	}
+	if _, err := eng.StartRound(4); !errors.Is(err, ErrBadRound) {
+		t.Fatalf("round 4: want ErrBadRound, got %v", err)
+	}
+	if _, err := eng.StartRound(2); !errors.Is(err, ErrOutOfOrder) {
+		t.Fatalf("round 2 before round 1: want ErrOutOfOrder, got %v", err)
+	}
+
+	r1, err := eng.StartRound(1)
+	if err != nil {
+		t.Fatalf("start round 1: %v", err)
+	}
+
+	if _, err := eng.StartRound(1); !errors.Is(err, ErrBusy) {
+		t.Fatalf("start while running: want ErrBusy, got %v", err)
+	}
+
+	close(block)
+	r1.Wait()
+
+	if _, err := eng.StartRound(1); !errors.Is(err, ErrAlreadyDone) {
+		t.Fatalf("restart completed round 1: want ErrAlreadyDone, got %v", err)
+	}
+
+	r2, err := eng.StartRound(2)
+	if err != nil {
+		t.Fatalf("start round 2 after round 1 completed: %v", err)
+	}
+	r2.Wait()
+	if r2.Status().State != Completed {
+		t.Fatalf("round 2 state = %s, want Completed", r2.Status().State)
 	}
 }

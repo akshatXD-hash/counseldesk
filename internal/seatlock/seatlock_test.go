@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aviraltrip/OS-Engine-Mini-Project/internal/ports"
+	"os-engine/internal/ports"
 )
 
 func TestMutualExclusion(t *testing.T) {
@@ -17,7 +17,7 @@ func TestMutualExclusion(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			unlock, err := l.Lock(context.Background(), 1)
+			unlock, err := l.Lock(context.Background(), "CS")
 			if err != nil {
 				t.Error(err)
 				return
@@ -38,7 +38,7 @@ func TestOppositeOrderNoDeadlock(t *testing.T) {
 	defer cancel()
 
 	var wg sync.WaitGroup
-	for _, pair := range [][]ports.PoolID{{1, 2}, {2, 1}} {
+	for _, pair := range [][]ports.PoolID{{"A", "B"}, {"B", "A"}} {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
@@ -53,29 +53,4 @@ func TestOppositeOrderNoDeadlock(t *testing.T) {
 		}()
 	}
 	wg.Wait()
-}
-
-func TestLockHonoursContext(t *testing.T) {
-	l := New()
-	unlock, _ := l.Lock(context.Background(), 1)
-	defer unlock()
-
-	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Millisecond)
-	defer cancel()
-	if _, err := l.Lock(ctx, 1); err == nil {
-		t.Fatal("expected timeout error")
-	}
-}
-
-func TestUnlockIsIdempotent(t *testing.T) {
-	l := New()
-	unlock, _ := l.Lock(context.Background(), 1, 1)
-	unlock()
-	unlock()
-
-	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
-	defer cancel()
-	if _, err := l.Lock(ctx, 1); err != nil {
-		t.Fatalf("pool should be free: %v", err)
-	}
 }

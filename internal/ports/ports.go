@@ -1,8 +1,11 @@
 package ports
 
-import "context"
+import (
+	"context"
+	"errors"
+)
 
-type PoolID int64
+type PoolID string
 
 type Outcome string
 
@@ -15,20 +18,26 @@ const (
 type Job struct {
 	Rank      int
 	StudentID string
-	PoolIDs   []PoolID
 }
 
 type Result struct {
-	StudentID string
-	Outcome   Outcome
-	PoolID    PoolID
+	StudentID string  `json:"studentId"`
+	Outcome   Outcome `json:"outcome"`
+	PoolID    PoolID  `json:"poolId,omitempty"`
+}
+
+type Request struct {
+	StudentID    string
+	Round        int
+	RequestID    string
+	ProposedPool PoolID
 }
 
 type SeatRequest struct {
 	StudentID string
 	Round     int
 	PoolID    PoolID
-	IdemKey   string
+	RequestID string
 }
 
 type UpgradeRequest struct {
@@ -36,16 +45,22 @@ type UpgradeRequest struct {
 	Round     int
 	OldPool   PoolID
 	NewPool   PoolID
-	IdemKey   string
+	RequestID string
 }
 
-type JobProvider interface {
+var (
+	ErrRankOrder = errors.New("RANK_ORDER_REQUIRED")
+	ErrStale     = errors.New("STALE_DECISION")
+	ErrTransient = errors.New("TRANSIENT_FAILURE")
+)
+
+type Planner interface {
 	RoundJobs(ctx context.Context, round int) ([]Job, error)
+	Propose(ctx context.Context, j Job) (PoolID, error)
 }
 
-type SeatStore interface {
-	Allocate(ctx context.Context, r SeatRequest) (bool, error)
+type Store interface {
+	ProcessStudent(ctx context.Context, r Request) (Result, error)
 	Release(ctx context.Context, r SeatRequest) error
 	Upgrade(ctx context.Context, r UpgradeRequest) (bool, error)
-	RoundResults(ctx context.Context, round int) ([]Result, error)
 }

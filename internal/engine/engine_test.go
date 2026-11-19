@@ -3,6 +3,7 @@ package engine
 import (
 	"context"
 	"math/rand"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -139,5 +140,151 @@ func TestWorkerPoolAndQueueAreBounded(t *testing.T) {
 
 	if st := round.Status(); st.State != Completed {
 		t.Fatalf("round state = %s, want %s", st.State, Completed)
+	}
+}
+
+func TestSeatLockPreventsOverbooking(t *testing.T) {
+	const totalUsers = 500
+	const capacity = 100
+
+	racyStore := fakes.NewStore(map[ports.PoolID]int{"CS": capacity})
+	racyStore.Racy = true
+	racyStore.Strict = false
+	for i := 1; i <= totalUsers; i++ {
+		id := fakes.NewStore(nil)
+		_ = id
+		racyStore.AddStudent(string(rune(i)), i, "CS")
+	}
+
+	var directWg sync.WaitGroup
+	ctx := context.Background()
+	for i := 1; i <= totalUsers; i++ {
+		directWg.Add(1)
+		sid := string(rune(i))
+		go func(id string) {
+			defer directWg.Done()
+			_, _ = racyStore.ProcessStudent(ctx, ports.Request{StudentID: id, Round: 1})
+		}(sid)
+	}
+	directWg.Wait()
+
+	if len(racyStore.Oversold()) == 0 && racyStore.Allotted("CS") <= capacity {
+		t.Fatalf("expected negative control to oversell racy store")
+	}
+
+	e2Store := fakes.NewStore(map[ports.PoolID]int{"CS": capacity})
+	e2Store.Racy = true
+	e2Store.Strict = false
+	for i := 1; i <= totalUsers; i++ {
+		e2Store.AddStudent(string(rune(i)), i, "CS")
+	}
+
+	eng := New(DefaultConfig(), fakes.NewPlanner(e2Store), e2Store)
+	var e2Wg sync.WaitGroup
+	for i := 1; i <= totalUsers; i++ {
+		e2Wg.Add(1)
+		sid := string(rune(i))
+		go func(id string) {
+			defer e2Wg.Done()
+			_, _ = eng.Allocate(ctx, 1, id, "CS")
+		}(sid)
+	}
+	e2Wg.Wait()
+
+	if oversold := e2Store.Oversold(); len(oversold) > 0 {
+		t.Fatalf("e2 allowed oversold pools: %v", oversold)
+	}
+	if all := e2Store.Allotted("CS"); all != capacity {
+		t.Fatalf("allotted = %d, want exactly %d", all, capacity)
+	}
+}
+
+func TestOppositeUpgradesDoNotDeadlock(t *testing.T) {
+	store := fakes.NewStore(map[ports.PoolID]int{"A": 200, "B": 200})
+	for i := 1; i <= 100; i++ {
+		idA := string(rune(1000 + i))
+		store.AddStudent(idA, i, "A")
+		store.Hold(idA, "A")
+
+		idB := string(rune(2000 + i))
+		store.AddStudent(idB, 100+i, "B")
+		store.Hold(idB, "B")
+	}
+
+	eng := New(DefaultConfig(), fakes.NewPlanner(store), store)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	var wg sync.WaitGroup
+	errs := make(chan error, 200)
+
+	for i := 1; i <= 100; i++ {
+		wg.Add(1)
+		idA := string(rune(1000 + i))
+		go func(id string) {
+			defer wg.Done()
+			ok, err := eng.Upgrade(ctx, ports.UpgradeRequest{
+				StudentID: id,
+				Round:     1,
+				OldPool:   "A",
+				NewPool:   "B",
+			})
+			if err != nil || !ok {
+				errs <- err
+			}
+		}(idA)
+
+		wg.Add(1)
+		idB := string(rune(2000 + i))
+		go func(id string) {
+			defer wg.Done()
+			ok, err := eng.Upgrade(ctx, ports.UpgradeRequest{
+				StudentID: id,
+				Round:     1,
+				OldPool:   "B",
+				NewPool:   "A",
+			})
+			if err != nil || !ok {
+				errs <- err
+			}
+		}(idB)
+	}
+
+	wg.Wait()
+	close(errs)
+
+	for err := range errs {
+		t.Fatalf("upgrade error: %v", err)
+	}
+
+	if store.Allotted("A") != 100 || store.Allotted("B") != 100 {
+		t.Fatalf("unexpected pool counts after upgrades: A=%d, B=%d", store.Allotted("A"), store.Allotted("B"))
+	}
+}
+
+func TestFailedUpgradeKeepsOldSeat(t *testing.T) {
+	store := fakes.NewStore(map[ports.PoolID]int{"A": 1, "B": 0})
+	store.AddStudent("S1", 1, "A")
+	store.Hold("S1", "A")
+
+	eng := New(DefaultConfig(), fakes.NewPlanner(store), store)
+	upgraded, err := eng.Upgrade(context.Background(), ports.UpgradeRequest{
+		StudentID: "S1",
+		Round:     1,
+		OldPool:   "A",
+		NewPool:   "B",
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if upgraded {
+		t.Fatalf("expected upgrade to fail due to full pool")
+	}
+
+	if store.Holding("S1") != "A" {
+		t.Fatalf("expected student to keep old seat A, got %s", store.Holding("S1"))
+	}
+	if store.Free("A") != 0 || store.Allotted("A") != 1 {
+		t.Fatalf("seat A counts modified on failed upgrade")
 	}
 }

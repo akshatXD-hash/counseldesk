@@ -79,3 +79,58 @@ func (e *Engine) Failures() []Failure {
 	defer e.mu.Unlock()
 	return append([]Failure(nil), e.failures...)
 }
+
+func (e *Engine) Allocate(ctx context.Context, round int, studentID string, pool ports.PoolID) (ports.Result, error) {
+	res, _, err := e.allocate(ctx, round, studentID, pool)
+	return res, err
+}
+
+func (e *Engine) allocate(ctx context.Context, round int, id string, pool ports.PoolID) (ports.Result, int, error) {
+	key := fmt.Sprintf("%s:%d", id, round)
+	req := ports.Request{StudentID: id, Round: round, RequestID: "e2-" + key, ProposedPool: pool}
+	var pools []ports.PoolID
+	if pool != "" {
+		pools = []ports.PoolID{pool}
+	}
+
+	var tries int
+	res, _, err := e.allocs.Do(ctx, key, func() (ports.Result, error) {
+		var r ports.Result
+		var err error
+		tries, err = e.withLocks(ctx, pools, func(ctx context.Context) error {
+			var perr error
+			r, perr = e.process(ctx, req)
+			return perr
+		})
+		return r, err
+	})
+	return res, tries, err
+}
+
+func (e *Engine) process(ctx context.Context, req ports.Request) (ports.Result, error) {
+	res, err := e.store.ProcessStudent(ctx, req)
+	if errors.Is(err, ports.ErrStale) {
+		req.ProposedPool = ""
+		return e.store.ProcessStudent(ctx, req)
+	}
+	return res, err
+}
+
+func (e *Engine) withLocks(ctx context.Context, pools []ports.PoolID, fn func(context.Context) error) (int, error) {
+	return retry.Do(ctx, e.cfg.Attempts, e.cfg.Backoff, retryable, func() error {
+		ctx, cancel := context.WithTimeout(ctx, e.cfg.JobTimeout)
+		defer cancel()
+		unlock, err := e.locks.Lock(ctx, pools...)
+		if err != nil {
+			return err
+		}
+		defer unlock()
+		return fn(ctx)
+	})
+}
+
+func retryable(err error) bool {
+	return errors.Is(err, ports.ErrTransient) ||
+		errors.Is(err, ports.ErrRankOrder) ||
+		errors.Is(err, context.DeadlineExceeded)
+}

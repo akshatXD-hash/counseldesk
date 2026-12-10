@@ -11,3 +11,6 @@ export { default as RoundResult } from './RoundResult.model.js';
 export { default as AuditEvent } from './AuditEvent.model.js';
 export { default as CounsellingCycle } from './CounsellingCycle.model.js';
 export { default as SeatHolding } from './SeatHolding.model.js';
+export { default as AuthSession } from './AuthSession.model.js';
+export { default as RefreshCredential } from './RefreshCredential.model.js';
+export { default as RateLimit } from './RateLimit.model.js';

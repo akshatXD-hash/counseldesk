@@ -4,9 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "admin:create": "node --env-file-if-exists=.env scripts/create-admin.js",
     "test": "node --test tests/*.test.js",
     "schema:check": "node scripts/check-schema.js",
-    "db:init": "node --env-file=.env scripts/init-db.js",
+    "db:init": "node --env-file-if-exists=.env scripts/init-db.js",
     "seed:students": "node scripts/seed-students.js",
     "seed:colleges": "node scripts/seed-colleges.js",
     "test:integration": "node --env-file=.env --test tests/integration/*.test.js",
@@ -14,6 +16,10 @@
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "mongoose": "^9.0.0"
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "helmet": "^8.3.1",
+    "mongoose": "^9.13.4",
+    "zod": "^4.6.7"
   }
 }

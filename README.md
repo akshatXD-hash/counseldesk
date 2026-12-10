@@ -1,12 +1,13 @@
 # CounselDesk
 
-JavaScript/Mongoose DBMS engine for engineering college seat allocation. The schema
-and E1 transaction services are implemented. E2 workers, E3 optimizations and E4's
-authenticated HTTP APIs and portals are separate integration phases.
+JavaScript/Mongoose DBMS engine for engineering college seat allocation. The schema,
+E1 transaction services and authenticated HTTP API are implemented. The backend
+is ready to configure on Render; E2 worker orchestration, E3 optimizations and the
+frontend portals remain separate integration phases.
 
 ## Setup
 
-Use Node.js 22 or later:
+Use Node.js 24.18.0, pinned in `.node-version`:
 
 ```sh
 npm ci
@@ -27,7 +28,7 @@ Atlas and deletes only that database when finished. It exercises real transactio
 rollback, duplicate requests, rank checks, release, upgrade and three rounds.
 Your database user needs permission to create and drop that temporary database.
 
-Initialization must run with application writers stopped. It adds the 13 model
+Initialization must run with application writers stopped. It adds the 16 model
 collections/indexes and the seat-capacity validator. It backfills SeatHolding
 records from active phase 1 allocations and retires only the old
 `one_held_seat_per_student_year` partial Allocation index. Conflicting holdings
@@ -52,11 +53,14 @@ E3 or E4. Actors must come from trusted sessions, never browser request bodies.
 backend/
   config/          Connection, initialization and database validation
   constants/       Workflow states
-  models/          Thirteen Mongoose schemas
+  models/          Sixteen Mongoose schemas
   services/        E1 transaction and data services
-  controllers/     Reserved for E4 HTTP handlers
-  middlewares/     Reserved for E4 authentication
-  routes/          Reserved for E4 API routes
+  controllers/     HTTP handlers delegating to E1 services
+  middlewares/     Authentication, authorization, rate limits and errors
+  routes/          Public, student, admin and internal API routes
+  validation/      Strict HTTP input schemas
+  app.js           Express application
+  server.js        Startup, readiness and graceful shutdown
   fixtures/        Synthetic schema examples
   seeds/           Official college catalogue and synthetic student generator
   scripts/         Initialization, validation and demo setup
@@ -130,8 +134,9 @@ official branch capacities or reservation rules.
 ## Limits
 
 Mutations are serialized per academic year for correctness. The 10,000-student and
-500-user performance targets have not been measured. Authentication, HTTP routes,
-frontend, allotment letters, backup automation and deployment remain separate.
+500-user performance targets have not been measured. Frontend, allotment letters,
+backup automation and the actual Render deployment remain separate. Password reset,
+self-registration and admin-management screens are not implemented.
 Rank, eligibility and capacities freeze once counselling opens. Later-round rule
 changes require a new RuleSet version. Payments and certificate-review workflows
 remain pending the Gate 0/Gate 1 scope decision.
@@ -140,221 +145,254 @@ remain pending the Gate 0/Gate 1 scope decision.
 - [Schema dictionary](docs/schema.md)
 - [Remaining phases](docs/phases.md)
 
-## Render deployment status
+## Run the HTTP API
 
-**The HTTP API is still to be built.** This repository currently provides Mongoose
-models, JavaScript services and CLI scripts. There is no Express dependency,
-listening server, `start` script or implemented HTTP endpoint. The routes below
-are the proposed E4 API contract, not URLs that work on the current checkout.
-Render hosts the eventual API; the counselling routes are application requirements.
+Copy `backend/.env.example` to ignored `backend/.env`, then set your Atlas URI,
+database name, frontend origin and a random `INTERNAL_API_TOKEN`. Generate the
+worker secret with:
 
-Before deploying, add `backend/app.js` for middleware and routes,
-`backend/server.js` for startup/shutdown, and controllers in the existing
-`backend/controllers/`, `backend/routes/` and `backend/middlewares/` folders.
-Controllers should call the existing `dbms` services. Add the HTTP framework,
-request validation, authentication, authorization, CORS and rate limiting.
-Add a backend `start` script running `node server.js`, plus a root `start` script
-delegating to `npm run start --workspace backend`.
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
+```
 
-### Render service settings
+With application writers stopped, initialize the database and provision an admin:
 
-Use these settings **after implementing the server and start scripts**:
+```sh
+npm run db:init
+npm run admin:create
+npm start
+```
 
-| Setting | Planned value |
+Before `admin:create`, set `BOOTSTRAP_ADMIN_NAME`, `BOOTSTRAP_ADMIN_EMAIL` and
+`BOOTSTRAP_ADMIN_PASSWORD` in the local ignored environment file or operator
+environment. Use a password of at least 10 characters and at most 72 UTF-8 bytes.
+The command creates an ACTIVE SUPER_ADMIN and refuses an existing email. Remove
+these bootstrap values after provisioning. The server does not provision accounts
+or run migrations/seeds on startup. It checks that all collections and required
+indexes exist and fails startup if initialization is missing.
+
+The default URL is `http://localhost:10000`. Login using the admin you provisioned.
+Create login-capable students through `POST /api/v1/admin/students`. Synthetic
+seed passwords are discarded; those records cannot be used as shared demo logins.
+
+## Render deployment
+
+The checked-in [render.yaml](render.yaml) configures a Node web service on `main`.
+Import this repository as a Render Blueprint and enter the prompted Atlas URI,
+database name and frontend origins. Render generates the worker secret. Alternatively,
+create a Web Service with the following settings:
+
+| Setting | Value |
 | --- | --- |
-| Service type / runtime | Web Service / Node |
 | Repository / branch | `akshatXD-hash/dbms-engine` / `main` |
-| Root directory | Repository root; leave the field blank to retain npm workspace resolution |
+| Root directory | Leave blank: use the repository root and npm workspaces |
 | Build command | `npm ci` |
-| Start command | `npm start` (must be added first) |
-| HTTP health check path | `/health/ready` (must be implemented first) |
-| Listener | `0.0.0.0`, using `Number(process.env.PORT || 10000)` |
-| Node version | Pin the version validated in CI; this change was tested on Node `24.18.0` |
+| Start command | `npm start` |
+| HTTP health check | `/health/ready` |
+| Node version | `24.18.0` via `.node-version` |
+| Listener | `0.0.0.0` on Render's `PORT` (local default 10000) |
 
-Connect to Atlas once during startup. On SIGTERM, mark readiness false, stop
-accepting requests, drain bounded in-flight work and disconnect MongoDB. Run
-database initialization separately with application writers stopped; builds and
-server startup must not run migrations or seed commands. See Render's
-[Node deployment guide](https://render.com/docs/deploy-node-express-app) and
-[web-service port requirements](https://render.com/docs/web-services#port-binding).
+Before the first successful deployment, run `npm run db:init` and
+`npm run admin:create` from your machine against the intended Atlas database.
+Existing installations need `db:init` again to add the three HTTP-support
+collections. Stop writers during initialization. Grant Atlas network access to
+your operator machine and the Render service's
+[outbound IP ranges](https://render.com/docs/outbound-ip-addresses).
 
-### Runtime environment
+The Blueprint uses Render's Free plan for initial demos. Free services sleep
+after inactivity and do not provide shell access or one-off jobs, so perform
+initialization externally. Choose a suitable paid plan before relying on production
+availability. See [Render Free limitations](https://render.com/docs/free).
 
-| Variable | Status / purpose |
+### Environment variables
+
+| Variable | Value / purpose |
 | --- | --- |
-| `MONGODB_URI` | Already read by E1; use the existing Atlas connection as a secret |
-| `MONGODB_DB_NAME` | Already required by E1; choose the intended environment database explicitly |
-| `NODE_ENV=production` | Configure for the future HTTP server |
-| `PORT` | Read Render's supplied port in the future listener |
-| `CORS_ORIGINS` | Proposed API setting; implement an explicit frontend-origin allowlist |
-| `AUTH_SIGNING_KEY`, `AUTH_ISSUER`, `AUTH_AUDIENCE` | Proposed settings if using signed bearer tokens; implement signature, expiry and claim validation |
-| `INTERNAL_API_TOKEN` | Proposed server-to-server credential for E2/E3; implement verification and rotation; never send it to a browser |
+| `NODE_ENV` | `production` on Render |
+| `MONGODB_URI` | Secret Atlas connection string; replica set required |
+| `MONGODB_DB_NAME` | Explicit database name for this environment |
+| `CORS_ORIGINS` | Comma-separated exact frontend origins, e.g. `https://portal.example.com`; no trailing slash, wildcard or path; HTTPS required in production |
+| `INTERNAL_API_TOKEN` | Random 32–256 character letters/digits/underscore/hyphen worker secret; never include in frontend code |
+| `TRUST_PROXY_HOPS` | `1` for Render's proxy; `0` locally; review if adding another proxy |
+| `ACCESS_TOKEN_SECONDS` | Default `900`, allowed 60–3600 |
+| `REFRESH_TOKEN_SECONDS` | Default `604800`, allowed 3600–2592000 |
+| `PORT` | Supplied by Render; do not hardcode the deployment port |
 
-Only the two `MONGODB_*` variables are currently consumed by application code.
-Store deployment credentials in Render's
-[environment settings](https://render.com/docs/configure-environment-variables),
-not in Git. Use the service's
-[outbound IP ranges](https://render.com/docs/outbound-ip-addresses) for Atlas network
-access. Keep database storage in Atlas and durable sessions/jobs in a persistent
-store, rather than process memory.
+Use Render's [environment settings](https://render.com/docs/configure-environment-variables)
+for secrets. The CLI scripts accept injected variables without requiring an
+environment file. Sessions, refresh credentials and rate limits persist in Atlas
+across restarts. Rotate the worker secret in both the API and E2/E3 configuration;
+redeploy the API to activate it. No signing-key variables are needed: user tokens
+are opaque credentials, with only their SHA-256 digests stored in MongoDB.
 
-Local `db:init` and `seed:counselling` npm scripts require `backend/.env` via
-`--env-file`. In a deployment environment with injected variables, an operator can
-run `node backend/scripts/init-db.js` from the repository root during maintenance.
-Do not run synthetic counselling setup on a production database.
+After deployment, verify `GET /health/ready` returns 200, log in, and check
+`GET /api/v1/auth/me` with the returned bearer token. The readiness check pings
+Atlas with a two-second upper bound and returns 503 when unavailable or draining.
+SIGTERM/SIGINT stop new connections, allow bounded draining, and disconnect MongoDB.
+See [Render health checks](https://render.com/docs/health-checks).
+This repository configuration does not itself create or deploy a Render service.
 
-### Health endpoints
+## Implemented HTTP endpoints
 
-| Method / route to implement | Access | Required behavior |
+All body-bearing requests use `Content-Type: application/json`. Protected routes
+use `Authorization: Bearer <accessToken>`; internal routes use the worker secret
+in that header. IDs are MongoDB ObjectIds. Unknown fields, operator objects,
+invalid enums/dates/IDs and invalid pagination are rejected with 400. JSON bodies
+are limited to 256 KiB. All responses use `Cache-Control: no-store`.
+
+Paginated lists return `{ items, page, limit, hasMore }`. Defaults are page 1 and
+limit 25, with maximum page 10000 and limit 100. Years are starting-year integers,
+such as 2026 for 2026–27. Date-times use ISO 8601 with a timezone; dateOfBirth uses
+`YYYY-MM-DD`. The exact accepted fields are defined in
+[HTTP validation schemas](backend/validation/http.js).
+
+### Health
+
+| Method / path | Access | Response |
 | --- | --- | --- |
-| `GET /health/live` | Public | `200 {"status":"ok"}` when the HTTP process is responsive; no database query |
-| `GET /health/ready` | Public / Render | `200 {"status":"ready"}` only after startup and a bounded Atlas ping; `503 {"status":"unavailable"}` when unavailable or draining |
+| `GET /health/live` | Public | `200 { "status": "ok" }`; no database query |
+| `GET /health/ready` | Public / Render | `200 { "status": "ready" }` or `503 { "status": "unavailable" }` |
 
-Use `/health/ready` as the Render HTTP health check and finish its database check
-within a short timeout, such as two seconds. Return no credentials, topology or
-driver errors. Render accepts successful HTTP health responses within five
-seconds; see its [health-check documentation](https://render.com/docs/health-checks).
+### Authentication
 
-### Authentication endpoints
+| Method / path | Body / result |
+| --- | --- |
+| `POST /api/v1/auth/students/login` | `{ academicYear, email, password }` |
+| `POST /api/v1/auth/admins/login` | `{ email, password }`; requires ACTIVE admin |
+| `POST /api/v1/auth/refresh` | `{ refreshToken }`; rotates both credentials |
+| `POST /api/v1/auth/logout` | Access token required; no body; revokes session immediately, returns 204 |
+| `GET /api/v1/auth/me` | Access token required; sanitized identity and role |
 
-All authentication handlers and token/session persistence are new work.
+Login and refresh return `{ accessToken, refreshToken, tokenType: 'Bearer',
+accessExpiresAt, refreshExpiresAt, account }`. Access tokens last 15 minutes by
+default. The refresh session has a fixed seven-day lifetime by default. Refresh
+invalidates the previous access token. Reusing a consumed refresh token revokes
+the entire session, including its newest credentials. Coordinate refresh calls
+in the client so only one runs at a time; a lost refresh response may require a
+new login. Logout invalidates both access and refresh credentials immediately.
 
-| Method / route to implement | Access | Body / result |
-| --- | --- | --- |
-| `POST /api/v1/auth/students/login` | Public, rate limited | `{ academicYear, email, password }`; validate the student account and issue its session |
-| `POST /api/v1/auth/admins/login` | Public, rate limited | `{ email, password }`; require an ACTIVE admin and issue its session |
-| `POST /api/v1/auth/refresh` | Valid refresh credential | Rotate a persisted refresh credential and issue a new access token |
-| `POST /api/v1/auth/logout` | Authenticated session | Revoke its refresh/session credentials; use bounded access-token expiry |
-| `GET /api/v1/auth/me` | Authenticated | Return a sanitized identity and permitted role |
+Roles and student IDs come from the authenticated account, never caller-supplied
+actor fields. Admin routes require ACTIVE SUPER_ADMIN or COUNSELLING_ADMIN.
+AUDITOR is not granted these routes. Student routes derive ownership from the
+session, including the academic-year boundary.
 
-Middleware must derive `{ type: 'Student', id }` or `{ type: 'Admin', id }` from
-verified credentials. Never accept `actor`, role, verification or rank claims from
-request bodies as authority. Admin mutations require an ACTIVE SUPER_ADMIN or
-COUNSELLING_ADMIN; the existing services do not grant AUDITOR access to their
-admin reports. Synthetic seed passwords are discarded, so seeded students and the
-demo administrator are not usable login accounts. Provision real credentials
-through an authenticated account-management flow.
+### Public catalogue (base `/api/v1`)
 
-### Catalogue read endpoints
+| Method / path | Query / response |
+| --- | --- |
+| `GET /colleges` | Optional `academicYear`, `type`, exact `location`, `page`, `limit`; active institutions |
+| `GET /colleges/:collegeId` | Active institution including source metadata |
+| `GET /colleges/:collegeId/branches` | Optional `page`, `limit`; active programmes |
+| `GET /seat-pools` | Required `academicYear`; optional `college`, `branch`, `category`, `page`, `limit`; pools with active college/branch details |
+| `GET /rounds` | Required `academicYear`; optional `page`, `limit`; public schedule/status |
+| `GET /rounds/:roundId` | Public schedule/status and decision window |
 
-Base path: `/api/v1`. These routes can be public with sanitized responses.
+The college year filter matches `matrixListings.academicYear`. Official college
+metadata is visible independently of seat pools. The 229 official institutions
+still have no imported official programmes, quotas or capacities. Synthetic
+colleges without matrix listings appear when the college year filter is omitted.
 
-| Method / route to implement | Query / result | Existing service or new work |
-| --- | --- | --- |
-| `GET /colleges` | `academicYear`, optional `type`, `location`, bounded `page`/`limit`; active institution metadata | New paginated College query; for the official year filter use `matrixListings.academicYear` |
-| `GET /colleges/:collegeId` | Active institution and its source listings | New sanitized College lookup |
-| `GET /colleges/:collegeId/branches` | Active programmes belonging to that college | New paginated Branch query |
-| `GET /seat-pools` | Required `academicYear`; eligible catalogue pools with college/branch details | `reports.catalogue`; add bounded filtering/pagination in the read service |
-| `GET /rounds` | Required `academicYear`; public schedule and status | New sanitized Round query |
-| `GET /rounds/:roundId` | Public round schedule, status and decision window | New sanitized Round lookup |
+### Student routes (base `/api/v1/me`)
 
-The existing `reports.catalogue` returns seat pools, not a standalone list of all
-colleges. The 229 official institutions have no imported official branch/seat
-pools yet, so `/colleges` must query College separately. Use ObjectIds in route
-parameters; `KA2026_*` source identifiers are not official KEA institution codes.
+| Method / path | Body / response |
+| --- | --- |
+| `GET /rounds/:roundId/preferences` | Own list and `__v`; 404 if no list exists |
+| `PUT /rounds/:roundId/preferences` | `{ choices: [{ college, branch }], expectedVersion? }` |
+| `POST /rounds/:roundId/preferences/lock` | No body; locks current list |
+| `GET /rounds/:roundId/result` | Published outcome and populated allocation |
+| `GET /allocations` | Optional `page`, `limit`; own published allocation history |
+| `POST /allocations/:allocationId/decisions` | `{ roundId, action }`; ACCEPT / RELEASE / REQUEST_UPGRADE |
 
-### Administrator catalogue endpoints
+Omit `expectedVersion` for the first preference save; use the returned `__v`
+for edits. Choices are ordered, limited to 1000, and editable only before locking
+and the preference deadline. A held seat must remain in the next round's list.
+Students cannot view results before publication. Decisions require the published
+round's open decision window. REQUEST_UPGRADE retains the current seat until a
+successful later upgrade; RELEASE does not permanently withdraw the student.
 
-Base path: `/api/v1/admin`. Every route requires an authorized administrator.
-The HTTP handlers are new; the listed service methods already exist.
+### Administrator routes (base `/api/v1/admin`)
 
-| Method / route to implement | Body | E1 service |
-| --- | --- | --- |
-| `POST /students` | `{ data, password }`; Student fields excluding `passwordHash` | `catalogue.createStudent` |
-| `PATCH /students/:studentId/verification` | `{ verificationStatus, eligibilityGroups }` | `catalogue.verifyStudent` |
-| `POST /colleges` | `{ data }`; College fields including optional official metadata | `catalogue.createCollege` |
-| `POST /branches` | `{ data }`; active college ObjectId and programme fields | `catalogue.createBranch` |
-| `POST /rule-sets` | `{ data }`; year, version, name and ordered category rules | `catalogue.createRules` |
-| `PUT /seat-pools` | `{ data: { academicYear, college, branch, category, totalSeats } }` | `catalogue.configurePool` |
-| `POST /rounds` | `{ data }`; year, roundNumber, name, ruleSet and dates | `catalogue.createRound` |
+| Method / path | Body / response |
+| --- | --- |
+| `POST /students` | `{ data, password }`; student fields excluding passwordHash; returns 201 |
+| `PATCH /students/:studentId/verification` | `{ verificationStatus, eligibilityGroups }` |
+| `POST /colleges` | `{ data }`; college metadata; returns 201 |
+| `POST /branches` | `{ data }`; college ObjectId and programme fields; returns 201 |
+| `POST /rule-sets` | `{ data }`; year, version, name and ordered seatCategories; returns 201 |
+| `PUT /seat-pools` | `{ data: { academicYear, college, branch, category, totalSeats } }` |
+| `POST /rounds` | `{ data }`; year, roundNumber, name, ruleSet, startDate, preferenceDeadline, endDate; returns 201 |
+| `PATCH /rounds/:roundId/status` | `{ status }`; advances round lifecycle |
+| `GET /students/:studentId/rounds/:roundId/result` | Outcome, including preview before publication |
+| `GET /students/:studentId/allocations` | Optional `page`, `limit`; student allocation history |
+| `GET /audit-events` | Required `academicYear`; optional `page`, `limit` |
+| `GET /reconciliation` | Required `academicYear`; read-only seat consistency report |
 
-The server supplies the actor and requestId. `configurePool` identifies a pool by
-year, branch and category; callers cannot set `availableSeats`. Student eligibility
-and capacity changes freeze once counselling starts. Rule-set changes create new
-versions. Generic update/delete routes for allocations, holdings, results or
-vacancies would bypass invariants and are not part of this contract.
+The server supplies the actor and request ID. Student eligibility and pool
+capacity freeze once counselling opens; rule changes create new versions.
+Callers cannot supply vacancy counters, hashes, allocation state or audit actors.
+Round transitions follow DRAFT → OPEN → LOCKED → PROCESSING → COMPLETED → PUBLISHED.
+Completion/publication requires an outcome for every participating student.
 
-### Student preferences and results
+### Internal worker routes (base `/internal/v1`)
 
-Base path: `/api/v1`. Require a Student session and derive studentId from it.
+| Method / path | Body / response |
+| --- | --- |
+| `GET /rounds/:roundId/pending-students` | Optional `afterRank` (default 0), `limit` (default 25, maximum 100); `{ items, limit, hasMore, nextAfterRank }` |
+| `POST /rounds/:roundId/students/:studentId/process` | Optional `{ proposedSeatMatrixId }`; persisted RoundResult |
 
-| Method / route to implement | Body / response | Existing service or new work |
-| --- | --- | --- |
-| `GET /me/rounds/:roundId/preferences` | Current choices, locked state and `__v` | New owner-authorized Preference read |
-| `PUT /me/rounds/:roundId/preferences` | `{ choices: [{ college, branch }], expectedVersion? }` | `preferences.save` |
-| `POST /me/rounds/:roundId/preferences/lock` | No student ID in body; lock the current list | `preferences.lock` |
-| `GET /me/rounds/:roundId/result` | Published RoundResult and populated allocation | `reports.result` |
-| `GET /me/allocations` | Published allocation history | `reports.history`; add bounded pagination |
+Use `INTERNAL_API_TOKEN`, not a student/admin token. The server grants SYSTEM
+only after worker authentication. Fetch pending students only in PROCESSING;
+results are in ascending rank, excluding WITHDRAWN and already processed students,
+including unverified students and those without locked choices. Process each
+student in rank order before advancing the cursor. On failures, retry or restart
+from afterRank 0 to avoid skipping unprocessed ranks. Replays return the saved
+result. E3 proposals are checked against authoritative preferences and vacancies.
+E2 still owns durable scheduling, backoff, monitoring and cancellation; no whole
+round runs inside one HTTP request. Admin credentials control round transitions.
 
-Omit `expectedVersion` when first creating preferences; supply the returned `__v`
-when editing. Choice order is preference order. Saving/locking is allowed only in
-the preference window; locked lists cannot be edited. A held seat must remain in
-the next list. Results stay unavailable to students until the round is published.
+### Errors and limits
 
-### Seat decisions and round lifecycle
+Errors use `{ error: { code, message, requestId } }`. Validation returns 400,
+missing/expired credentials 401, unauthorized roles/owners 403, missing resources
+404, state/uniqueness/version conflicts 409, oversized bodies 413, unsupported
+content types 415, throttling 429 and database unavailability 503. Unexpected
+errors return a generic 500 without driver details or stack traces.
 
-| Method / full route to implement | Access | Body / E1 service |
-| --- | --- | --- |
-| `POST /api/v1/me/allocations/:allocationId/decisions` | Owning student | `{ roundId, action }`, action ACCEPT / RELEASE / REQUEST_UPGRADE; `allocations.decide` |
-| `PATCH /api/v1/admin/rounds/:roundId/status` | Admin | `{ status }`; `rounds.transition` |
-| `GET /api/v1/admin/students/:studentId/rounds/:roundId/result` | Admin | `reports.result`, including preview before publication |
-| `GET /api/v1/admin/students/:studentId/allocations` | Admin | `reports.history`; add bounded pagination |
-| `GET /api/v1/admin/audit-events` | Admin | Required `academicYear`; `reports.auditHistory`; add bounded pagination |
-| `GET /api/v1/admin/reconciliation` | Admin | Required `academicYear`; `reports.reconcile`, read-only consistency report |
+Supply an optional `X-Request-Id` of 1–100 letters, digits, dots, underscores,
+colons or hyphens. It is echoed and used for audits, not a general idempotency key.
+Only explicit service replay guarantees apply. Logs omit bodies, URLs, passwords,
+tokens and connection strings. CORS allows configured frontend origins only;
+server-to-server requests without Origin remain allowed and require credentials
+on protected routes.
 
-Round transitions follow DRAFT → OPEN → LOCKED → PROCESSING → COMPLETED →
-PUBLISHED. Completion/publication requires an outcome for every participating
-student. Decisions require a published result and an open decision window.
-REQUEST_UPGRADE retains the current seat until a later successful upgrade;
-RELEASE is not permanent student withdrawal. Keep these checks inside E1 services.
+MongoDB-backed fixed-window limits persist across restarts and instances:
 
-### Internal engine endpoints
+| Scope | Limit |
+| --- | --- |
+| All `/api/v1` requests | 300/minute per IP |
+| Login | 30/15 minutes per IP and 10/15 minutes per account/login type/year |
+| Refresh | 60/15 minutes per IP |
+| Authenticated internal worker requests | 600/minute per IP |
 
-These routes are for trusted E2/E3 backends, separate from browser access. Both
-require verified server credentials with an allocation-processing scope.
+429 responses include `Retry-After`. Health checks are outside these limits.
+Shared college networks may need reviewed limit tuning before a large rollout.
 
-| Method / route to implement | Contract | Existing service or new work |
-| --- | --- | --- |
-| `GET /internal/v1/rounds/:roundId/pending-students` | Bounded `afterRank`/`limit`; ascending-rank participants lacking RoundResult | New worker query excluding WITHDRAWN, including unverified students and students without locked choices |
-| `POST /internal/v1/rounds/:roundId/students/:studentId/process` | Optional `{ proposedSeatMatrixId }`; return the persisted RoundResult | `allocations.processStudent`; server supplies SYSTEM actor after verifying worker credentials |
+## Verification and remaining rollout work
 
-E2 owns durable job scheduling, retry/backoff and monitoring. Process higher-ranked
-students first and reschedule RANK_ORDER_REQUIRED failures. E3's proposal is checked
-against E1's authoritative vacancy and preference selection. A replay returns the
-existing student/round result. Do not run a whole counselling round in one HTTP
-request or grant SYSTEM to an ordinary admin/student request. Round transitions
-remain admin-authorized through the existing transition service.
+```sh
+npm test
+npm run schema:check
+npm run test:integration
+npm audit --omit=dev
+```
 
-### HTTP contract and release checks
+Tests cover strict validation, auth/role/ownership boundaries, expiry, refresh
+rotation and concurrent reuse, shared rate limits, API counselling flow, official
+college reads, transaction replay, reconciliation, server close/restart and
+persistent sessions. Integration tests use temporary Atlas databases only.
 
-Allowlist input fields, validate ObjectIds/enums/dates, parse year and pagination
-queries as bounded integers, and reject oversized JSON bodies. Use a validated
-`X-Request-Id` of 1–100 characters or generate one on the server for audited calls.
-It is a correlation ID, not a blanket idempotency key: only the service's explicit
-replay guarantees apply. Return `201` for new resources, `200` for reads/actions
-and `204` for successful logout. Map ServiceError using its `status` and `code`;
-map validation failures to `400`, missing/invalid authentication to `401`, unique
-conflicts to `409`, and unexpected errors to a sanitized `500` response such as
-`{ "error": { "code": "INTERNAL_ERROR", "message": "Request failed", "requestId": "..." } }`.
-Never return password hashes, token secrets, database URIs or stack traces.
-
-Implementation/release checklist:
-
-- [ ] Add the server, start scripts, HTTP framework and request validation.
-- [ ] Implement authentication, durable session/refresh revocation, role and
-  ownership middleware, login throttling and explicit frontend CORS configuration.
-- [ ] Implement health handlers and the route/controller mappings above.
-- [ ] Add safe paginated reads for colleges, branches, rounds, preferences and reports.
-- [ ] Keep multi-record writes in E1 services; add HTTP integration tests for
-  expired credentials, cross-student access, optimistic conflicts and replay behavior.
-- [ ] Configure Render environment variables and Atlas access, initialize the
-  database during maintenance, then verify readiness on a staging deployment.
-- [ ] Run `npm test`, `npm run schema:check` and `npm run test:integration` against
-  a suitably scoped test account; the integration suite creates temporary databases.
-- [ ] Exercise login → preferences → lock → rank-ordered processing → publication
-  → result → decision in staging, and verify shutdown/restart and reconciliation.
-- [ ] Import verified official programmes, quotas and eligibility rules before
-  offering real allotments; the current official seed provides institution metadata.
-
-These are pending tasks. Committing this README does not deploy an HTTP service
-or make any of the proposed endpoints available.
+Remaining rollout work: configure Render/Atlas access, initialize the target
+database, provision credentials, deploy and smoke-test the public URL. Connect
+frontend portals and E2/E3 workers, verify official programme/seat/rule data before
+real allotments, measure the load targets, and complete backup/restore operations.
+See the [E1 integration guide](docs/dbms-services.md) for service semantics.

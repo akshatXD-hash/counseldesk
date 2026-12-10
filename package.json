@@ -6,6 +6,8 @@
   "workspaces": ["backend"],
   "engines": { "node": ">=22.0.0" },
   "scripts": {
+    "start": "npm run start --workspace backend",
+    "admin:create": "npm run admin:create --workspace backend",
     "test": "npm run test --workspace backend",
     "schema:check": "npm run schema:check --workspace backend",
     "db:init": "npm run db:init --workspace backend",

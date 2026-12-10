@@ -6,6 +6,9 @@ export function sampleData() {
   const ids = Object.fromEntries(['admin', 'student', 'college', 'branch', 'ruleSet', 'round', 'seatMatrix', 'preference', 'allocation', 'roundResult', 'auditEvent'].map(key => [key, id()]));
   const academicYear = 2026;
   return {
+    AuthSession: { accountType: 'Student', account: ids.student, accessHash: 'a'.repeat(64), accessExpiresAt: new Date('2026-12-10T12:15:00Z'), expiresAt: new Date('2026-12-17T12:00:00Z') },
+    RefreshCredential: { session: id(), tokenHash: 'b'.repeat(64), expiresAt: new Date('2026-12-17T12:00:00Z') },
+    RateLimit: { key: 'c'.repeat(64), count: 1, expiresAt: new Date('2026-12-10T12:15:00Z') },
     CounsellingCycle: { academicYear, revision: 0 },
     SeatHolding: { student: ids.student, academicYear, allocation: ids.allocation },
     Admin: { _id: ids.admin, name: 'Demo Admin', email: 'admin@example.test', passwordHash: fixtureHash },

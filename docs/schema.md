@@ -57,6 +57,9 @@ records, not embedded copies. E1 services enforce reference existence and consis
 | AuditEvent / audit_events | action, actorType (Student/Admin/SYSTEM), requestId, summary; actor id required for human actors and forbidden for SYSTEM; optional academicYear/student/round/allocation; occurredAt defaults now |
 | SeatHolding / seat_holdings | student, academicYear, allocation; one current holding per student/year |
 | CounsellingCycle / counselling_cycles | academicYear; revision defaults 0 and serializes year mutations |
+| AuthSession / auth_sessions | accountType (Student/Admin), account ObjectId, hidden accessHash (SHA-256 hex), accessExpiresAt, expiresAt; optional revokedAt |
+| RefreshCredential / refresh_credentials | session AuthSession reference, hidden tokenHash (SHA-256 hex), expiresAt; optional consumedAt retained for replay detection |
+| RateLimit / rate_limits | key (SHA-256 of scope, client key and bucket), nonnegative integer count, expiresAt |
 
 Names and codes are trimmed. Codes are uppercase, at most 40 characters, and
 contain letters, digits, hyphens or underscores. Category values come from rule
@@ -81,6 +84,9 @@ precedes rank availability will need a separate application intake design.
 | counselling_cycles | year | — |
 | round_results | student + round | round + outcome |
 | audit_events | none (one request can produce several events) | student + occurredAt; round + occurredAt; requestId |
+| auth_sessions | accessHash | accountType + account; expiresAt TTL 0 |
+| refresh_credentials | tokenHash | expiresAt TTL 0 |
+| rate_limits | key | expiresAt TTL 0 |
 
 Holding statuses are ALLOTTED, ACCEPTED and UPGRADE_REQUESTED. RELEASED, UPGRADED
 and CANCELLED preserve history. SeatHolding identifies the single current seat.
@@ -151,3 +157,13 @@ tests verify database uniqueness/validation, reference and ownership checks,
 rollback after injected failures, repeated requests, rank ordering, release,
 upgrade and retention across three rounds. The 10,000-student/500-user load targets
 have not been measured. See [the service guide](dbms-services.md) for usage.
+
+## HTTP credential lifecycle
+
+User credentials are random opaque bearer tokens. MongoDB stores only SHA-256
+digests; password hashing uses bcrypt. Authentication checks expiry and revocation
+on each request, independently of eventual TTL deletion. Refresh rotation and
+reuse revocation are transactional. Consumed credentials remain until the fixed
+session expiry, so reuse can revoke the entire session. Rate counters are atomic
+and expire after their fixed window. Startup checks collections/indexes without
+creating or migrating them; run `db:init` during maintenance before deployment.

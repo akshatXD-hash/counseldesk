@@ -1,2 +1,5 @@
-HTTP request handlers belong here in the API phase. Controllers delegate persistence
-and business rules to services; they must not update seat counters themselves.
+# Controllers
+
+`api.controller.js` maps validated HTTP inputs to E1 services and paginated reads.
+Authenticated middleware supplies actors; the request body cannot select a role.
+Transactions and counselling invariants remain in the service layer.

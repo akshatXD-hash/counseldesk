@@ -131,3 +131,11 @@ failures. Production callers should use `dbms`; never accept hooks from requests
 `npm test` runs offline. `npm run test:integration` uses a random temporary Atlas
 database, deleted in a finally block. Force-killing the process can leave that test
 database for manual cleanup. No local MongoDB download or server is used.
+
+## HTTP integration
+
+The authenticated API now wraps these services. See [the endpoint reference](../README.md#implemented-http-endpoints)
+for routes, login, worker credentials and pagination. HTTP callers cannot submit
+actor objects; middleware derives them from persisted user sessions or the
+internal worker credential. E2/E3 in separate repositories should use the internal
+HTTP routes. In-process service calls remain trusted application interfaces.

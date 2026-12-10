@@ -13,6 +13,8 @@ export const options = {
 
 function redactSecrets(_doc, value) {
   delete value.passwordHash;
+  delete value.accessHash;
+  delete value.tokenHash;
   return value;
 }
 

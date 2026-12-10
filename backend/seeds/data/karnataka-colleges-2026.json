@@ -1,0 +1,4553 @@
+{
+  "source": {
+    "id": "KA_ED101_TEC2026",
+    "fileName": "Eng_Seat_Matrix_final (1).pdf",
+    "sha256": "e0067aeb8e81711b6caa8dcef5f4c5a5f13d773ddff2aee34e4c6485810087d8",
+    "notification": "ED 101 TEC 2026",
+    "notificationDate": "2026-06-29",
+    "academicYear": 2026,
+    "academicYearLabel": "2026-27",
+    "pageCount": 434,
+    "cataloguePdfPages": [
+      3,
+      130
+    ],
+    "listingCounts": {
+      "A": 25,
+      "B": 8,
+      "C": 153,
+      "D": 17,
+      "M": 1,
+      "O": 31,
+      "P": 2,
+      "Z": 4
+    },
+    "collegeCount": 229,
+    "scope": "Institution catalogue from summary annexures A/B/C/D/M/O/P/Z; no course capacities or quota allocations.",
+    "transcription": "Names and addresses checked against rendered page images. Case, whitespace and punctuation normalized; source spellings retained. Empty printed addresses omitted. Locations taken from institution headings or addresses.",
+    "identityPolicy": "KA2026_* codes and listing entryId values are internal source-batch identifiers, not official KEA counselling codes. Existing codes must be retained in future catalogue revisions.",
+    "exceptions": [
+      "Eight aided colleges also appear in C; their B and C listings share one college record.",
+      "Four higher-fee Z listings share their existing A college records.",
+      "O serial 21 occurs twice on PDF page 122 with different addresses; Nanjanagudu and Bangalore remain separate campus records (_1 and _2).",
+      "C serial 140 on PDF page 91 was transcribed visually because its header is absent from the OCR text layer.",
+      "School of Planning and Architecture, University of Mysore is printed in O but retained as a government constituent institution.",
+      "Architecture/planning institutions, university campuses and women-only units remain separate where the source lists them separately.",
+      "Autonomy, minority and women-only flags are set only where explicitly indicated; absent flags mean unspecified, not false."
+    ]
+  },
+  "colleges": [
+    {
+      "collegeCode": "KA2026_A_001",
+      "name": "Constituent College of VTU, Chintamani Chikaballapura",
+      "location": "Chintamani, Chikaballapura",
+      "address": "Dist Chikballapura",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "CONSTITUENT_COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_001",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 1,
+          "pdfPage": 3
+        },
+        {
+          "entryId": "KA2026_Z_001",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "Z",
+          "serialNumber": 1,
+          "pdfPage": 129
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_002",
+      "name": "Government Engineering College, Arasikere",
+      "location": "Arasikere, Hassan",
+      "address": "Arasikere, Hassan District",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_002",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 2,
+          "pdfPage": 3
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_003",
+      "name": "Government Engineering College, Challakere, Chitradurga",
+      "location": "Challakere, Chitradurga",
+      "address": "Ballari Road, Challakere, Chitradurga",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_003",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 3,
+          "pdfPage": 3
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_004",
+      "name": "Government Engineering College, Chamarajanagara",
+      "location": "Chamarajanagara",
+      "address": "Government Polytechnic Campus, Nanjangud Road, Chamarajanagara",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_004",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 4,
+          "pdfPage": 4
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_005",
+      "name": "Government Engineering College, Hassan",
+      "location": "Hassan",
+      "address": "Dairy Circle, B M Road, Hassan",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_005",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 5,
+          "pdfPage": 4
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_006",
+      "name": "Government Engineering College, Haveri",
+      "location": "Haveri",
+      "address": "Devagiri, Haveri",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_006",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 6,
+          "pdfPage": 4
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_007",
+      "name": "Government Engineering College, Hoovina Hadagali",
+      "location": "Hoovina Hadagali, Vijayanagara",
+      "address": "Huvinahadagali 583219, Dist: Vijayanagara",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_007",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 7,
+          "pdfPage": 5
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_008",
+      "name": "Government Engineering College, Karwar",
+      "location": "Karwar, Uttara Kannada",
+      "address": "Majali Village, Karwar Taluk, Uttara Kannada Dist, Karnataka 581345",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_008",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 8,
+          "pdfPage": 5
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_009",
+      "name": "Government Engineering College, Kushalanagar",
+      "location": "Kushalanagar",
+      "address": "Medikeri Road, Madapatna, Kushalanagar",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_009",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 9,
+          "pdfPage": 5
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_010",
+      "name": "Government Engineering College, Mosale Hosahalli, Hassan",
+      "location": "Mosale Hosahalli, Hassan",
+      "address": "Mosalehosahalli, Hassan",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_010",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 10,
+          "pdfPage": 6
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_011",
+      "name": "Government Engineering College, Raichur",
+      "location": "Raichur",
+      "address": "Raichur-Hyderabad Road, Yeramarus, Raichur",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_011",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 11,
+          "pdfPage": 6
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_012",
+      "name": "Government Engineering College, Ramanagaram",
+      "location": "Ramanagaram",
+      "address": "Doddamannugudde, Ramanagar, Ramanagar District 571511",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_012",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 12,
+          "pdfPage": 6
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_013",
+      "name": "Government Engineering College, Talakal, Koppal",
+      "location": "Talakal, Koppal",
+      "address": "Talakal, Taluka: Yalaburga, Dist: Koppal, Karnataka 583238",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_013",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 13,
+          "pdfPage": 7
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_014",
+      "name": "Government Engineering College, Viprasinagar, Gangavathi",
+      "location": "Gangavathi, Koppal",
+      "address": "Viprasai Nagar, Gangavathi, Koppal",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_014",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 14,
+          "pdfPage": 7
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_015",
+      "name": "Government Engineering College, Mailur, Bidar",
+      "location": "Mailur, Bidar",
+      "address": "Gandhi Nagar ITI Campus, Mailur, Bidar",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_015",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 15,
+          "pdfPage": 7
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_016",
+      "name": "Government Engineering College, Naragund, Gadag",
+      "location": "Naragund, Gadag",
+      "address": "Ron Road, Somapura, Naragund 582207",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_016",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 16,
+          "pdfPage": 8
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_017",
+      "name": "Govt. S K S J T Institute of Engineering, Bangalore",
+      "location": "Bangalore",
+      "address": "Ambedkar Veedhi, K.R. Circle, Bangalore-01",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_017",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 17,
+          "pdfPage": 8
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_018",
+      "name": "K R Pet Krishna, Government Engineering Colleges, K R Pet, Mandya",
+      "location": "Krishnarajpet, Mandya",
+      "address": "Krishnarajpet, Mandya Dist. 571426",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_018",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 18,
+          "pdfPage": 8
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_019",
+      "name": "University B.D.T College of Engineering, Davanagere",
+      "location": "Davanagere",
+      "address": "P J Extension, Hadadi Road, Davengere",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "CONSTITUENT_COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_019",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 19,
+          "pdfPage": 9
+        },
+        {
+          "entryId": "KA2026_Z_002",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "Z",
+          "serialNumber": 2,
+          "pdfPage": 129
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_020",
+      "name": "University of Mysuru",
+      "location": "Mysore",
+      "address": "B.N. Bahadur Institute of Management Sciences, (DOS in Bussiness Administration) University of Mysore, Manasagangotri, Hunsur Road, Mysore",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_020",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 20,
+          "pdfPage": 9
+        },
+        {
+          "entryId": "KA2026_Z_003",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "Z",
+          "serialNumber": 3,
+          "pdfPage": 130
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_021",
+      "name": "Visvesvaraya Technological University, Belagavi Campus, Belagavi",
+      "location": "Belagavi",
+      "address": "Jnana Sangama, Machhe, Belagavi",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY_CAMPUS",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_021",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 21,
+          "pdfPage": 10
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_022",
+      "name": "Visvesvaraya Technological University, Belagavi, VIAT, Muddenahalli Campus, Chikkaballapur",
+      "location": "Muddenahalli, Chikkaballapur",
+      "address": "Muddenahalli Campus, Chickkaballapur",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY_CAMPUS",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_022",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 22,
+          "pdfPage": 10
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_023",
+      "name": "Visvesvaraya Technological University, VTU, CPGS, Kalburgi",
+      "location": "Kalaburagi",
+      "address": "VTU CPGS & Regional Office, Kusnoor Road, Kalaburagi",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY_CAMPUS",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_023",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 23,
+          "pdfPage": 11
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_024",
+      "name": "Visvesvaraya Technological University, VTU, CPGS, Mysuru",
+      "location": "Mysuru",
+      "address": "Mysuru",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY_CAMPUS",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_024",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 24,
+          "pdfPage": 11
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_A_025",
+      "name": "VTU Constituent Engineering College, Gokak",
+      "location": "Gokak",
+      "address": "Gokak",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "CONSTITUENT_COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_A_025",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "A",
+          "serialNumber": 25,
+          "pdfPage": 11
+        },
+        {
+          "entryId": "KA2026_Z_004",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "Z",
+          "serialNumber": 4,
+          "pdfPage": 130
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_B_001",
+      "name": "B M S College of Engineering, Basavanagudi, Bangalore",
+      "location": "Bangalore",
+      "address": "Post Box No 1908, Bull Temple Road, Bangalore",
+      "type": "AIDED",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_B_001",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "B",
+          "serialNumber": 1,
+          "pdfPage": 13
+        },
+        {
+          "entryId": "KA2026_C_017",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 17,
+          "pdfPage": 25
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_B_002",
+      "name": "B V V Sangha's Basaveshwara Engineering College, Bagalkote",
+      "location": "Bagalkote",
+      "address": "Nijalingappa Road, Bagalkot 587102",
+      "type": "AIDED",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_B_002",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "B",
+          "serialNumber": 2,
+          "pdfPage": 13
+        },
+        {
+          "entryId": "KA2026_C_020",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 20,
+          "pdfPage": 27
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_B_003",
+      "name": "Dr. Ambedkar Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "Outer Ring Road, Near Jnana Bharathi Campus, Mallathahalli, Bangalore 560056",
+      "type": "AIDED",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_B_003",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "B",
+          "serialNumber": 3,
+          "pdfPage": 14
+        },
+        {
+          "entryId": "KA2026_C_047",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 47,
+          "pdfPage": 42
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_B_004",
+      "name": "Malnad College of Engineering, Hassan",
+      "location": "Hassan",
+      "address": "P.B. No. 21, Salagame Road, Hasssan",
+      "type": "AIDED",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_B_004",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "B",
+          "serialNumber": 4,
+          "pdfPage": 14
+        },
+        {
+          "entryId": "KA2026_C_089",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 89,
+          "pdfPage": 64
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_B_005",
+      "name": "P D A College of Engineering, Gulbarga",
+      "location": "Gulbarga",
+      "address": "Aiwan-E-Shahi Area, Station Road, Gulbarga 585102",
+      "type": "AIDED",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_B_005",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "B",
+          "serialNumber": 5,
+          "pdfPage": 15
+        },
+        {
+          "entryId": "KA2026_C_099",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 99,
+          "pdfPage": 69
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_B_006",
+      "name": "P E S College of Engineering, Mandya",
+      "location": "Mandya",
+      "address": "Mandya 571401",
+      "type": "AIDED",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_B_006",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "B",
+          "serialNumber": 6,
+          "pdfPage": 15
+        },
+        {
+          "entryId": "KA2026_C_100",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 100,
+          "pdfPage": 70
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_B_007",
+      "name": "Sri Jayachamarajendra College of Engineering (Constituent College of JSS Science & Technology University), Mysore",
+      "location": "Mysore",
+      "address": "JSS Technical Institutions Campus, Manasagangothri PO, Mysore",
+      "type": "AIDED",
+      "state": "Karnataka",
+      "institutionKind": "CONSTITUENT_COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_B_007",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "B",
+          "serialNumber": 7,
+          "pdfPage": 16
+        },
+        {
+          "entryId": "KA2026_C_135",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 135,
+          "pdfPage": 89
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_B_008",
+      "name": "The National Institute of Engineering, Mysore",
+      "location": "Mysore",
+      "address": "Manandavadi Road, Mysore",
+      "type": "AIDED",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_B_008",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "B",
+          "serialNumber": 8,
+          "pdfPage": 16
+        },
+        {
+          "entryId": "KA2026_C_143",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 143,
+          "pdfPage": 92
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_001",
+      "name": "Acharya Institute of Technology, Soldevanahalli, Chikkabanavara Post, Bangalore",
+      "location": "Bangalore",
+      "address": "Soldevanahalli, Hesaraghatta Main Road, Chikkabanavara Post, Bangalore Urban",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_001",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 1,
+          "pdfPage": 17
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_002",
+      "name": "Adhichunchanagiri Institute of Technology, Chickamagalur",
+      "location": "Chickamagalur",
+      "address": "Adichunchanagiri Extention, Jyothinagar, Chikmagalur 577102",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_002",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 2,
+          "pdfPage": 18
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_003",
+      "name": "Aditya College of Engineering and Technology",
+      "location": "Yelahanka",
+      "address": "Survey No 2/8, 2/9 and 2/2, Kamakshipura, Sonnenahalli Panchayath, Hesaraghatta Hobli, Yelahanka",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_003",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 3,
+          "pdfPage": 18
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_004",
+      "name": "AGM College of Engineering and Technology, Belgaum",
+      "location": "Belagavi",
+      "address": "Belagavi",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_004",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 4,
+          "pdfPage": 19
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_005",
+      "name": "AGM Rural Engineering College, Varur, Hubli",
+      "location": "Varur, Hubli",
+      "address": "NH-4, P.B. Road, Opp VRL Head Office, Varur, Dharwad",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_005",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 5,
+          "pdfPage": 19
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_006",
+      "name": "Akash Intitute of Engineering and Technology",
+      "location": "Akkupete, Kasaba Hobli",
+      "address": "Prasannahalli Main Raod, Akkupete Village, Kasaba Hobli",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_006",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 6,
+          "pdfPage": 20
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_007",
+      "name": "Akshaya Institute of Technology, Lingapura, Tumkur Dist.",
+      "location": "Lingapura, Tumkur",
+      "address": "Lingapura, Oblapura Post, Tumkur Koratagere Road, Tumkur",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_007",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 7,
+          "pdfPage": 20
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_008",
+      "name": "Alva's Institute of Engineering & Technology, Moodabidre, D.K",
+      "location": "Moodabidre, Dakshina Kannada",
+      "address": "Shobhavana Campus, Mijar, Moodbidri 574225, Mangalore Taluk, Dhakshina Kannada",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_008",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 8,
+          "pdfPage": 21
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_009",
+      "name": "AMC Engineering College, Bannerghatta Road, Bangalore",
+      "location": "Bangalore",
+      "address": "18 KM, Banneraghatta Road, Kalkere, Bangalore 560083, Bangalore Urban",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_009",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 9,
+          "pdfPage": 21
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_010",
+      "name": "Amruta Institute of Engineering & Management Science (AIEMS), Ramanagar",
+      "location": "Ramanagar",
+      "address": "Bidadi Industrial Area, Off Mysore Road, Near Toyota Kirloskar Motors, BMRDA Region, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_010",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 10,
+          "pdfPage": 22
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_011",
+      "name": "Angadi Institute of Technology and Management, Savgoan Rd., Belgaum",
+      "location": "Belgaum",
+      "address": "Savagaon Road, Belgaum",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_011",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 11,
+          "pdfPage": 22
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_012",
+      "name": "Anuvartik Mirji Bharatesh Institute of Technology",
+      "location": "Belagavi",
+      "address": "Chandragiri Campus, Basavan Kudachi Extension, Belagavi",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_012",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 12,
+          "pdfPage": 23
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_013",
+      "name": "APS College of Engineering, Somanahalli, Bangalore",
+      "location": "Bangalore",
+      "address": "26 KM Kanakapura Road, Bangalore 82, Bangalore Urban",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_013",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 13,
+          "pdfPage": 23
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_014",
+      "name": "ATME College of Engineering, Mysore",
+      "location": "Mysore",
+      "address": "SY. No. 1002, Harohalli (Mellahalli), Mysore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_014",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 14,
+          "pdfPage": 24
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_015",
+      "name": "Atria Institute of Technology, Anand Nagar, Hebbal PO, Bangalore",
+      "location": "Bangalore",
+      "address": "ASKB Campus, AG's Colony, 1st Main, Anandnagar, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_015",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 15,
+          "pdfPage": 24
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_016",
+      "name": "B M S College of Architecture, Design and Planning, Basavangudi, Bangalore",
+      "location": "Bangalore",
+      "address": "Post Box No 1908, Bull Temple Road, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_016",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 16,
+          "pdfPage": 25
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_018",
+      "name": "B M S Institute of Technology & Management, Yelahanka, Bangalore",
+      "location": "Bangalore",
+      "address": "Post Box No. 6443, Avalahalli, Doddaballapura Main Road, Yelahanka, Bangalore 560064",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_018",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 18,
+          "pdfPage": 26
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_019",
+      "name": "B N M Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "12th Main, 27th Cross, BSK Second Stage, Bangalore 560070",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_019",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 19,
+          "pdfPage": 26
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_021",
+      "name": "Ballari Institute of Technology & Management, Bellary",
+      "location": "Bellary",
+      "address": "Jnana Gangotri Campus, #873/2 of Kolagal Village, Bellary-Hospet Road, Allipur",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_021",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 21,
+          "pdfPage": 27
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_022",
+      "name": "Bangalore Institute of Technology, K.R. Road, Bangalore",
+      "location": "Bangalore",
+      "address": "K.R. Road, V.V. Pura, Bangalore 560004",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_022",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 22,
+          "pdfPage": 28
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_023",
+      "name": "Bangalore Technological Institute, Sarjapura Road, Bangalore",
+      "location": "Bangalore",
+      "address": "SY No. 66/6, 66/5, 67/6 & 67/5, Kodathi Village, Varthoor Hobli, Bangalore East TQ, Bangalore Urban",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_023",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 23,
+          "pdfPage": 29
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_024",
+      "name": "Bapuji Institute of Engineering & Technology, Davangere",
+      "location": "Davangere",
+      "address": "Bapuji Institute of Engineering & Technology, P.B. No. 325, Shamanur Road, Davangere 577004",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_024",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 24,
+          "pdfPage": 30
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_025",
+      "name": "Basav Engineering School of Technology, Vijayapura",
+      "location": "Vijayapura",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_025",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 25,
+          "pdfPage": 30
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_026",
+      "name": "Basavakalyana Engineering College, Basavakalyana, Bidar District",
+      "location": "Basavakalyana, Bidar",
+      "address": "N.H. 9, Basavakalyan 585327, Dist. Bidar",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_026",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 26,
+          "pdfPage": 31
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_027",
+      "name": "BGS College of Engineering & Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "CA Site No. 6 & 7, 3rd Main, Pipe Line Road, Mahalakshmipuram, West of Chord Road",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_027",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 27,
+          "pdfPage": 31
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_028",
+      "name": "Bheemanna Khandre Institute of Technology, Bhalki",
+      "location": "Bhalki, Bidar",
+      "address": "Bhalki-Humnabad Road, Bhalki 585328, Dist. Bidar",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_028",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 28,
+          "pdfPage": 32
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_029",
+      "name": "Biluru Gurubasava Mahaswamiji Institute of Technology, Mudhol, Bagalkote",
+      "location": "Mudhol, Bagalkote",
+      "address": "Mantur Road, Mudhol, Bagalkote",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_029",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 29,
+          "pdfPage": 32
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_030",
+      "name": "BLDEA's VP. Dr. P.G. Hallakatti College of Engineering & Technology, Bijapur",
+      "location": "Bijapur",
+      "address": "Ashram Road, Bijapur 586103",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_030",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 30,
+          "pdfPage": 33
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_031",
+      "name": "Brindavan College of Engineering, Yelahanaka, Bangalore",
+      "location": "Bangalore",
+      "address": "Dwarakanagara, Bagalur Main Road, Yelahanka, Bangalore 560063",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_031",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 31,
+          "pdfPage": 33
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_032",
+      "name": "C Byre Gowda Institute of Technology, Thoradevandahalli Village, Kolar",
+      "location": "Kolar",
+      "address": "Srinivaspura Road, Thoradevandahalli, Kolar 563101",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_032",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 32,
+          "pdfPage": 34
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_033",
+      "name": "C M N Institute of Technology",
+      "location": "Bangalore",
+      "address": "#18, Lingadhiranahalli, D Group Employees Layout, Vishwaneedsm Post, Off Magadi Road, Herohalli, Bangalore 560091",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_033",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 33,
+          "pdfPage": 34
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_034",
+      "name": "C M R Institute of Technology, Kundala Halli Village, Bangalore",
+      "location": "Bangalore",
+      "address": "#132, Kundalahalli Village, IT Park Road, Bangalore 560037",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_034",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 34,
+          "pdfPage": 35
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_035",
+      "name": "Cambridge Institute of Technology, North Campus, Devanahalli, Bangalore",
+      "location": "Devanahalli, Bangalore",
+      "address": "Survey No. 73, Lingadheera Gollahalli, Kundana Post, Devanahalli Taluk",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_035",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 35,
+          "pdfPage": 35
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_036",
+      "name": "Cambridge Institutute of Technology, K.R. Puram, Bangalore",
+      "location": "Bangalore",
+      "address": "K R Puram, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_036",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 36,
+          "pdfPage": 36
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_037",
+      "name": "Cauvery College of Engineering",
+      "location": "Mysore",
+      "address": "KBL Layout, Alanahally, Mysore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_037",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 37,
+          "pdfPage": 36
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_038",
+      "name": "Cauvery Institute of Technology, Koppalu Gate, Sundahally, Mandya",
+      "location": "Mandya",
+      "address": "Sundahalli, Siddaiahna Koppalu Gate, Yelihur Post, Kothathi Hobli, Mandya",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_038",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 38,
+          "pdfPage": 37
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_039",
+      "name": "Channabasaveshwara Institute of Technology, Gubbi Herur, Tumkur",
+      "location": "Gubbi, Tumkur",
+      "address": "NH 206 (BH Road), Gubbi, Tumkur, Karnataka",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_039",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 39,
+          "pdfPage": 37
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_040",
+      "name": "City Engineering College, Doddakalisandra, Bangalore South",
+      "location": "Bangalore South",
+      "address": "Doddakallasandra, Kanakapura Road, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_040",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 40,
+          "pdfPage": 38
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_041",
+      "name": "Coorg Institute of Technology, Kunda, Ponnampet",
+      "location": "Ponnampet, Coorg",
+      "address": "Post Box No. 11, Coorg",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_041",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 41,
+          "pdfPage": 38
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_042",
+      "name": "Dayananda Sagar Academy of Technology & Management Technical Campus, Bangalore",
+      "location": "Bangalore",
+      "address": "Udayapura, Kanakapura Road, Bangalore Urban",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_042",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 42,
+          "pdfPage": 39
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_043",
+      "name": "Dayananda Sagar College of Engineering, Bangalore",
+      "location": "Bangalore",
+      "address": "Shavige Malleshwara Hills, Kumaraswamy Layout, Bangalore 560078",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_043",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 43,
+          "pdfPage": 40
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_044",
+      "name": "Dhanwantari Institute of Technology",
+      "location": "Bangalore",
+      "address": "39/1, Vinayaka Nagar, Near Chikkabanavara Railway Station, Hesaragatta Road, Chikkasandra, Chikkabanavara, Bangalore 560090",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_044",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 44,
+          "pdfPage": 41
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_045",
+      "name": "DONBOSCO Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "Kumbalagodu, Mysore Road, Kengeri Hobli, Bangalore 560074",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_045",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 45,
+          "pdfPage": 41
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_046",
+      "name": "Dr. ACS College of Engineering, Mysore Road, Bangalore",
+      "location": "Bangalore",
+      "address": "207, Kambipura, Mysore Road, Kengeri Hobli, Bangalore 560074",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_046",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 46,
+          "pdfPage": 42
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_048",
+      "name": "Dr. Sri Sri Sri Shivakumara Mahaswamyji College of Engineering, Byranayakanahalli, Bangalore Rural",
+      "location": "Byranayakanahalli, Bangalore Rural",
+      "address": "Byaranayakanahalli, Doddabale Post, Nelamangala Taluk, Bangalore Rural District",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_048",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 48,
+          "pdfPage": 43
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_049",
+      "name": "Dr. T. Thimmaiah Institute of Technology, KGF",
+      "location": "Kolar Gold Fields",
+      "address": "Oorgaum Post, Kolar Gold Fields 563120",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_049",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 49,
+          "pdfPage": 43
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_050",
+      "name": "East Point College of Engineering & Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "Jnana Prabha, Bidarahalli, Virgonagar Post, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_050",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 50,
+          "pdfPage": 44
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_051",
+      "name": "East West College of Engineering, Yelahanka, Bangalore",
+      "location": "Bangalore",
+      "address": "No. 13 Sector A, Yelahanka New Town, Yelahanka, Bangalore 560064",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_051",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 51,
+          "pdfPage": 44
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_052",
+      "name": "East West Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "SY. No. 63, Off Magadi Main Road, Vishwaneedam Post, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_052",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 52,
+          "pdfPage": 45
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_053",
+      "name": "Future Forge Engineering Academy",
+      "location": "Hubli",
+      "address": "Vidyanagar, Hubli",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_053",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 53,
+          "pdfPage": 45
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_054",
+      "name": "G M Institute of Technology, Davanagere",
+      "location": "Davanagere",
+      "address": "Post Box No. 4, P.B. Road, Davangere",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_054",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 54,
+          "pdfPage": 46
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_055",
+      "name": "G Madegowda Institute of Technology, Bharathinagara, Maddur, Mandya",
+      "location": "Maddur, Mandya",
+      "address": "Bharathinagara (K M Doddy), Maddur TQ, Mandya",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_055",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 55,
+          "pdfPage": 46
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_056",
+      "name": "G S S S Institute of Engineering & Technology for Women, Mysore",
+      "location": "Mysore",
+      "address": "K.R.S. Road, Metagalli Industrial Area, Mysore-16",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "womenOnly": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_056",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 56,
+          "pdfPage": 47
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_057",
+      "name": "Global Academy of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "Ideal Homes Township, Rajarajeshwarinagar, Bangalore 560098",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_057",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 57,
+          "pdfPage": 47
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_058",
+      "name": "Gopalan College of Engineering & Management, K.R. Puram, Bangalore",
+      "location": "Bangalore",
+      "address": "Sonnenahalli, Hoodi Village, ITPL Road, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_058",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 58,
+          "pdfPage": 48
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_059",
+      "name": "H K E's Society's Sir M Visvesvaraya College of Engineering, Raichur",
+      "location": "Raichur",
+      "address": "Yeramarus Camp, Raichur 584135",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_059",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 59,
+          "pdfPage": 48
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_060",
+      "name": "H N N College of Engineering",
+      "location": "Bengaluru",
+      "address": "Bengaluru",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_060",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 60,
+          "pdfPage": 49
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_061",
+      "name": "Harsha Institute of Technology",
+      "location": "Nelamangala, Bengaluru Rural",
+      "address": "Varadanayakana Hally Village, Nelamangala Taluk, Benaluru Rural",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_061",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 61,
+          "pdfPage": 49
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_062",
+      "name": "Hira Sugar Institute of Technology, Nidasoshi",
+      "location": "Nidasoshi, Belgaum",
+      "address": "Nidaoshi, Taluka: Hukeri, District: Belgaum",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_062",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 62,
+          "pdfPage": 50
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_063",
+      "name": "Impact College of Engineering & Applied Sciences, Bangalore",
+      "location": "Bangalore",
+      "address": "Kodigehalli, Sahakaranagar South, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_063",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 63,
+          "pdfPage": 50
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_064",
+      "name": "ISBR College of Engineering and Technology",
+      "location": "Bangalore",
+      "address": "29-P1 and 30, Electronic City, Phase-2, Bangalore 560100",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_064",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 64,
+          "pdfPage": 51
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_065",
+      "name": "J S S Academy of Technical Education, Bangalore",
+      "location": "Bangalore",
+      "address": "JSSATE Campus, Uttarahalli-Kengeri Road, Bangalore 560060",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_065",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 65,
+          "pdfPage": 51
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_066",
+      "name": "Jain College of Engineering and Research, Belgaum",
+      "location": "Belgaum",
+      "address": "Shreyas CTS 1598, Adajcent to to Foundry Cluster, Near Dutch Industrial Estate, Channamma Nagar, Anagol, Belgavi",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_066",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 66,
+          "pdfPage": 52
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_067",
+      "name": "Jain College of Engineering and Technology, Hubballi",
+      "location": "Hubballi",
+      "address": "404/4, 404/5, Sai Nagar, Unkal, Hubli",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_067",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 67,
+          "pdfPage": 52
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_068",
+      "name": "Jain College of Engineering, Machche, Belgaum",
+      "location": "Belgaum",
+      "address": "T.S. Nagar, Hunchanhatti Road, Macche, Belgaum 590014",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_068",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 68,
+          "pdfPage": 53
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_069",
+      "name": "Jain Institute of Technology, Davanagere",
+      "location": "Davanagere",
+      "address": "323, Bada Cross, Near Blind School, Avaragere, Davangere",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_069",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 69,
+          "pdfPage": 53
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_070",
+      "name": "Jawaharlal Nehru New College of Engineering, Shimoga",
+      "location": "Shimoga",
+      "address": "P.B. No. 128, Navule, Shimoga",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_070",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 70,
+          "pdfPage": 54
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_071",
+      "name": "Jnanavikasa Institute of Technology, Bidadi, Ramanagar",
+      "location": "Bidadi, Ramanagar",
+      "address": "Vidya Soudha, 32nd K.M. Bangalore-Mysore High Way",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_071",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 71,
+          "pdfPage": 54
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_072",
+      "name": "Jyothi Institute of Technology, Kanakapura Road, Bangalore",
+      "location": "Bangalore",
+      "address": "Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_072",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 72,
+          "pdfPage": 55
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_073",
+      "name": "K L E S's K L E College of Engineering & Technology, Chikkodi, Belgaum Dist.",
+      "location": "Chikkodi, Belgaum",
+      "address": "Banantikodi Road, Chikodi, Belgaum 591201",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_073",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 73,
+          "pdfPage": 55
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_074",
+      "name": "K L S Viswanathrao Deshpande Institute of Technology, Haliyal",
+      "location": "Haliyal",
+      "address": "Udyog Vidya Nagar, Dandeli Road, Haliyal 581329",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_074",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 74,
+          "pdfPage": 56
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_075",
+      "name": "K N S Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "Thirumenahalli, Heggadenagar-Kogilu Road, Yelahanka, Bangalore 560064",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_075",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 75,
+          "pdfPage": 56
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_076",
+      "name": "K S Institute of Technology, Raghuvanahalli, Bangalore",
+      "location": "Bangalore",
+      "address": "#14, Raguvanahalli, Kanakapura Main Road, Bangalore 560062",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_076",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 76,
+          "pdfPage": 57
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_077",
+      "name": "K S School of Engineering & Management, Mallasandra, Bangalore",
+      "location": "Bangalore",
+      "address": "#15/1, Mallasandra, Off Kanakapura Road, Bangalore 560062",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_077",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 77,
+          "pdfPage": 57
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_078",
+      "name": "K V G College of Engineering, Sullia",
+      "location": "Sullia, Dakshina Kannada",
+      "address": "Kurunjibhag, Sullia Taluk, Dakshina Kannada 574327",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_078",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 78,
+          "pdfPage": 58
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_079",
+      "name": "K.L.S. Gogte Institute of Technology, Belgaum",
+      "location": "Belgaum",
+      "address": "Jnana Ganga, Udyambag, Belgaum",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_079",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 79,
+          "pdfPage": 58
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_080",
+      "name": "Kalpataru Institute of Technology, Tiptur",
+      "location": "Tiptur",
+      "address": "B.H. Road, Hassan Circle, Tiptur 572202",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_080",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 80,
+          "pdfPage": 59
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_081",
+      "name": "Karavali Institute of Technology, Neermarga, Mangalore",
+      "location": "Mangalore",
+      "address": "Padu Post, Via Pedumale, Neerumarga, Mangalore 575029",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_081",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 81,
+          "pdfPage": 59
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_082",
+      "name": "Koshys Institute of Technology",
+      "location": "Bengaluru",
+      "address": "Bengaluru",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_082",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 82,
+          "pdfPage": 60
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_083",
+      "name": "Krupanidhi Institute of Technology",
+      "location": "Varthur Hobli",
+      "address": "No 12/1, Chikkabellandur, Carmelaram Post, Varthur Hobli, Off Sarjapur Road",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_083",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 83,
+          "pdfPage": 60
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_084",
+      "name": "Lingarajappa Engineering College, Bidar",
+      "location": "Bidar",
+      "address": "Survey No. 25/1, Gornalli, Bidar",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_084",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 84,
+          "pdfPage": 61
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_085",
+      "name": "M S Engineering College, Bangalore",
+      "location": "Bangalore",
+      "address": "Navarathna Agrahara, Sadahalli Post, Near BIAL, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_085",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 85,
+          "pdfPage": 61
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_086",
+      "name": "M S Ramaiah Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "Vidya Soudha, MSR Nagar, MSRIT Post, Bangalore 560054",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_086",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 86,
+          "pdfPage": 62
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_087",
+      "name": "Maharaja Institute of Technology Mysore, Belawadi, Srirangapatna, Mandya",
+      "location": "Srirangapatna, Mandya",
+      "address": "Behind K R Mills, Belawadi Village, Naguvanahalli Panchayat, Srirangapatna Taluk, Mandya District",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_087",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 87,
+          "pdfPage": 63
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_088",
+      "name": "Maharaja Institute of Technology, Tandavapura, Mysore",
+      "location": "Tandavapura, Mysore",
+      "address": "Thandavapura Villaga, On National Highway, Nanjanagud Taluk, Mysore District",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_088",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 88,
+          "pdfPage": 63
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_090",
+      "name": "Mangalore Institute of Technology & Engineering, Moodabidri, Mangalore",
+      "location": "Moodabidri, Mangalore",
+      "address": "Badaga Mijar, Moodbidri, Mangalore TQ 574225, DK",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_090",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 90,
+          "pdfPage": 65
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_091",
+      "name": "Maratha Mandal Engineering College, Belgaum",
+      "location": "Belgaum",
+      "address": "RS. No. 104, Halbhavi Village, Post: New Vantmuri, Via Kakati, Taluka & Dist. Belgaum 591113",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_091",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 91,
+          "pdfPage": 65
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_092",
+      "name": "Moodalakatte Institute of Technology, Kundapura, Udupi",
+      "location": "Kundapura, Udupi",
+      "address": "Moodlakatte, Kundapura Taluk, Udupi District",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_092",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 92,
+          "pdfPage": 66
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_093",
+      "name": "Mysore College of Engineering and Management, Mysore",
+      "location": "Mysore",
+      "address": "Chikahalli, Varuna Hobali, Near Big Banyan Tree, TN Road, Mysore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_093",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 93,
+          "pdfPage": 66
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_094",
+      "name": "Mysuru Royal Institute of Technology, Lakshmipura Road, Mysuru",
+      "location": "Lakshmipura Road, Mysuru",
+      "address": "Lakshmipura Road, Off Mysuru-Bengaluru Highway, Mandya",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_094",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 94,
+          "pdfPage": 67
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_095",
+      "name": "Nagarjuna College of Engineering & Technology, Venkatagiri Kote, Devanahalli, Bangalore Rural",
+      "location": "Devanahalli, Bangalore Rural",
+      "address": "Mudugurki, Venkatagiri Kote, Devanahalli, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_095",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 95,
+          "pdfPage": 67
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_096",
+      "name": "Navkis College of Engineering, KIADB Industrial Area, Thimmanahally, Hassan",
+      "location": "Hassan",
+      "address": "P.B. No. 55, NH-48, KIADB Industrial Area, Thimmanahally, Hassan 573201",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_096",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 96,
+          "pdfPage": 68
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_097",
+      "name": "Navodaya Institute of Technology, Raichur",
+      "location": "Raichur",
+      "address": "Navodaya Nagar, Manatralayam Road, Raichur",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_097",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 97,
+          "pdfPage": 68
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_098",
+      "name": "New Ebenezer Institute of Technology",
+      "location": "Bengaluru",
+      "address": "Hennur Bagalur Main Road, Kothnur Post, Bengaluru Urban",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_098",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 98,
+          "pdfPage": 69
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_101",
+      "name": "P E S Institute of Technology & Management, Shimoga",
+      "location": "Shimoga",
+      "address": "Guddadaarakere, Kotegangoorsagar Road, Shimoga",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_101",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 101,
+          "pdfPage": 70
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_102",
+      "name": "Proudadevaraya Institute of Technology, Hospet",
+      "location": "Hospet, Bellary",
+      "address": "Shah Bhavarlal Babulal Nahar Campus, T.B. Dam Road, Beside TSP Limited, Hospet 583225, Bellary District",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_102",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 102,
+          "pdfPage": 71
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_103",
+      "name": "R V Institute of Technology and Management, Bengaluru",
+      "location": "Bengaluru",
+      "address": "Kothanur, 8th Phase J.P. Nagar, Bengaluru 560078",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_103",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 103,
+          "pdfPage": 71
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_104",
+      "name": "R. V. College of Engineering, Bangalore",
+      "location": "Bangalore",
+      "address": "R.V. Vidyaniketan Post, Mysore Road, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_104",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 104,
+          "pdfPage": 72
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_105",
+      "name": "R.L. Jalappa Institute of Technology, Doddaballapura",
+      "location": "Doddaballapura, Bangalore Rural",
+      "address": "Kodigehalli, Doddaballapur 561203, Bangalore Rural",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_105",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 105,
+          "pdfPage": 72
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_106",
+      "name": "R.R. Institute of Technology, Chikkabanavara, Bangalore",
+      "location": "Bangalore",
+      "address": "No. 67, Raja Reddy Layout, Near Chikkabanavara Railway Station, Chikkabanavara, Bangalore 560090",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_106",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 106,
+          "pdfPage": 73
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_107",
+      "name": "R.T.E. Soceity's Rural Engineering College, Hulkoti",
+      "location": "Hulkoti, Gadag",
+      "address": "Hulkoti 582205, Gadag",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_107",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 107,
+          "pdfPage": 73
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_108",
+      "name": "Rajarajeswari College of Engineering, Bangalore",
+      "location": "Bangalore",
+      "address": "#14, Ramoholli Cross, Kumbalgodu, Mysore Road, Bangalore 560074",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_108",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 108,
+          "pdfPage": 74
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_109",
+      "name": "Rajeev Institute of Technology, Hassan",
+      "location": "Hassan",
+      "address": "Plot 1-D(P-1), Growth Centre, Industrial Area, Bangalore Mangalore Bypass Road, Hassan 573201",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_109",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 109,
+          "pdfPage": 75
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_110",
+      "name": "Rajiv Gandhi Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "Cholangar, R.T. Nagar Post, Hebbal, Bangalore 560032",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_110",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 110,
+          "pdfPage": 76
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_111",
+      "name": "Rao Bahadur Y. Mahabaleswarappa Engineering College, Bellary",
+      "location": "Bellary",
+      "address": "Contonment, Bellary 583104",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_111",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 111,
+          "pdfPage": 76
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_112",
+      "name": "Rathinam Institute of Technology",
+      "location": "Bengaluru South",
+      "address": "Doddakammanahally Village, Begur Hobli, Bengaluru South 560076",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_112",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 112,
+          "pdfPage": 77
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_113",
+      "name": "RNS Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "Channasandra, Uttarahalli-Kengeri Main Road, Subramanyapura Post, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_113",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 113,
+          "pdfPage": 77
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_114",
+      "name": "S E A College of Engineering & Technology, Virgonagar, Bangalore",
+      "location": "Bangalore",
+      "address": "Ekta Nagar, Basavanapura, Virgo Nagar Post, Bangalore 560049",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_114",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 114,
+          "pdfPage": 78
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_115",
+      "name": "S J C Institute of Technology, Chickkaballapur",
+      "location": "Chickkaballapur",
+      "address": "P B No. 20, B B Road, Chickballapur, Chickballapur District",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_115",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 115,
+          "pdfPage": 78
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_116",
+      "name": "S.S.E.T.S.S.G. Balekundri Institute of Technology, Shivabasavanagar, Belgaum",
+      "location": "Belgaum",
+      "address": "Shivabasava Nagar, Belgaum 590010",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_116",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 116,
+          "pdfPage": 79
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_117",
+      "name": "Sahyadri College of Engineering & Management, Adyar, Mangalore",
+      "location": "Mangalore",
+      "address": "Sahyadri Campus, N.H. 48, Adyar, Mangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_117",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 117,
+          "pdfPage": 79
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_118",
+      "name": "Sai Vidya Institute of Technology, Rajanakunte, Bangalore",
+      "location": "Bangalore",
+      "address": "Rajanukunte, Doddballapura Road, Via: Yelahanka, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_118",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 118,
+          "pdfPage": 80
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_119",
+      "name": "Sambhram Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "Ambabhavani Temple Road, M.S. Palya, Jalahalli East, Vidyaranyapura Post, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_119",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 119,
+          "pdfPage": 80
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_120",
+      "name": "Sampoorna Group of Institutions, Channapatna, Bangalore South",
+      "location": "Channapatna, Bangalore South",
+      "address": "Channapatna, Bangalore South",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_120",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 120,
+          "pdfPage": 81
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_121",
+      "name": "Secab Institute of Engineering & Technology, Bijapur",
+      "location": "Bijapur",
+      "address": "424, Nauraspur, Bagalkot Road, Hudco Cross, Bijapur 586101",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_121",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 121,
+          "pdfPage": 81
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_122",
+      "name": "Seshadripuram Institute of Technology Mysuru",
+      "location": "Mysuru",
+      "address": "Plot No. 4, 5, 6A, 6B & 7B, Kadakola Industrial Area, Kadakola, Jayapura Hobli, Mysuru 571311, Karnataka, India",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_122",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 122,
+          "pdfPage": 82
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_123",
+      "name": "Shetty Institute of Technology, Gulbarga",
+      "location": "Gulbarga",
+      "address": "5th KM Rajapur Shahabad Road, Gulbarga",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_123",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 123,
+          "pdfPage": 82
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_124",
+      "name": "Shreedevi Institute of Technology, Mangalore",
+      "location": "Mangalore",
+      "address": "Airport Road, Kenjar Village, Malavoor Panchayat, Dakshina Kannada",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_124",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 124,
+          "pdfPage": 83
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_125",
+      "name": "Shri Madhwa Vadiraja Institute of Technology and Management, Udupi",
+      "location": "Udupi",
+      "address": "Vishwothama Nagar",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_125",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 125,
+          "pdfPage": 83
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_126",
+      "name": "Shri Swami Nagabhushan Gurukul College of Engineering and Technology",
+      "location": "Chadachana, Vijayapura",
+      "address": "Post Halasangi Taluka, Chadachana, Vijayapura",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_126",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 126,
+          "pdfPage": 84
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_127",
+      "name": "Shridevi Institute of Engineering & Technology, Tumkur",
+      "location": "Tumkur",
+      "address": "Marelenahally, Sira Road, Tumkur",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_127",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 127,
+          "pdfPage": 84
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_128",
+      "name": "Siddaganga Institute of Technology, Tumkur",
+      "location": "Tumkur",
+      "address": "B.H. Road, Tumkur",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_128",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 128,
+          "pdfPage": 85
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_129",
+      "name": "Sir M V School of Architecture, Hunasamaranahalli, Bangalore",
+      "location": "Bangalore",
+      "address": "Krishnadevarayanagar, Hunasamaranahalli, Via Yelahanka, Bangalore 562157",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_129",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 129,
+          "pdfPage": 85
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_130",
+      "name": "Sir M. Visvesvaraya Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "Krishnadevarayanagar, Hunasamaranahalli, Via Yelahanka, Bangalore 562157",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_130",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 130,
+          "pdfPage": 86
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_131",
+      "name": "SJB Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "BGS Health & Education City, No 67, Uttarahalli Road, Kengeri, Bangalore-60",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_131",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 131,
+          "pdfPage": 87
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_132",
+      "name": "SJB School of Achitecture & Planning, Uthrahalli Road, Kengeri, Bangalore",
+      "location": "Bangalore",
+      "address": "67 BGS Health and Education City, Uttarahalli Road, Kengeri, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_132",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 132,
+          "pdfPage": 87
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_133",
+      "name": "Smt. Kamala & Sri Venkappa M. Agadi College of Engineering & Technology, Gadag",
+      "location": "Laxmeshwar, Gadag",
+      "address": "Savanur Road, Gulaganjikoppa, Laxmeshwar, Dist: Gadag",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_133",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 133,
+          "pdfPage": 88
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_134",
+      "name": "Sri Basaveswara Institute of Technology, Madenur Gate, B.H. Road, Tiptur",
+      "location": "Tiptur",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_134",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 134,
+          "pdfPage": 88
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_136",
+      "name": "Sri Krishna Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "No. 29, Hesaraghatta Main Road, Chimney Hills, Chikkabanavara Post, Bangalore 560090",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_136",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 136,
+          "pdfPage": 89
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_137",
+      "name": "Sri Revana Siddeswara Institute of Technology, Bangalore",
+      "location": "Bangalore North",
+      "address": "Chokkanahalli, Chikkajala, Bangalore North 562157",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_137",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 137,
+          "pdfPage": 89
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_138",
+      "name": "Sri Sairam College of Engineering, Anekal, Bangalore",
+      "location": "Anekal, Bangalore",
+      "address": "Sai Leo Nagar, Guddanahalli Village, Samandur Post, Anekal",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_138",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 138,
+          "pdfPage": 90
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_139",
+      "name": "Sri Siddhartha School of Engineering, Tumkur",
+      "location": "Tumkur",
+      "address": "NH-4, Kesaramadu Post, Kyathasandra, Tumkur",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_139",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 139,
+          "pdfPage": 90
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_140",
+      "name": "Sri Taralabalu Jagadguru Institute of Technology, Ranebennur",
+      "location": "Ranebennur, Haveri",
+      "address": "P B Road (NH4), Ranebennur 581115, Haveri District",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_140",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 140,
+          "pdfPage": 91
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_141",
+      "name": "Sri Venkateshwara College of Engineering, Bangalore",
+      "location": "Bengaluru North",
+      "address": "Vidyanagar, Bengaluru International Airport Road, Bettahalasur Post, Bengaluru North, Bengaluru 562157",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_141",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 141,
+          "pdfPage": 91
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_142",
+      "name": "T. John Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "#86/1, Kammanahalli, Gottigere, Bannerugatta Road, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_142",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 142,
+          "pdfPage": 92
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_144",
+      "name": "Tontadarya College of Engineering, Gadag",
+      "location": "Gadag",
+      "address": "Mundaragi Road, Gadag 582101",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_144",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 144,
+          "pdfPage": 93
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_145",
+      "name": "V S M's Somashekhar R Kothiwale Institute of Technology, Nippani, Belgaum",
+      "location": "Nippani, Belgaum",
+      "address": "Basav-Vidya Nagar, Belgaum",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_145",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 145,
+          "pdfPage": 93
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_146",
+      "name": "Veerappa Nisty Engineering College, Shorapur, Yadigir",
+      "location": "Shorapur, Yadigir",
+      "address": "Post: Hasnapur, TQ: Shorapur, Dist: Yadgir",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_146",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 146,
+          "pdfPage": 94
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_147",
+      "name": "Vemana Institute of Technology, Bangalore",
+      "location": "Bangalore",
+      "address": "#1, Mahayogi Vemana Road, 3rd Block, Kormangala, Bangalore 560034",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_147",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 147,
+          "pdfPage": 94
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_148",
+      "name": "Vidya Vardhaka College of Engineering, Mysore",
+      "location": "Mysore",
+      "address": "P.B. No. 206, Gokulam 3rd Stage, Mysore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_148",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 148,
+          "pdfPage": 95
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_149",
+      "name": "Vidya Vikas Institute of Engineering & Technology, Mysore",
+      "location": "Mysore",
+      "address": "#127, Alanahally, Alanahally Post, Mysore-Bannur Road, Mysore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_149",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 149,
+          "pdfPage": 95
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_150",
+      "name": "Vijaya Vittala Institute of Technology, Doddagubbi, Hennur Bagalur Road, Bangalore",
+      "location": "Bangalore",
+      "address": "#35/1, Dodda Gubbi Post, Hennur-Bagaluru Road, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_150",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 150,
+          "pdfPage": 96
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_151",
+      "name": "Vivekananada College of Engineering Technology, Puttur",
+      "location": "Puttur, Dakshina Kannada",
+      "address": "Neharu Nagara, Puttur Taluk, Dakshina Kannada",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_151",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 151,
+          "pdfPage": 96
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_152",
+      "name": "Vivekananada Institute of Technology, Kengeri, Bangalore",
+      "location": "Bangalore",
+      "address": "Gudimavu Village, Kengeri (Hobli), Near Kumbalagodu, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_152",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 152,
+          "pdfPage": 97
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_C_153",
+      "name": "Yenepoya Institute of Technology, Mangalore",
+      "location": "Mangalore",
+      "address": "Vidyanagar, N.H. 13, Thodar Mijar Post, Moodbidri, Mangalore TQ",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_C_153",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "C",
+          "serialNumber": 153,
+          "pdfPage": 97
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_001",
+      "name": "A J Institute of Engineering and Technology, Kottar Chowki Boloor Village, Mangalore",
+      "location": "Mangalore",
+      "address": "Kottara Chowki Boloor Village, Dakshina Kannada",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_001",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 1,
+          "pdfPage": 99
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_002",
+      "name": "Anjuman Institute of Technology & Management, Bhatkal",
+      "location": "Bhatkal",
+      "address": "Anjumanabad, Bhatkal, U K Dist, 581320",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_002",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 2,
+          "pdfPage": 99
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_003",
+      "name": "Bahubali College of Engineering, Shravanabelagola, Hassan",
+      "location": "Shravanabelagola, Hassan",
+      "address": "Gommatanagara, Shravanabelagola 573135, Hassan",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_003",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 3,
+          "pdfPage": 100
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_004",
+      "name": "Beary's Institute of Technology, Boliar Village, Bantwal TQ, Mangalore",
+      "location": "Bantwal, Mangalore",
+      "address": "Lands End, Innoli, Boliyar Village, Near Mangalore University, Mangalore 574153",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_004",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 4,
+          "pdfPage": 100
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_005",
+      "name": "Canara Engineering College, Bantwal",
+      "location": "Bantwal, Dakshina Kannada",
+      "address": "Benjanapadavu, Bantwal 574219, Dakshina Kannada Dist",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_005",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 5,
+          "pdfPage": 101
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_006",
+      "name": "Ghousia Engineering College, Ramanagara",
+      "location": "Ramanagara",
+      "address": "Bangalore-Mysore Road, Ramanagara",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_006",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 6,
+          "pdfPage": 101
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_007",
+      "name": "Ghousia Institute of Technology for Women, Bangalore",
+      "location": "Bangalore",
+      "address": "Hosur Road, DRC Post, Bangalore-29",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "womenOnly": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_007",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 7,
+          "pdfPage": 102
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_008",
+      "name": "Gurunanak Dev Engineering College, Bidar",
+      "location": "Bidar",
+      "address": "Mailoor Road, Bidar 585403",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_008",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 8,
+          "pdfPage": 102
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_009",
+      "name": "H.K.B.K. College of Engineering, Bangalore",
+      "location": "Bangalore",
+      "address": "#22/1, Nagawara, Bangalore 560045",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_009",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 9,
+          "pdfPage": 103
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_010",
+      "name": "K C T Engineering College, Gulbarga",
+      "location": "Gulbarga",
+      "address": "KCT Campus, Qamar Ul Islam Colony, Roza B, Gulbarga 585104",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_010",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 10,
+          "pdfPage": 103
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_011",
+      "name": "M V J College of Engineering, Bangalore",
+      "location": "Bangalore",
+      "address": "Near ITPB, Channasandra, Kadugodi Post, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_011",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 11,
+          "pdfPage": 104
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_012",
+      "name": "New Horizon College of Engineering, Varthur, Bangalore",
+      "location": "Bangalore",
+      "address": "Ring Road, Near Marathalli, Bellandur Post, Kadubhisanahalli, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_012",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 12,
+          "pdfPage": 104
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_013",
+      "name": "P A College of Engineering, Kairangal, Bantwala TQ, Mangalore",
+      "location": "Bantwala, Mangalore",
+      "address": "Nadupadav, Near Mangalore University, Montepadav Post, Kairangala Village, Bantwal-Mangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_013",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 13,
+          "pdfPage": 105
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_014",
+      "name": "S D M Institute of Tech., Ujire, Dakshina Kannada",
+      "location": "Ujire, Dakshina Kannada",
+      "address": "Ujire 574240, Dakshina Kannada, Karnataka",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_014",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 14,
+          "pdfPage": 105
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_015",
+      "name": "SDM College of Engineering, Dharwad",
+      "location": "Dharwad",
+      "address": "Dhavalagiri, Kalghatgi Road, Dharwad",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_015",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 15,
+          "pdfPage": 106
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_016",
+      "name": "St. Joseph Engineering College, Mangalore",
+      "location": "Mangalore",
+      "address": "Mangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "autonomous": true,
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_016",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 16,
+          "pdfPage": 106
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_D_017",
+      "name": "The Oxford College of Engineering, Bangalore",
+      "location": "Bangalore",
+      "address": "Hosur Road, Bommanahalli, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "minorityInstitution": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_D_017",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "D",
+          "serialNumber": 17,
+          "pdfPage": 107
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_M_001",
+      "name": "University of Visvesvaraya College of Engineering (A State Autonomous Public University on IIT Model)",
+      "location": "Bangalore",
+      "address": "K R Circle, Bangalore",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "autonomous": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_M_001",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "M",
+          "serialNumber": 1,
+          "pdfPage": 108
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_001",
+      "name": "Adhichunchanagiri University (Formerly B G S Institute of Technology)",
+      "location": "Nagamangala, Mandya",
+      "address": "B.G. Nagara, Nagamangala Taluk, Mandya District 571448",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_001",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 1,
+          "pdfPage": 109
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_002",
+      "name": "Alliance University",
+      "location": "Bengaluru",
+      "address": "Central Campus, Chikkahadage Cross Chandapura-Anekal, Main Road, Bengaluru, Karnataka 562106",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_002",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 2,
+          "pdfPage": 110
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_003",
+      "name": "Amity University",
+      "location": "Devanahalli-Doddaballapur Road",
+      "address": "National Highway 648 (Old 207), Devanahalli-Doddaballapur Road",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_003",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 3,
+          "pdfPage": 111
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_004",
+      "name": "BMS University",
+      "location": "Bangalore",
+      "address": "Bull Temple Road, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_004",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 4,
+          "pdfPage": 111
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_005",
+      "name": "CMR University",
+      "location": "Bangalore",
+      "address": "Main Campus, Off Hennur Bagalur Main Road, Chagalatti, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_005",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 5,
+          "pdfPage": 112
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_006",
+      "name": "Dayananda Sagar University",
+      "location": "Harohalli, Ramanagar",
+      "address": "Devarakaggalahalli Village, Harohalli, Kanakapura Main Road, Ramanagar Dist",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_006",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 6,
+          "pdfPage": 113
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_007",
+      "name": "Garden City University",
+      "location": "Bangalore",
+      "address": "16th KM, Old Madras Road (Near K R Puram), Bangalore, Karnataka 560049",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_007",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 7,
+          "pdfPage": 113
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_008",
+      "name": "GM University",
+      "location": "Davangere",
+      "address": "Karur Village, Kasaba Hobli, Davangere Taluk and District",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_008",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 8,
+          "pdfPage": 114
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_009",
+      "name": "JSS Science and Technology University",
+      "location": "Mysuru",
+      "address": "JSS Technical Institutions Campus, Manasagangothri, Mysuru 570006",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_009",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 9,
+          "pdfPage": 115
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_010",
+      "name": "K L E Technological University, Belgaum Campus (Formerly KLE Dr M.S. Sheshagiri College of Engineering and Technology)",
+      "location": "Belgaum",
+      "address": "Udyambagh, Belgaum",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY_CAMPUS",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_010",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 10,
+          "pdfPage": 115
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_011",
+      "name": "Khaja Bandanawaz University",
+      "location": "Kalaburagi",
+      "address": "KBN University Street, Khaja Colony, Kalaburagi, Karnataka 585104",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_011",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 11,
+          "pdfPage": 116
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_012",
+      "name": "Kishkinda University",
+      "location": "Siruguppa, Ballari",
+      "address": "Mount View Campus, GP No 735, Hagaluru, Hosalli Gram Panchayath, Near Sindhigeri, Off 28 KM, Ballari-Siruguppa Road, Siruguppa Taluk 583120, Ballari District, Karnataka, India",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_012",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 12,
+          "pdfPage": 116
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_013",
+      "name": "KLE Technological University (Formerly BVBCET)",
+      "location": "Hubballi",
+      "address": "BVBhoomaraddi College Campus, Vidyanagar, Hubballi",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_013",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 13,
+          "pdfPage": 117
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_014",
+      "name": "M. S. Ramaiah University of Applied Sciences",
+      "location": "Bangalore",
+      "address": "University House, Gnanagangothri Campus, New BEL Road, MSR Road, Bangalore 560054",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_014",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 14,
+          "pdfPage": 117
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_015",
+      "name": "PES University",
+      "location": "Bangalore",
+      "address": "100 Feet Ring Road, Banashankari, 3rd Stage, Hosakerehalli, Near DSERT, Bangalore, Karnataka 560085",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_015",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 15,
+          "pdfPage": 118
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_016",
+      "name": "PES University (Electronic City Campus)",
+      "location": "Bengaluru",
+      "address": "Hosur Road, Konappana Agrahara, Electronic City, Bengaluru, Karnataka 560100",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY_CAMPUS",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_016",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 16,
+          "pdfPage": 118
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_017",
+      "name": "Presidency University",
+      "location": "Bengaluru",
+      "address": "Itgalpura, Rajanukunte, Yelahanka, Bengaluru 560064",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_017",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 17,
+          "pdfPage": 119
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_018",
+      "name": "Rai Technological University",
+      "location": "Doddaballapur, Bengaluru",
+      "address": "11th Mile Gallu, Doddaballapur-Nelamangala Road, Mallohalli Village, Kadanur, Doddaballapur Taluk, Bengaluru",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_018",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 18,
+          "pdfPage": 120
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_019",
+      "name": "Ramaiah University College of Engineering (A Constituent College of M.S. Ramaiah University of Applied Sciences)",
+      "location": "Bangaluru",
+      "address": "No 15, KIADB Industrial Area, Bommasandra Jigani Link Road, Bangaluru 560105",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "CONSTITUENT_COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_019",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 19,
+          "pdfPage": 120
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_020",
+      "name": "REVA University",
+      "location": "Bangalore",
+      "address": "Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore 560064",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_020",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 20,
+          "pdfPage": 121
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_021_1",
+      "name": "RV University",
+      "location": "Nanjanagudu",
+      "address": "Polt No 46, 47, 60, 610P, KIADB Industrial Area, Nanjanagudu, Karnataka 571302",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY_CAMPUS",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_021_1",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 21,
+          "pdfPage": 122
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_021_2",
+      "name": "RV University",
+      "location": "Bangalore",
+      "address": "R.V. Vidyaniketan Post, Mysore Road, Bangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY_CAMPUS",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_021_2",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 21,
+          "pdfPage": 122
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_022",
+      "name": "Sapthagiri NPS University",
+      "location": "Bangaluru",
+      "address": "#14/5, Chikkasandra, Hesaraghatta Main Road, Bangaluru",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_022",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 22,
+          "pdfPage": 123
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_023",
+      "name": "School of Planning and Architecture, University of Mysore",
+      "location": "Mysore",
+      "address": "2nd Floor, Senate Bhavan, Manasagangotri P.O., Mysore",
+      "type": "GOVERNMENT",
+      "state": "Karnataka",
+      "institutionKind": "CONSTITUENT_COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_023",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 23,
+          "pdfPage": 123
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_024",
+      "name": "Sharanbasava University (Exclusively for Women) (Formerly Goduati Engineering College for Women)",
+      "location": "Kalaburagi",
+      "address": "Sharnbasveshwara Institutions Campus, Kalaburagi (Gulbarga) 585103, Karnataka",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY_CAMPUS",
+      "womenOnly": true,
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_024",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 24,
+          "pdfPage": 123
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_025",
+      "name": "Sharanbasava University (Formerly Appa Institute of Engineering and Tech)",
+      "location": "Kalaburagi",
+      "address": "Sharnbasveshwara Institutions Campus, Kalaburagi (Gulbarga) 585103, Karnataka",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY_CAMPUS",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_025",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 25,
+          "pdfPage": 124
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_026",
+      "name": "Sri Jagadguru Murugharajendra University (SJM Institute of Technology)",
+      "location": "Chitradurga",
+      "address": "P B No 73, NH-4 Bye Pass, Chitradurga",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_026",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 26,
+          "pdfPage": 124
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_027",
+      "name": "Srinivas Institute of Technology, Mangalore (Constituent College of Srinivasa University (Private University))",
+      "location": "Mangalore",
+      "address": "Srinivas Campus, Valachil, Arkula Village, Farangipete Post, Mangalore",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "CONSTITUENT_COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_027",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 27,
+          "pdfPage": 125
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_028",
+      "name": "Srinivas University",
+      "location": "Mangaluru",
+      "address": "Srinivas Campus, Mukka, Mangaluru",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_028",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 28,
+          "pdfPage": 125
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_029",
+      "name": "The Chanakya University",
+      "location": "Devanahalli",
+      "address": "No 29, Haraluru, Devanahalli Taluk (Near Bengaluru Internationla Airport)",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_029",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 29,
+          "pdfPage": 126
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_O_030",
+      "name": "Vidyashilp University",
+      "location": "Bengaluru",
+      "address": "#125, Bettenahalli, Kundana Hobli, Chapparkallu Road, Bengaluru, Karnataka 562110",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_O_030",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "O",
+          "serialNumber": 30,
+          "pdfPage": 126
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_P_001",
+      "name": "Gandhi Institute of Technology and Management GITAM Off Campus Bengaluru",
+      "location": "Doddaballapur, Bengaluru",
+      "address": "NH 207, Nagadenehalli, Doddaballapur Taluk, Bengaluru 561203",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "UNIVERSITY_CAMPUS",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_P_001",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "P",
+          "serialNumber": 1,
+          "pdfPage": 127
+        }
+      ]
+    },
+    {
+      "collegeCode": "KA2026_P_002",
+      "name": "Sri Siddhartha Institute of Technology",
+      "location": "Tumkur",
+      "address": "Maralur, Tumkur",
+      "type": "PRIVATE",
+      "state": "Karnataka",
+      "institutionKind": "COLLEGE",
+      "matrixListings": [
+        {
+          "entryId": "KA2026_P_002",
+          "sourceId": "KA_ED101_TEC2026",
+          "academicYear": 2026,
+          "annexure": "P",
+          "serialNumber": 2,
+          "pdfPage": 128
+        }
+      ]
+    }
+  ]
+}

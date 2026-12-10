@@ -81,8 +81,18 @@ func (c *Client) Propose(ctx context.Context, j ports.Job) (ports.PoolID, error)
 	return ports.PoolID(env.Data.PoolID), nil
 }
 
+func (c *Client) LoadContext(ctx context.Context, round int, payload any) error {
+	endpoint := fmt.Sprintf("%s/api/v1/rounds/%d/context", c.baseURL, round)
+	var env envelope[json.RawMessage]
+	return c.do(ctx, http.MethodPut, endpoint, payload, &env)
+}
+
 func (c *Client) get(ctx context.Context, endpoint string, out any) error {
-	err := httpx.DoJSON(ctx, c.http, http.MethodGet, endpoint, nil, nil, out)
+	return c.do(ctx, http.MethodGet, endpoint, nil, out)
+}
+
+func (c *Client) do(ctx context.Context, method, endpoint string, body, out any) error {
+	err := httpx.DoJSON(ctx, c.http, method, endpoint, nil, body, out)
 	if err != nil {
 		var se *httpx.StatusError
 		if errors.As(err, &se) {

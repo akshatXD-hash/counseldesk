@@ -13,10 +13,11 @@ import (
 type State string
 
 const (
-	Running   State = "RUNNING"
-	Completed State = "COMPLETED"
-	Failed    State = "FAILED"
-	Cancelled State = "CANCELLED"
+	NotStarted State = "NOT_STARTED"
+	Running    State = "RUNNING"
+	Completed  State = "COMPLETED"
+	Failed     State = "FAILED"
+	Cancelled  State = "CANCELLED"
 )
 
 var (
@@ -104,6 +105,20 @@ func (e *Engine) Round(n int) *Round {
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	return e.rounds[n]
+}
+
+func (e *Engine) AllRoundStatuses() []Status {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	out := make([]Status, 0, 3)
+	for n := 1; n <= 3; n++ {
+		if r := e.rounds[n]; r != nil {
+			out = append(out, r.Status())
+		} else {
+			out = append(out, Status{Round: n, State: NotStarted})
+		}
+	}
+	return out
 }
 
 func (e *Engine) StartRound(n int) (*Round, error) {

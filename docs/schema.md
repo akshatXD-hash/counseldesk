@@ -46,7 +46,7 @@ records, not embedded copies. E1 services enforce reference existence and consis
 | --- | --- |
 | Student / students | applicationNumber (CET/application code), academicYear, name, dateOfBirth (past), email (normalized), passwordHash (encoded bcrypt/Argon2id, hidden), rank (positive integer), category (code); eligibilityGroups defaults []; verificationStatus defaults PENDING; status defaults REGISTERED |
 | Admin / admins | name, email, passwordHash; role defaults COUNSELLING_ADMIN; status defaults ACTIVE |
-| College / colleges | collegeCode, name, location, type (GOVERNMENT/AIDED/PRIVATE); optional HTTP(S) website; isActive defaults true |
+| College / colleges | collegeCode, name (up to 300 characters), location, type (GOVERNMENT/AIDED/PRIVATE); optional address, state, institutionKind (COLLEGE/UNIVERSITY/UNIVERSITY_CAMPUS/CONSTITUENT_COLLEGE), autonomous, minorityInstitution, womenOnly, HTTP(S) website; matrixListings defaults []; isActive defaults true |
 | Branch / branches | college reference, name, programCode, programType, department, durationYears (integer 1–8); isActive defaults true |
 | RuleSet / rule_sets | academicYear, version, name, createdBy Admin; ordered nonempty seatCategories with category, nonempty distinct allowedStudentCategories, requiredEligibilityGroups default [], requiresVerification default true |
 | Round / rounds | academicYear, roundNumber, name, managedBy Admin, ruleSet reference, startDate, preferenceDeadline, endDate; status defaults DRAFT; allowUpgrade/allowRelease default true; optional publishedAt, required exactly when PUBLISHED |
@@ -70,7 +70,7 @@ precedes rank availability will need a separate application intake design.
 | --- | --- | --- |
 | students | year + applicationNumber; year + email; year + rank | year + status + rank |
 | admins | email | — |
-| colleges | collegeCode | location + type |
+| colleges | collegeCode; matrixListings.entryId (sparse unique multikey) | location + type |
 | branches | college + programCode | — |
 | rule_sets | year + version | — |
 | rounds | year + roundNumber | year + status |

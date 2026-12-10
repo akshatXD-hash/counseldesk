@@ -71,7 +71,9 @@ func (r *Round) Results(offset, limit int) []ports.Result {
 	defer r.mu.Unlock()
 	offset = min(max(offset, 0), len(r.results))
 	end := min(offset+max(limit, 0), len(r.results))
-	return append([]ports.Result(nil), r.results[offset:end]...)
+	out := make([]ports.Result, end-offset)
+	copy(out, r.results[offset:end])
+	return out
 }
 
 func (r *Round) record(res ports.Result) {

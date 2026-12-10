@@ -77,7 +77,9 @@ func (e *Engine) logFailure(f Failure) {
 func (e *Engine) Failures() []Failure {
 	e.mu.Lock()
 	defer e.mu.Unlock()
-	return append([]Failure(nil), e.failures...)
+	out := make([]Failure, len(e.failures))
+	copy(out, e.failures)
+	return out
 }
 
 func (e *Engine) Allocate(ctx context.Context, round int, studentID string, pool ports.PoolID) (ports.Result, error) {

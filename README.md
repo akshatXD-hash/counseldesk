@@ -202,3 +202,15 @@ Local `db:init` and `seed:counselling` npm scripts require `backend/.env` via
 `--env-file`. In a deployment environment with injected variables, an operator can
 run `node backend/scripts/init-db.js` from the repository root during maintenance.
 Do not run synthetic counselling setup on a production database.
+
+### Health endpoints
+
+| Method / route to implement | Access | Required behavior |
+| --- | --- | --- |
+| `GET /health/live` | Public | `200 {"status":"ok"}` when the HTTP process is responsive; no database query |
+| `GET /health/ready` | Public / Render | `200 {"status":"ready"}` only after startup and a bounded Atlas ping; `503 {"status":"unavailable"}` when unavailable or draining |
+
+Use `/health/ready` as the Render HTTP health check and finish its database check
+within a short timeout, such as two seconds. Return no credentials, topology or
+driver errors. Render accepts successful HTTP health responses within five
+seconds; see its [health-check documentation](https://render.com/docs/health-checks).

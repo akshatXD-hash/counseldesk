@@ -44,6 +44,7 @@ type Engine struct {
 	cfg     Config
 	planner ports.Planner
 	store   ports.Store
+	loader  ports.RoundLoader
 	locks   *seatlock.Locker
 	allocs  *idem.Cache[ports.Result]
 	moves   *idem.Cache[bool]
@@ -66,6 +67,12 @@ func New(cfg Config, p ports.Planner, s ports.Store) *Engine {
 		moves:   idem.New[bool](),
 		rounds:  make(map[int]*Round),
 	}
+}
+
+func (e *Engine) SetRoundLoader(l ports.RoundLoader) {
+	e.mu.Lock()
+	e.loader = l
+	e.mu.Unlock()
 }
 
 func (e *Engine) logFailure(f Failure) {

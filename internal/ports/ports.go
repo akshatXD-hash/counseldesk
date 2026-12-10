@@ -67,3 +67,7 @@ type Store interface {
 	Release(ctx context.Context, r SeatRequest) error
 	Upgrade(ctx context.Context, r UpgradeRequest) (bool, error)
 }
+
+type RoundLoader interface {
+	LoadRound(ctx context.Context, round int) error
+}

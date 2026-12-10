@@ -154,6 +154,15 @@ func (e *Engine) propose(ctx context.Context, j ports.Job) ports.PoolID {
 }
 
 func (e *Engine) run(ctx context.Context, r *Round, n int) {
+	e.mu.Lock()
+	loader := e.loader
+	e.mu.Unlock()
+	if loader != nil {
+		if err := loader.LoadRound(ctx, n); err != nil {
+			r.finish(Failed, err)
+			return
+		}
+	}
 	jobs, err := e.planner.RoundJobs(ctx, n)
 	if err != nil {
 		r.finish(Failed, err)

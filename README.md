@@ -155,3 +155,25 @@ Controllers should call the existing `dbms` services. Add the HTTP framework,
 request validation, authentication, authorization, CORS and rate limiting.
 Add a backend `start` script running `node server.js`, plus a root `start` script
 delegating to `npm run start --workspace backend`.
+
+### Render service settings
+
+Use these settings **after implementing the server and start scripts**:
+
+| Setting | Planned value |
+| --- | --- |
+| Service type / runtime | Web Service / Node |
+| Repository / branch | `akshatXD-hash/dbms-engine` / `main` |
+| Root directory | Repository root; leave the field blank to retain npm workspace resolution |
+| Build command | `npm ci` |
+| Start command | `npm start` (must be added first) |
+| HTTP health check path | `/health/ready` (must be implemented first) |
+| Listener | `0.0.0.0`, using `Number(process.env.PORT || 10000)` |
+| Node version | Pin the version validated in CI; this change was tested on Node `24.18.0` |
+
+Connect to Atlas once during startup. On SIGTERM, mark readiness false, stop
+accepting requests, drain bounded in-flight work and disconnect MongoDB. Run
+database initialization separately with application writers stopped; builds and
+server startup must not run migrations or seed commands. See Render's
+[Node deployment guide](https://render.com/docs/deploy-node-express-app) and
+[web-service port requirements](https://render.com/docs/web-services#port-binding).

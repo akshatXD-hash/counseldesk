@@ -290,3 +290,20 @@ Omit `expectedVersion` when first creating preferences; supply the returned `__v
 when editing. Choice order is preference order. Saving/locking is allowed only in
 the preference window; locked lists cannot be edited. A held seat must remain in
 the next list. Results stay unavailable to students until the round is published.
+
+### Seat decisions and round lifecycle
+
+| Method / full route to implement | Access | Body / E1 service |
+| --- | --- | --- |
+| `POST /api/v1/me/allocations/:allocationId/decisions` | Owning student | `{ roundId, action }`, action ACCEPT / RELEASE / REQUEST_UPGRADE; `allocations.decide` |
+| `PATCH /api/v1/admin/rounds/:roundId/status` | Admin | `{ status }`; `rounds.transition` |
+| `GET /api/v1/admin/students/:studentId/rounds/:roundId/result` | Admin | `reports.result`, including preview before publication |
+| `GET /api/v1/admin/students/:studentId/allocations` | Admin | `reports.history`; add bounded pagination |
+| `GET /api/v1/admin/audit-events` | Admin | Required `academicYear`; `reports.auditHistory`; add bounded pagination |
+| `GET /api/v1/admin/reconciliation` | Admin | Required `academicYear`; `reports.reconcile`, read-only consistency report |
+
+Round transitions follow DRAFT → OPEN → LOCKED → PROCESSING → COMPLETED →
+PUBLISHED. Completion/publication requires an outcome for every participating
+student. Decisions require a published result and an open decision window.
+REQUEST_UPGRADE retains the current seat until a later successful upgrade;
+RELEASE is not permanent student withdrawal. Keep these checks inside E1 services.

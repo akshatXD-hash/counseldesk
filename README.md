@@ -10,6 +10,9 @@ randomness. The same input always produces the same decisions, so every allotmen
 reproducible and auditable. It allocates **10,000 candidates × 25 preferences in ~76 ms** and is
 verified against an independent reference allocator on 1,000+ randomized rounds.
 
+The core is exposed to the rest of the system through a small, dependency-free **HTTP service**
+that implements E2's `Planner` contract, deployed at **https://dsa-engine.onrender.com**.
+
 > ⚠️ **Policy status.** Seat codes, roster order and quota rules in this repository are
 > **fixtures** shaped like KCET codes, not confirmed KEA policy. Real rules plug in as data —
 > see [`docs/policy-assumptions.md`](docs/policy-assumptions.md).
@@ -52,7 +55,7 @@ flowchart TD
      (RoundJobs/Propose)▼              ▼  (Process/Release/Upgrade)
         ┌──────────────────────┐  ┌──────────────────────┐
         │  E3: DSA Engine      │  │  E1: DBMS Store      │
-        │  this repository     │  │  ACID, final commit  │
+        │  HTTP on Render      │  │  ACID, final commit  │
         └──────────────────────┘  └──────────────────────┘
 ```
 
@@ -62,6 +65,8 @@ flowchart TD
 ┌──────────────────────────────────────────┐
 │       E3: DSA Allocation Engine          │
 │  ┌────────────────────────────────────┐  │
+│  │ 0 server/app.js       (HTTP layer) │  │
+│  ├────────────────────────────────────┤  │
 │  │ 1 validateContext     (fail-fast)  │  │
 │  │ 2 orderCandidates     (sort|heap)  │  │
 │  │ 3 compileRoster       (Set checks) │  │
@@ -72,6 +77,8 @@ flowchart TD
 └──────────────────────────────────────────┘
 ```
 
+0. **server/app.js** is the only part that does I/O: HTTP, JSON and the in-memory round plans.
+   It lives outside `src/`, so the allocation core below stays pure.
 1. **validateContext** checks the entire input before a single seat moves. Any problem throws an
    `E3Error`; there is never a half-finished round.
 2. **orderCandidates** puts candidates in merit order: rank ascending, same rank → older first.
@@ -99,6 +106,7 @@ flowchart TD
 |---|---|---|
 | **Binary min-heap** (priority queue) | Optional merit ordering. Array-backed tree (children at `2i+1`, `2i+2`), *hole technique* in sift-up/sift-down (half the writes of swapping), bottom-up **O(n) heapify** | build O(n), push/pop O(log n), peek O(1) |
 | **Hash map** (`Map`), nested | Seat inventory `college → branch → seatCode → pool`. Nesting makes composite keys **collision-safe** (`"a"+"bc"` can't equal `"ab"+"c"`) | O(1) average lookup / update |
+| **Hash map** (`Map`), per round | HTTP service caches each round's decisions by student ID, so every `Propose` call is a lookup, not a re-allocation | O(1) per proposal |
 | **Hash set** (`Set`) | Quota rule values (O(1) membership), duplicate detection for IDs, preferences and roster codes | O(1) average |
 | **Arrays as ordered lists** | Preferences in submitted order; roster order = quota priority | O(1) index access |
 | **Immutable records** (`Object.freeze`, defensive copies) | Inputs are never mutated; the compiled roster is shared read-only by every candidate | — |
@@ -111,7 +119,7 @@ flowchart TD
 | **Comparison sort with a multi-key comparator** | Default merit ordering via native sort (adaptive TimSort): rank, then date of birth | O(n log n); ~O(n) on pre-sorted input |
 | **Lexicographic tuple comparison** | Seat position `(preferenceIndex, rosterPosition)`; an upgrade must be strictly smaller | O(1) |
 | **Search with early exit / pruning** | Seat search stops at the first free seat (provably the best, given the search order); upgrade search stops at the held position | O(P·E) worst case per candidate |
-| **Precomputation** | Roster compiled once per round; eligibility computed once per candidate, not per preference | saves O(P) repeated work per candidate |
+| **Precomputation** | Roster compiled once per round; eligibility computed once per candidate, not per preference; a whole round computed once per snapshot for the HTTP service | saves repeated work at every level |
 | **Single linear scan after sorting** | Detects unresolvable rank ties by checking adjacent pairs only | O(n) |
 | **Fail-fast validation** | Whole input checked before allocation; unknown rules are rejected, never guessed | O(N·P + pools + R) |
 | **Calendar arithmetic** | Gregorian leap-year rule; ISO dates compared as strings (text order = calendar order) | O(1) |
@@ -124,6 +132,7 @@ flowchart TD
 | **Brute-force verification** | Seat search vs exhaustive search; date validator vs every calendar day 2000–2012 |
 | **Property / invariant testing** | Merit order, seat conservation, eligibility and strictly-better upgrades on randomized rounds |
 | **Seeded PRNG** (`mulberry32`) + **Fisher–Yates shuffle** | Random but reproducible test data; partial Fisher–Yates for distinct preferences |
+| **HTTP integration tests** | A real server on a random port, called with `fetch`, checking every endpoint, error code and the size limit |
 | **Benchmarking methodology** | Warm-ups, 30 timed runs, `process.hrtime.bigint()`, median and p95, result-equality assertion |
 
 ### Overall complexity
@@ -131,7 +140,8 @@ flowchart TD
 N candidates · P preferences each · R roster codes · E eligible codes per candidate
 
 ```
-Time:   O(N log N  +  N·R  +  N·P·E)
+Time:   O(N log N  +  N·R  +  N·P·E)       per round (once per loaded snapshot)
+        O(1)                               per Propose call over HTTP
 Space:  O(N + pools)
 ```
 
@@ -162,15 +172,69 @@ The linear `N·P·E` term dominates in practice — benchmark scaling is near-li
 | Single-pass release semantics | `src/core/allocate-round.js` | `a seat released by an upgrade goes to a LATER candidate; an EARLIER one is not revisited` · `03-upgrade-chain.json: Upgrade chain inside one pass` |
 | Randomized invariants | `tests/allocate-round.test.js` | `invariants hold on 50 random rounds of 300 candidates with holdings and upgrades` |
 | Differential testing vs oracle | `tests/reference-oracle.js` | `engine == oracle on 1000 random small rounds (5-40 candidates)` · `engine == oracle on 20 larger rounds (300 candidates), with heap ordering too` |
+| Compute-once plan, O(1) proposals over HTTP | `server/app.js` | `round flow: load snapshot, then jobs and proposals for E2` · `a bad snapshot is rejected and the previously loaded plan is kept` |
+
+---
+
+## HTTP API
+
+**Base URL:** `https://dsa-engine.onrender.com` · locally `http://localhost:8081` (`npm start`)
+
+Every response uses the same envelope as E2:
+
+```json
+{ "success": true,  "data": { ... }, "error": null }
+{ "success": false, "data": null,    "error": { "code": "ROUND_NOT_LOADED", "message": "..." } }
+```
+
+| Method & path | Purpose |
+|---|---|
+| `GET /health` | Liveness: `{ engine: "e3", status: "ok", version }` |
+| `PUT /api/v1/rounds/{n}/context` | Load a round snapshot (the `allocateRound` input). E3 computes the whole round once and keeps the plan in memory |
+| `GET /api/v1/rounds/{n}` | Round summary: snapshotId, job count, counters |
+| `GET /api/v1/rounds/{n}/jobs` | **E2 `RoundJobs`**: `[{ sequence, rank, studentId }]` in strict merit order (skipped candidates excluded) |
+| `GET /api/v1/rounds/{n}/proposals/{studentId}` | **E2 `Propose`**: `{ poolId, previousPoolId, outcome, reason, seat }`; `poolId` is `""` when there is no proposal |
+| `GET /api/v1/rounds/{n}/results?offset=0&limit=100` | Paginated decisions (limit 1–1000) |
+| `DELETE /api/v1/rounds/{n}` | Clear a loaded round |
+| `POST /api/v1/allocate` | Stateless: full context in, full result out |
+
+`{n}` must be `1`, `2` or `3` (same rule as E2).
+
+| Error code | HTTP | Cause |
+|---|---|---|
+| Any `E3Error` code (`INVALID_CONTEXT`, `UNKNOWN_SEAT_CODE`, …) | 400 | Invalid snapshot; a previously loaded plan is kept |
+| `INVALID_JSON` · `INVALID_ROUND` · `INVALID_REQUEST` | 400 | Malformed body, round not 1–3, bad pagination |
+| `ROUND_NOT_LOADED` · `STUDENT_NOT_FOUND` | 404 | No snapshot loaded for that round; student not in the round |
+| `NOT_FOUND` · `METHOD_NOT_ALLOWED` | 404 / 405 | Unknown path or wrong method |
+| `PAYLOAD_TOO_LARGE` | 413 | Body over the limit (default 50 MB, env `MAX_BODY_MB`) |
+| `INTERNAL_ERROR` | 500 | Unexpected server error |
+
+Example proposal (`GET /api/v1/rounds/1/proposals/U1`, upgrade-chain fixture):
+
+```json
+{
+  "success": true,
+  "data": {
+    "round": 1, "studentId": "U1",
+    "poolId": "A", "previousPoolId": "B",
+    "outcome": "UPGRADED", "reason": "BETTER_SEAT_FOUND",
+    "seat": { "poolId": "A", "collegeId": "A", "branchId": "CS", "seatCode": "GM", "preferenceIndex": 0, "rosterPosition": 0 }
+  },
+  "error": null
+}
+```
+
+> **Hosting note:** the service runs on Render's free tier. It sleeps after ~15 minutes idle (the
+> first request then takes ~30–50 s) and **loaded round plans are kept in memory**, so they are lost
+> on sleep or redeploy. Load the round context immediately before starting a round.
 
 ---
 
 ## Guide for E2 (Worker Pool & Concurrency Engine)
 
-> **Status: planned contract.** E3 is currently a JavaScript library; the HTTP/gRPC adapter that
-> exposes it to E2 is not built yet.
+> **Status: live** at `https://dsa-engine.onrender.com`.
 
-E3 is designed to satisfy E2's `ports.Planner` interface:
+E3 implements E2's `ports.Planner` interface over HTTP:
 
 ```go
 type Planner interface {
@@ -179,24 +243,31 @@ type Planner interface {
 }
 ```
 
-| E2 call | How E3 answers it |
-|---|---|
-| `RoundJobs(round)` | Candidates eligible for the round, in E3 merit order (rank ascending, same rank → older first), mapped to `Job{Rank, StudentID}` |
-| `Propose(job)` | E3 runs `allocateRound` **once per round** on a snapshot and caches each candidate's decision in a map, so every `Propose` is an O(1) lookup. Returns the decided `poolId`, or `""` when the decision is `UNALLOCATED`, `SKIPPED` or `RETAINED` |
+| E2 call | E3 endpoint | Read |
+|---|---|---|
+| *(before the round)* | `PUT /api/v1/rounds/{n}/context` | `data.jobs`, `data.counters` |
+| `RoundJobs(round)` | `GET /api/v1/rounds/{n}/jobs` | `data[]` → `Job{Rank, StudentID}`; use `sequence` as the commit order |
+| `Propose(job)` | `GET /api/v1/rounds/{n}/proposals/{studentId}` | `data.poolId` (`""` = no proposal) |
 
-- Proposals are computed from a **snapshot**. If E1's data changes, E1 rejects the proposal with
-  `STALE_DECISION` and E2 falls back as documented in E2's guide.
-- `UPGRADED` decisions carry both `previousSeat` and `seat`, matching E2's
-  `UpgradeRequest{OldPool, NewPool}`.
+- **Act only on `outcome` `ALLOTTED` or `UPGRADED`.** For `RETAINED` the student keeps their seat;
+  E2 should not call `ProcessStudent` with an empty proposal, or E1's fallback could move them.
+- **Upgrades:** `previousPoolId` → `UpgradeRequest.OldPool`, `poolId` → `UpgradeRequest.NewPool`.
+- **Commit order:** two students can share a rank (age decides), so `sequence` — not `rank` — is
+  the strictly increasing order E1 should enforce.
+- **JSON** is camelCase (`studentId`, `poolId`). Go's `encoding/json` matches field names
+  case-insensitively, so structs work without tags.
+- Proposals come from a **snapshot**. If E1's data has changed, E1 rejects with `STALE_DECISION`
+  and E2 falls back as documented in E2's guide.
 - E3 is synchronous and single-threaded by design. Concurrency, retries, idempotency keys and
   backpressure belong to E2.
 
 ## Guide for E1 (DBMS / Storage Engine)
 
-> **Status: planned contract.**
+> **Status: planned contract.** E3's input is defined; the adapter that builds it from E1's
+> database is not built yet.
 
-E1 is the transactional authority. E3 never writes to the database. An adapter on the E1 side
-builds E3's input from the current round snapshot:
+E1 is the transactional authority. E3 never writes to the database. The round snapshot sent to
+`PUT /api/v1/rounds/{n}/context` is built from E1's data:
 
 | E1 data | E3 input field |
 |---|---|
@@ -208,7 +279,7 @@ builds E3's input from the current round snapshot:
 | Seat matrix | `seatPools[]` with `availableSeats` **net of seats already held** |
 | Data version | `snapshotId` (echoed back in E3's output) |
 
-E1 must still re-check every decision inside its transaction (vacancy, eligibility, rank order).
+E1 must still re-check every decision inside its transaction (vacancy, eligibility, commit order).
 E1 can verify that a decision is **feasible**; it cannot verify it is **optimal** without
 replaying the round in merit order or re-running E3.
 
@@ -315,6 +386,8 @@ In-memory · Node 24 · Intel i7-11370H · median of 30 runs after 5 warm-ups
 - Scaling is near-linear (5× candidates → 4.9× time).
 - Ordering is ~2% of round time. Heap and sort tie on shuffled input; sort is 2–5× faster on
   pre-ordered input (what a database `ORDER BY rank` returns), so sort is the default.
+- Over HTTP, a round is computed once when its snapshot is loaded; each `Propose` is then a map
+  lookup.
 - Figures exclude database and network time; they show E3 will not be the bottleneck, not that
   the whole system meets its end-to-end targets.
 
@@ -325,7 +398,7 @@ In-memory · Node 24 · Intel i7-11370H · median of 30 runs after 5 warm-ups
 Requires **Node.js 22+**. No dependencies.
 
 ```bash
-# Run all 114 tests (Node's built-in test runner)
+# Run all 124 tests (Node's built-in test runner)
 npm test
 
 # Re-run tests on every save
@@ -333,6 +406,9 @@ npm run test:watch
 
 # Run one test file
 node --test tests/reference-oracle.test.js
+
+# Start the HTTP service on :8081 (or the PORT env var)
+npm start
 
 # Print a small KCET-style round (quotas, age tie-break, upgrade, release)
 npm run demo
@@ -345,7 +421,7 @@ npm run benchmark -- --quick
 ## Project Structure
 
 ```text
-src/
+src/                                 pure allocation core (no I/O)
 ├─ index.js                          public API
 ├─ errors.js                         E3Error + frozen ErrorCodes
 ├─ core/
@@ -358,7 +434,10 @@ src/
 ├─ validation/validate-context.js    fail-fast input gatekeeper
 ├─ resolvers/eligibility-resolver.js quota rules → eligible seat codes
 └─ algorithms/select-best-seat.js    preference-major search, upgrade bound
-tests/                               12 test files, helpers, reference oracle
+server/                              HTTP service (the only I/O)
+├─ app.js                            routes, envelope, per-round plans
+└─ start.js                          npm start
+tests/                               13 test files, helpers, reference oracle
 fixtures/scenarios/                  hand-checked KCET-style rounds (JSON)
 scripts/demo-round.js                npm run demo
 benchmarks/run-benchmark.js          npm run benchmark
@@ -367,9 +446,11 @@ docs/                                decision log, policy assumptions
 
 ## Limitations & Roadmap
 
+- [x] Planner HTTP service for E2's `RoundJobs` / `Propose`, deployed on Render
 - [ ] Confirm seat codes, roster order and eligibility from official KEA documents
-- [ ] Planner adapter (HTTP/gRPC) for E2's `RoundJobs` / `Propose`
 - [ ] E1 snapshot adapter and `snapshotId` staleness check
+- [ ] Agree with E1/E2 on `sequence` as the commit order and on `RETAINED` handling
+- [ ] Persist loaded round plans (currently in memory; lost on restart)
 - [ ] Special-category phases and conversion of unfilled seats to GM
 - [ ] Multi-pass rounds, only if official policy requires them
 

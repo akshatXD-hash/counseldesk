@@ -307,3 +307,20 @@ PUBLISHED. Completion/publication requires an outcome for every participating
 student. Decisions require a published result and an open decision window.
 REQUEST_UPGRADE retains the current seat until a later successful upgrade;
 RELEASE is not permanent student withdrawal. Keep these checks inside E1 services.
+
+### Internal engine endpoints
+
+These routes are for trusted E2/E3 backends, separate from browser access. Both
+require verified server credentials with an allocation-processing scope.
+
+| Method / route to implement | Contract | Existing service or new work |
+| --- | --- | --- |
+| `GET /internal/v1/rounds/:roundId/pending-students` | Bounded `afterRank`/`limit`; ascending-rank participants lacking RoundResult | New worker query excluding WITHDRAWN, including unverified students and students without locked choices |
+| `POST /internal/v1/rounds/:roundId/students/:studentId/process` | Optional `{ proposedSeatMatrixId }`; return the persisted RoundResult | `allocations.processStudent`; server supplies SYSTEM actor after verifying worker credentials |
+
+E2 owns durable job scheduling, retry/backoff and monitoring. Process higher-ranked
+students first and reschedule RANK_ORDER_REQUIRED failures. E3's proposal is checked
+against E1's authoritative vacancy and preference selection. A replay returns the
+existing student/round result. Do not run a whole counselling round in one HTTP
+request or grant SYSTEM to an ordinary admin/student request. Round transitions
+remain admin-authorized through the existing transition service.

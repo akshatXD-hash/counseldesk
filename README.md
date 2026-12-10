@@ -58,7 +58,7 @@ backend/
   middlewares/     Reserved for E4 authentication
   routes/          Reserved for E4 API routes
   fixtures/        Synthetic schema examples
-  seeds/           Student generator and local generated data
+  seeds/           Official college catalogue and synthetic student generator
   scripts/         Initialization, validation and demo setup
   tests/           Offline and Atlas integration tests
 frontend/          Portal phase notes
@@ -87,16 +87,45 @@ npm run seed:students -- --write
 npm run seed:counselling
 ```
 
-The second command initializes the complete demonstration catalogue: the local
-student file (or 250 generated students if absent), two colleges, six branches,
-30 category pools with 150 seats, one synthetic administrator/rule set, and three
-draft rounds. Dates are relative to the first setup run. Preferences and allocation
-results are not fabricated; submit choices and execute services to produce them.
+The second command imports the 229 official college/campus records described
+below, then initializes the demonstration catalogue: the local student file (or
+250 generated students if absent), two additional synthetic colleges, six demo
+branches, 30 demo category pools with 150 seats, one synthetic administrator/rule
+set, and three draft rounds. The six branches and 150 seats belong only to the
+synthetic colleges. Official courses and quotas are not imported by this command.
+Dates are relative to the first setup run. Preferences and allocation results are
+not fabricated; submit choices and execute services to produce them.
 
 Seed writes preserve existing records and timestamps. Email/rank conflicts roll
 back the student batch. Seeds refuse changes after a round opens. Full demo setup
 spans several operations and can be rerun after interruption; it does not reset
 vacancies or overwrite existing records. Use a dedicated development database.
+
+## Official college catalogue
+
+The supplied Karnataka seat matrix, notification **ED 101 TEC 2026, 29 June 2026**,
+is transcribed in
+[`backend/seeds/data/karnataka-colleges-2026.json`](backend/seeds/data/karnataka-colleges-2026.json).
+It contains **229 institutions/campuses from 241 summary listings**, with names,
+locations, printed addresses where supplied, institution classifications and
+per-listing PDF references for academic year 2026–27.
+
+```sh
+npm run seed:colleges
+npm run seed:colleges -- --write
+```
+
+The first command validates the bundled catalogue without a database connection.
+The second inserts it into the Atlas database configured in `backend/.env`. It
+does not create students, branches, seat pools or rounds. Repeat runs preserve
+existing IDs, timestamps and administrator edits; identity conflicts abort the
+batch. Writes stop after a 2026 round leaves DRAFT.
+
+`KA2026_*` identifiers are internal seed identifiers, **not official KEA college
+codes**. Aided/unaided and government/higher-fee listings share college identities;
+separately listed campuses retain separate records. Read the
+[source mapping and import limits](docs/official-colleges.md) before importing
+official branch capacities or reservation rules.
 
 ## Limits
 

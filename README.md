@@ -177,3 +177,28 @@ database initialization separately with application writers stopped; builds and
 server startup must not run migrations or seed commands. See Render's
 [Node deployment guide](https://render.com/docs/deploy-node-express-app) and
 [web-service port requirements](https://render.com/docs/web-services#port-binding).
+
+### Runtime environment
+
+| Variable | Status / purpose |
+| --- | --- |
+| `MONGODB_URI` | Already read by E1; use the existing Atlas connection as a secret |
+| `MONGODB_DB_NAME` | Already required by E1; choose the intended environment database explicitly |
+| `NODE_ENV=production` | Configure for the future HTTP server |
+| `PORT` | Read Render's supplied port in the future listener |
+| `CORS_ORIGINS` | Proposed API setting; implement an explicit frontend-origin allowlist |
+| `AUTH_SIGNING_KEY`, `AUTH_ISSUER`, `AUTH_AUDIENCE` | Proposed settings if using signed bearer tokens; implement signature, expiry and claim validation |
+| `INTERNAL_API_TOKEN` | Proposed server-to-server credential for E2/E3; implement verification and rotation; never send it to a browser |
+
+Only the two `MONGODB_*` variables are currently consumed by application code.
+Store deployment credentials in Render's
+[environment settings](https://render.com/docs/configure-environment-variables),
+not in Git. Use the service's
+[outbound IP ranges](https://render.com/docs/outbound-ip-addresses) for Atlas network
+access. Keep database storage in Atlas and durable sessions/jobs in a persistent
+store, rather than process memory.
+
+Local `db:init` and `seed:counselling` npm scripts require `backend/.env` via
+`--env-file`. In a deployment environment with injected variables, an operator can
+run `node backend/scripts/init-db.js` from the repository root during maintenance.
+Do not run synthetic counselling setup on a production database.

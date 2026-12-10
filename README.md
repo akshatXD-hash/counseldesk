@@ -273,3 +273,20 @@ year, branch and category; callers cannot set `availableSeats`. Student eligibil
 and capacity changes freeze once counselling starts. Rule-set changes create new
 versions. Generic update/delete routes for allocations, holdings, results or
 vacancies would bypass invariants and are not part of this contract.
+
+### Student preferences and results
+
+Base path: `/api/v1`. Require a Student session and derive studentId from it.
+
+| Method / route to implement | Body / response | Existing service or new work |
+| --- | --- | --- |
+| `GET /me/rounds/:roundId/preferences` | Current choices, locked state and `__v` | New owner-authorized Preference read |
+| `PUT /me/rounds/:roundId/preferences` | `{ choices: [{ college, branch }], expectedVersion? }` | `preferences.save` |
+| `POST /me/rounds/:roundId/preferences/lock` | No student ID in body; lock the current list | `preferences.lock` |
+| `GET /me/rounds/:roundId/result` | Published RoundResult and populated allocation | `reports.result` |
+| `GET /me/allocations` | Published allocation history | `reports.history`; add bounded pagination |
+
+Omit `expectedVersion` when first creating preferences; supply the returned `__v`
+when editing. Choice order is preference order. Saving/locking is allowed only in
+the preference window; locked lists cannot be edited. A held seat must remain in
+the next list. Results stay unavailable to students until the round is published.

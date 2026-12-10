@@ -186,3 +186,35 @@ func TestFailedJobsEndpoint(t *testing.T) {
 		t.Fatalf("failed jobs: got %d, want 200", rec.Code)
 	}
 }
+
+func TestListRoundsAndCORS(t *testing.T) {
+	handler, _, _ := setupTestServer()
+
+	req := httptest.NewRequest("OPTIONS", "/api/v1/rounds", nil)
+	req.Header.Set("Origin", "http://localhost:5173")
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusNoContent {
+		t.Fatalf("preflight: got %d, want 204", rec.Code)
+	}
+	if rec.Header().Get("Access-Control-Allow-Origin") != "*" {
+		t.Fatalf("missing CORS allow-origin header")
+	}
+
+	req = httptest.NewRequest("GET", "/api/v1/rounds", nil)
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("list rounds: got %d, want 200", rec.Code)
+	}
+	var res struct {
+		Success bool            `json:"success"`
+		Data    []engine.Status `json:"data"`
+	}
+	if err := json.NewDecoder(rec.Body).Decode(&res); err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Data) != 3 || res.Data[0].State != engine.NotStarted {
+		t.Fatalf("unexpected rounds summary: %+v", res.Data)
+	}
+}

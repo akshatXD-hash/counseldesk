@@ -158,3 +158,9 @@ test("bodies over the size limit are refused with 413", async () => {
     await new Promise((resolve) => small.close(resolve));
   }
 });
+test("GET / lists the endpoints", async () => {
+  const { status, json } = await call("GET", "/");
+  assert.equal(status, 200);
+  assert.equal(json.data.engine, "e3");
+  assert.ok(json.data.endpoints.includes("GET    /api/v1/rounds/{n}/jobs"));
+});

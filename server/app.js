@@ -151,6 +151,26 @@ export function createHandler({ maxBodyBytes = 50 * 1024 * 1024 } = {}) {
     const method = req.method;
     let m;
 
+    // GET /   (service info: lists the endpoints)
+    if (path === "/") {
+      if (method !== "GET")
+        throw new HttpError(405, "METHOD_NOT_ALLOWED", "use GET");
+      return send(res, 200, {
+        engine: "e3",
+        version: ENGINE_VERSION,
+        endpoints: [
+          "GET    /health",
+          "PUT    /api/v1/rounds/{n}/context",
+          "GET    /api/v1/rounds/{n}",
+          "GET    /api/v1/rounds/{n}/jobs",
+          "GET    /api/v1/rounds/{n}/proposals/{studentId}",
+          "GET    /api/v1/rounds/{n}/results?offset=0&limit=100",
+          "DELETE /api/v1/rounds/{n}",
+          "POST   /api/v1/allocate",
+        ],
+      });
+    }
+
     // GET /health
     if (path === "/health") {
       if (method !== "GET")

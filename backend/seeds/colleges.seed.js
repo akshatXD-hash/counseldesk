@@ -33,3 +33,39 @@ export async function validateOfficialColleges(dataset) {
   'INVALID_COLLEGE_SEED', 'Catalogue coverage does not match the source manifest', 400);
   return { colleges: colleges.length, listings: entries.size, academicYear: source.academicYear, listingCounts };
 }
+
+export async function insertOfficialColleges(dataset) {
+  await validateOfficialColleges(dataset);
+  const { source, colleges } = dataset;
+  await College.createCollection();
+  await College.createIndexes();
+  await Round.createCollection();
+  await CounsellingCycle.createCollection();
+  await CounsellingCycle.createIndexes();
+  const byCode = new Map(colleges.map(college => [college.collegeCode, college]));
+  const byEntry = new Map(colleges.flatMap(college => college.matrixListings.map(listing => [listing.entryId, college.collegeCode])));
+  const now = new Date();
+  return createContext().transaction(source.academicYear, async session => {
+    await requireUnopenedYear(source.academicYear, session);
+    const existing = await College.find({ $or: [
+      { collegeCode: { $in: [...byCode.keys()] } },
+      { 'matrixListings.entryId': { $in: [...byEntry.keys()] } },
+    ] }).session(session);
+    for (const college of existing) {
+      const expected = byCode.get(college.collegeCode);
+      const ownEntries = new Set(college.matrixListings.map(listing => listing.entryId));
+      requireCondition(expected && expected.matrixListings.every(listing => ownEntries.has(listing.entryId))
+        && college.matrixListings.every(listing => !byEntry.has(listing.entryId) || byEntry.get(listing.entryId) === college.collegeCode),
+      'COLLEGE_SEED_CONFLICT', 'An existing college code or source listing has a different identity');
+    }
+    const result = await College.bulkWrite(colleges.map(college => ({
+      updateOne: {
+        filter: { collegeCode: college.collegeCode },
+        update: { $setOnInsert: { ...college, createdAt: now, updatedAt: now } },
+        upsert: true,
+        timestamps: false,
+      },
+    })), { session, ordered: true });
+    return { inserted: result.upsertedCount, existing: result.matchedCount, total: colleges.length };
+  });
+}

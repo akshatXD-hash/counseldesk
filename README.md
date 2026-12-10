@@ -1,71 +1,18 @@
-# CounselDesk E3 — Merit-Based Seat Allocation Engine
+# E3: Merit-Based Allocation & Preference Engine (JavaScript)
 
-![Node](https://img.shields.io/badge/node-%3E%3D22-339933?logo=node.js&logoColor=white)
-![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-![Tests](https://img.shields.io/badge/tests-114%20passing-brightgreen)
-![Language](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E?logo=javascript&logoColor=black)
+E3 is the **decision engine** of the CounselDesk KCET seat-allotment system. Given a snapshot of
+candidates, their locked preferences, the seat matrix and the quota rules, it decides **who gets
+which seat** — in strict merit order, honouring every candidate's preference order and quota
+eligibility, with age tie-breaks, reserved and horizontal quotas, and seat upgrades.
 
-A pure, deterministic JavaScript engine that decides **KCET-style engineering seat allotments**:
-who gets which seat, in strict merit order, honouring each candidate's preferences and
-quota eligibility — including age tie-breaks, reserved and horizontal quotas, and upgrades.
-
-**10,000 candidates × 25 preferences allocate in ~76 ms**, verified against an independent
-reference allocator on 1,000+ randomized rounds.
+E3 is a **pure, synchronous, deterministic** core: no database, no network, no clock, no
+randomness. The same input always produces the same decisions, so every allotment is
+reproducible and auditable. It allocates **10,000 candidates × 25 preferences in ~76 ms** and is
+verified against an independent reference allocator on 1,000+ randomized rounds.
 
 > ⚠️ **Policy status.** Seat codes, roster order and quota rules in this repository are
-> **fixtures** shaped like KCET codes. They are not confirmed KEA policy.
-> Real rules plug in as data — see [`docs/policy-assumptions.md`](docs/policy-assumptions.md).
-
----
-
-## Contents
-
-- [Where E3 fits](#where-e3-fits)
-- [Quick start](#quick-start)
-- [How allocation works](#how-allocation-works)
-- [Data structures & algorithms](#data-structures--algorithms)
-- [Example](#example)
-- [API](#api)
-- [Testing strategy](#testing-strategy)
-- [Performance](#performance)
-- [Project structure](#project-structure)
-- [Design decisions](#design-decisions)
-- [Limitations & roadmap](#limitations--roadmap)
-
----
-
-## Where E3 fits
-
-CounselDesk is split into four engines. **E3 owns the allocation decision**; it never touches
-a database.
-
-| Engine | Responsibility |
-|---|---|
-| E1 — DBMS | Persistent records, transactions, final commit of allotments |
-| E2 — OS | Worker pool and concurrency infrastructure |
-| **E3 — DSA** | **Merit ordering, preference traversal, quota resolution, seat selection** |
-| E4 — Web | Requests, forms and result display |
-
-Keeping E3 pure (no I/O, no clock, no randomness) means the same input always produces the
-same output, every decision is reproducible, and the core is fast and fully testable.
-
----
-
-## Quick start
-
-Requires **Node.js 22+**. No dependencies to install.
-
-```bash
-git clone https://github.com/adi-xd7/dsa-engine.git
-cd dsa-engine
-
-npm test                       # run all 114 tests
-npm run demo                   # watch a small KCET-style round
-npm run benchmark              # sort vs heap, 250 → 10,000 candidates
-npm run benchmark -- --quick   # faster benchmark run
-```
-
----
+> **fixtures** shaped like KCET codes, not confirmed KEA policy. Real rules plug in as data —
+> see [`docs/policy-assumptions.md`](docs/policy-assumptions.md).
 
 ## How allocation works
 
@@ -88,74 +35,205 @@ flowchart TD
     E -->|done| R[Decisions + final seat counts + counters]
 ```
 
+---
+
+## Architecture Overview
+
+```
+                ┌──────────────────────────────┐
+                │      E4: Web / API Gateway   │
+                └──────────────┬───────────────┘
+                               │ HTTP REST
+                               ▼
+                ┌──────────────────────────────┐
+                │ E2: Worker Pool & Concurrency│
+                └───────┬──────────────┬───────┘
+     Planner interface  │              │  Store interface
+     (RoundJobs/Propose)▼              ▼  (Process/Release/Upgrade)
+        ┌──────────────────────┐  ┌──────────────────────┐
+        │  E3: DSA Engine      │  │  E1: DBMS Store      │
+        │  this repository     │  │  ACID, final commit  │
+        └──────────────────────┘  └──────────────────────┘
+```
+
+### Inside E3
+
+```
+┌──────────────────────────────────────────┐
+│       E3: DSA Allocation Engine          │
+│  ┌────────────────────────────────────┐  │
+│  │ 1 validateContext     (fail-fast)  │  │
+│  │ 2 orderCandidates     (sort|heap)  │  │
+│  │ 3 compileRoster       (Set checks) │  │
+│  │ 4 resolveEligibility  (per cand.)  │  │
+│  │ 5 selectBestSeat      (pref-major) │  │
+│  │ 6 SeatPoolIndex       (nested Map) │  │
+│  └────────────────────────────────────┘  │
+└──────────────────────────────────────────┘
+```
+
+1. **validateContext** checks the entire input before a single seat moves. Any problem throws an
+   `E3Error`; there is never a half-finished round.
+2. **orderCandidates** puts candidates in merit order: rank ascending, same rank → older first.
+3. **compileRoster** turns the quota rules into `Set`-based checks, once per round.
+4. **resolveEligibility** works out which seat codes each candidate may claim, once per candidate.
+5. **selectBestSeat** walks preference 1 → N, trying eligible codes in roster order; the first free
+   seat wins. For upgrades it only considers seats **strictly better** than the one held.
+6. **SeatPoolIndex** holds the working seat counts; `consume` / `release` are the only way to change them.
+
 **Two rules decide every allotment:**
 
-1. **Merit first.** A better rank always chooses first — but only from seats they are eligible for.
-   A reserved seat can go to a lower-ranked eligible candidate while a higher-ranked ineligible
-   candidate goes unallocated.
-2. **Preference before quota.** A reserved seat at choice 1 beats an open seat at choice 2.
-   Within one choice, the **roster order** decides which quota is tried first.
-
-**Upgrades** compare positions as `(preferenceIndex, rosterPosition)` — lexicographically, lower
-is better. So moving to a better college counts, and so does a better quota at the same college
-(e.g. `SCG → GM`). A seat released by an upgrade is immediately available to every
-candidate processed after it.
+- **Merit first** — a better rank always chooses first, but only from seats it is eligible for.
+  A reserved seat can go to a lower-ranked eligible candidate while a higher-ranked ineligible one
+  goes unallocated.
+- **Preference before quota** — a reserved seat at choice 1 beats an open seat at choice 2. Within
+  one choice, the roster order decides which quota is tried first.
 
 ---
 
-## Data structures & algorithms
+## DSA Concepts & Algorithms
 
-| Component | Structure | Why | Cost |
-|---|---|---|---|
-| Seat inventory | **Nested `Map`s** `college → branch → seatCode → pool` | O(1) lookup, collision-safe keys (no `"a|bc"` vs `"ab|c"` bugs) | O(1) avg get / consume / release |
-| Merit order | Native **sort** (default) or **binary min-heap** | Comparator: rank, then date of birth | O(n log n); heap build O(n), pop O(log n) |
-| Quota rules | Roster compiled into **`Set`-based checks** | Each requirement check is O(1) | O(R·K) once per candidate |
-| Seat search | **Preference-major nested scan** with early exit | First free seat found is provably the best | O(P·E) per candidate |
-| Upgrade bound | Lexicographic **position limit** | Stops at the held seat; never moves a candidate down | No extra cost |
-| Age tie-break | **ISO date strings** (`YYYY-MM-DD`) | String order = calendar order; no `Date` parsing or timezone bugs | O(1) compare |
+### Data structures
 
-**Round complexity** — N candidates, P preferences each, R roster codes, E eligible codes:
+| Concept | What E3 uses it for | Cost |
+|---|---|---|
+| **Binary min-heap** (priority queue) | Optional merit ordering. Array-backed tree (children at `2i+1`, `2i+2`), *hole technique* in sift-up/sift-down (half the writes of swapping), bottom-up **O(n) heapify** | build O(n), push/pop O(log n), peek O(1) |
+| **Hash map** (`Map`), nested | Seat inventory `college → branch → seatCode → pool`. Nesting makes composite keys **collision-safe** (`"a"+"bc"` can't equal `"ab"+"c"`) | O(1) average lookup / update |
+| **Hash set** (`Set`) | Quota rule values (O(1) membership), duplicate detection for IDs, preferences and roster codes | O(1) average |
+| **Arrays as ordered lists** | Preferences in submitted order; roster order = quota priority | O(1) index access |
+| **Immutable records** (`Object.freeze`, defensive copies) | Inputs are never mutated; the compiled roster is shared read-only by every candidate | — |
+
+### Algorithms
+
+| Concept | Where it appears | Cost |
+|---|---|---|
+| **Greedy serial dictatorship** | The core mechanism: candidates choose one at a time in priority (merit) order, each taking their best available option | O(N) candidates |
+| **Comparison sort with a multi-key comparator** | Default merit ordering via native sort (adaptive TimSort): rank, then date of birth | O(n log n); ~O(n) on pre-sorted input |
+| **Lexicographic tuple comparison** | Seat position `(preferenceIndex, rosterPosition)`; an upgrade must be strictly smaller | O(1) |
+| **Search with early exit / pruning** | Seat search stops at the first free seat (provably the best, given the search order); upgrade search stops at the held position | O(P·E) worst case per candidate |
+| **Precomputation** | Roster compiled once per round; eligibility computed once per candidate, not per preference | saves O(P) repeated work per candidate |
+| **Single linear scan after sorting** | Detects unresolvable rank ties by checking adjacent pairs only | O(n) |
+| **Fail-fast validation** | Whole input checked before allocation; unknown rules are rejected, never guessed | O(N·P + pools + R) |
+| **Calendar arithmetic** | Gregorian leap-year rule; ISO dates compared as strings (text order = calendar order) | O(1) |
+
+### Testing & measurement techniques
+
+| Technique | Purpose |
+|---|---|
+| **Differential testing** against a reference oracle | A second, deliberately naive allocator (no Maps, no heap, no early exit, no shared code) must agree exactly with the engine |
+| **Brute-force verification** | Seat search vs exhaustive search; date validator vs every calendar day 2000–2012 |
+| **Property / invariant testing** | Merit order, seat conservation, eligibility and strictly-better upgrades on randomized rounds |
+| **Seeded PRNG** (`mulberry32`) + **Fisher–Yates shuffle** | Random but reproducible test data; partial Fisher–Yates for distinct preferences |
+| **Benchmarking methodology** | Warm-ups, 30 timed runs, `process.hrtime.bigint()`, median and p95, result-equality assertion |
+
+### Overall complexity
+
+N candidates · P preferences each · R roster codes · E eligible codes per candidate
 
 ```
-O(N log N  +  N·R  +  N·P·E)      time
-O(N + pools)                      space
+Time:   O(N log N  +  N·R  +  N·P·E)
+Space:  O(N + pools)
 ```
 
-Every step of seat selection is a single O(1) Map lookup, so in practice the linear
-`N·P·E` term dominates — confirmed by near-linear benchmark scaling below.
+The linear `N·P·E` term dominates in practice — benchmark scaling is near-linear.
 
 ---
 
-## Example
+## DSA Concepts Verification
 
-`npm run demo` runs a small fixture round. Output:
-
-| Candidate | Rank | Outcome | Seat | Choice | Previous seat |
-|---|---|---|---|---|---|
-| W1 | 5 | SKIPPED (withdrawn) | – | – | – |
-| A1 | 10 | ALLOTTED | E001/CS GM | 1 | – |
-| A3 | 25 (older) | ALLOTTED | E001/CS GM | 1 | – |
-| A2 | 25 (younger) | ALLOTTED | E002/EC GM | 2 | – |
-| K1 | 40 | ALLOTTED | E001/CS **GMK** (Kannada medium) | 1 | – |
-| H1 | 55 | **UPGRADED** | E001/CS **SCG** | 1 | E002/CS GM |
-| S1 | 70 | ALLOTTED | E001/CS **SCR** (SC rural) | 1 | – |
-| G1 | 80 | ALLOTTED | E002/CS GM (seat freed by H1) | 1 | – |
-
-What it shows: a withdrawn top-ranker is skipped · **age** breaks the rank-25 tie ·
-**Kannada-medium** and **SC-rural** quotas · an **upgrade** to a reserved seat at a better
-choice · the seat it **released** going to a later candidate.
+| Concept | Implementation Location | Verified By Test |
+|---|---|---|
+| Binary min-heap (push/pop, O(n) heapify) | `src/structures/min-priority-queue.js` | `push after pop (interleaved) always yields the current minimum` · `from() builds a valid heap in O(n), copies the array, and handles empty input` · `5000 random numbers drain fully sorted (push and from() agree with toSorted)` |
+| Heap ordering ≡ sort ordering | `src/core/order-candidates.js` | `heap method returns exactly the same order as sort (rank + age ties, shuffled)` |
+| Merit comparator (rank, then age) | `src/core/order-candidates.js` | `compareCandidates: a better (smaller) rank always wins, regardless of age` · `same rank is split by age: the older candidate comes first` |
+| Unresolvable tie detection (linear scan) | `src/core/order-candidates.js` | `same rank and same birth date is ambiguous` |
+| ISO date validation & comparison | `src/core/dates.js` | `every day from 2000 to 2012 is valid and strictly increasing as text` |
+| Nested hash map, collision-safe keys | `src/structures/seat-pool-index.js` | `ids that would collide if joined as strings stay separate` |
+| Capacity guards (no overselling) | `src/structures/seat-pool-index.js` | `consume() decrements; consuming an empty pool throws POOL_UNDERFLOW` · `release() increments; releasing a full pool throws POOL_OVERFLOW` |
+| Immutability / defensive copies | `src/structures/seat-pool-index.js`, `src/core/allocate-round.js` | `never mutates the input pools (frozen input still works)` · `frozen input is never mutated; repeated runs and heap vs sort give identical results` |
+| Set-based quota rules (AND across keys) | `src/resolvers/eligibility-resolver.js` | `requirements combine with AND: rural alone does not unlock SCR` · `priority comes from roster order, not from code names` |
+| Quota resolver correctness | `src/resolvers/eligibility-resolver.js` | `matches a simple reference implementation on 2000 random candidates` |
+| Preference-major greedy search | `src/algorithms/select-best-seat.js` | `preference-major: a reserved seat at preference 1 beats GM at preference 2` |
+| Lexicographic upgrade bound | `src/algorithms/select-best-seat.js` | `limit: same preference, better roster code counts as better (SCG -> GM)` |
+| Early-exit search ≡ exhaustive search | `src/algorithms/select-best-seat.js` | `matches a brute-force search on 2000 random cases (with and without a limit)` |
+| Fail-fast validation | `src/validation/validate-context.js` | `roster requires: unknown keys are UNSUPPORTED_POLICY, bad values are INVALID_RULESET` · `holdings: shape, known pool, and never more holdings than occupied seats` |
+| Merit with quotas | `src/core/allocate-round.js` | `a reserved seat goes to a worse-ranked eligible candidate, not a better-ranked ineligible one` |
+| Upgrade: consume new, release old | `src/core/allocate-round.js` | `upgrade to a better preference: consume the new seat, release the old one` |
+| Single-pass release semantics | `src/core/allocate-round.js` | `a seat released by an upgrade goes to a LATER candidate; an EARLIER one is not revisited` · `03-upgrade-chain.json: Upgrade chain inside one pass` |
+| Randomized invariants | `tests/allocate-round.test.js` | `invariants hold on 50 random rounds of 300 candidates with holdings and upgrades` |
+| Differential testing vs oracle | `tests/reference-oracle.js` | `engine == oracle on 1000 random small rounds (5-40 candidates)` · `engine == oracle on 20 larger rounds (300 candidates), with heap ordering too` |
 
 ---
 
-## API
+## Guide for E2 (Worker Pool & Concurrency Engine)
 
-Import only from `src/index.js`.
+> **Status: planned contract.** E3 is currently a JavaScript library; the HTTP/gRPC adapter that
+> exposes it to E2 is not built yet.
+
+E3 is designed to satisfy E2's `ports.Planner` interface:
+
+```go
+type Planner interface {
+    RoundJobs(ctx context.Context, round int) ([]Job, error)
+    Propose(ctx context.Context, j Job) (PoolID, error)
+}
+```
+
+| E2 call | How E3 answers it |
+|---|---|
+| `RoundJobs(round)` | Candidates eligible for the round, in E3 merit order (rank ascending, same rank → older first), mapped to `Job{Rank, StudentID}` |
+| `Propose(job)` | E3 runs `allocateRound` **once per round** on a snapshot and caches each candidate's decision in a map, so every `Propose` is an O(1) lookup. Returns the decided `poolId`, or `""` when the decision is `UNALLOCATED`, `SKIPPED` or `RETAINED` |
+
+- Proposals are computed from a **snapshot**. If E1's data changes, E1 rejects the proposal with
+  `STALE_DECISION` and E2 falls back as documented in E2's guide.
+- `UPGRADED` decisions carry both `previousSeat` and `seat`, matching E2's
+  `UpgradeRequest{OldPool, NewPool}`.
+- E3 is synchronous and single-threaded by design. Concurrency, retries, idempotency keys and
+  backpressure belong to E2.
+
+## Guide for E1 (DBMS / Storage Engine)
+
+> **Status: planned contract.**
+
+E1 is the transactional authority. E3 never writes to the database. An adapter on the E1 side
+builds E3's input from the current round snapshot:
+
+| E1 data | E3 input field |
+|---|---|
+| Candidate rank, date of birth | `rank`, `dateOfBirth` |
+| Verified category / rural / Kannada / region / special claims | `facts` (**verified claims only**) |
+| Locked preference list | `preferencesLocked`, `preferences[]` |
+| Current allotment + Choice 2 (upgrade) | `currentHolding: { poolId, upgradeRequested }` |
+| Withdrawn (Choice 4) | `status: 'WITHDRAWN'` |
+| Seat matrix | `seatPools[]` with `availableSeats` **net of seats already held** |
+| Data version | `snapshotId` (echoed back in E3's output) |
+
+E1 must still re-check every decision inside its transaction (vacancy, eligibility, rank order).
+E1 can verify that a decision is **feasible**; it cannot verify it is **optimal** without
+replaying the round in merit order or re-running E3.
+
+## Guide for E4 (Web / Frontend)
+
+E4 never calls E3 directly — results reach it through E2's API. E3's outcome and reason codes are
+designed to be shown to students as-is:
+
+| Outcome | Reason codes |
+|---|---|
+| `ALLOTTED` | `SEAT_ALLOTTED` |
+| `UPGRADED` | `BETTER_SEAT_FOUND` |
+| `RETAINED` | `UPGRADE_NOT_REQUESTED` · `NO_BETTER_SEAT` · `PREFERENCES_NOT_LOCKED` |
+| `UNALLOCATED` | `NO_PREFERENCES` · `NO_ELIGIBLE_SEAT_CODE` · `NO_SEAT_AVAILABLE` |
+| `SKIPPED` | `WITHDRAWN` · `WITHDRAWN_WITH_HOLDING` · `PREFERENCES_NOT_LOCKED` |
+
+---
+
+## Library API
 
 ```js
 import { allocateRound, Outcomes, E3Error } from './src/index.js';
 
 try {
-  const result = allocateRound(context);   // { orderingMethod: 'heap' } is optional
+  const result = allocateRound(context);            // optional: { orderingMethod: 'heap' }
   for (const d of result.decisions) {
     if (d.outcome === Outcomes.UPGRADED) console.log(d.candidateId, d.previousSeat, '→', d.seat);
   }
@@ -168,8 +246,8 @@ try {
 
 ```text
 context
-├─ roundId, academicYear          strings
-├─ snapshotId?                    echoed back so E1 can detect stale decisions
+├─ roundId, academicYear           strings
+├─ snapshotId?                     echoed back for E1
 ├─ ruleSet
 │  ├─ id, version
 │  ├─ strategy: 'ORDERED_FIRST_FIT'
@@ -184,17 +262,13 @@ context
    }]
 ```
 
-Quota rules are **data, not code**:
+Quota rules are **data, not code**. Keys combine with AND; anything unsupported is rejected:
 
 ```js
-{ code: 'SCR', requires: { verticalCategory: ['SC'], rural: true } }   // SC AND rural
-{ code: 'GMH', requires: { region: ['KK'] } }                          // Kalyana-Karnataka region
 { code: 'GM',  requires: {} }                                          // open to all
+{ code: 'SCR', requires: { verticalCategory: ['SC'], rural: true } }   // SC and rural
+{ code: 'GMH', requires: { region: ['KK'] } }                          // Kalyana-Karnataka region
 ```
-
-Supported keys: `verticalCategory`, `region`, `specialClaims` (lists) and `rural`,
-`kannadaMedium`, `govtEligible` (flags). Keys combine with **AND**. Anything else is rejected
-with `UNSUPPORTED_POLICY` — the engine never guesses a rule.
 
 ### Output
 
@@ -205,48 +279,21 @@ with `UNSUPPORTED_POLICY` — the engine never guesses a rule.
   counters:  { candidates, byOutcome, seatsConsumed, seatsReleased } }
 ```
 
-| Outcome | Reasons |
+### Error Codes
+
+Every failure is an `E3Error` with a stable `code` and structured `details`.
+
+| Code | Cause |
 |---|---|
-| `ALLOTTED` | `SEAT_ALLOTTED` |
-| `UPGRADED` | `BETTER_SEAT_FOUND` |
-| `RETAINED` | `UPGRADE_NOT_REQUESTED` · `NO_BETTER_SEAT` · `PREFERENCES_NOT_LOCKED` |
-| `UNALLOCATED` | `NO_PREFERENCES` · `NO_ELIGIBLE_SEAT_CODE` · `NO_SEAT_AVAILABLE` |
-| `SKIPPED` | `WITHDRAWN` · `WITHDRAWN_WITH_HOLDING` · `PREFERENCES_NOT_LOCKED` |
-
-### Errors
-
-All failures are `E3Error` with a stable `code` and structured `details`. The whole input is
-validated **before** any seat moves, so an error never leaves a half-finished round.
-
-<details>
-<summary>All 17 error codes</summary>
-
-`INVALID_CONTEXT` · `INVALID_RULESET` · `UNSUPPORTED_POLICY` · `INVALID_OPTION` ·
-`INVALID_POOL` · `DUPLICATE_POOL` · `UNKNOWN_POOL` · `UNKNOWN_SEAT_CODE` ·
-`POOL_UNDERFLOW` · `POOL_OVERFLOW` · `INVALID_CANDIDATE` · `DUPLICATE_CANDIDATE_ID` ·
-`INVALID_DATE_OF_BIRTH` · `AMBIGUOUS_RANK_TIE` · `INVALID_PREFERENCES` ·
-`INVALID_HOLDING` · `HOLDINGS_EXCEED_CAPACITY`
-
-</details>
-
----
-
-## Testing strategy
-
-**114 tests** across 12 files, using Node's built-in runner — no test framework needed.
-
-| Layer | What it proves |
-|---|---|
-| **Unit tests** | Every module in isolation, including **deep-frozen inputs** to prove nothing is ever mutated |
-| **Brute-force checks** | The seat selector matches an exhaustive search on 2,000 random cases; the date validator is checked against every calendar day 2000–2012 |
-| **Scenario fixtures** | Complete KCET-style rounds as JSON with hand-verified answers: SC/rural/Kannada quotas, KK region, upgrade chains, special claims |
-| **Reference oracle** | A deliberately slow, independent allocator — no Maps, no heap, no early exits, no shared code. The engine must match it **exactly** on 1,000 random rounds + 20 rounds of 300 candidates |
-| **Randomized invariants** | Merit order · counters add up · per-pool seat conservation · eligibility · every upgrade strictly better |
-
-The oracle is itself validated against the hand-checked scenarios before it is trusted as a judge.
-Planting a **one-character bug** in upgrade logic (`>=` → `>`) is caught automatically.
-
-All randomness uses a fixed-seed PRNG (`mulberry32`), so every failure is reproducible.
+| `INVALID_CONTEXT` | Missing or malformed top-level field |
+| `INVALID_RULESET` · `UNSUPPORTED_POLICY` | Bad rule set, or a strategy / inventory mode / rule key E3 does not support |
+| `INVALID_OPTION` | Unknown `orderingMethod` |
+| `INVALID_POOL` · `DUPLICATE_POOL` · `UNKNOWN_SEAT_CODE` | Bad seat matrix entry, duplicate pool, or a seat code not in the roster |
+| `UNKNOWN_POOL` · `POOL_UNDERFLOW` · `POOL_OVERFLOW` | Internal capacity guards (indicate a bug, never expected) |
+| `INVALID_CANDIDATE` · `DUPLICATE_CANDIDATE_ID` · `INVALID_DATE_OF_BIRTH` | Bad candidate data |
+| `AMBIGUOUS_RANK_TIE` | Same rank and age cannot separate them (KEA would use a draw of lots) |
+| `INVALID_PREFERENCES` | Malformed or duplicate preferences |
+| `INVALID_HOLDING` · `HOLDINGS_EXCEED_CAPACITY` | Bad current-seat data, or more holders than occupied seats |
 
 ---
 
@@ -254,33 +301,48 @@ All randomness uses a fixed-seed PRNG (`mulberry32`), so every failure is reprod
 
 In-memory · Node 24 · Intel i7-11370H · median of 30 runs after 5 warm-ups
 
-| Candidates (25 preferences each) | Full round (median) | p95 |
+| Candidates (25 preferences) | Full round, median | p95 |
 |---|---|---|
 | 1,000 | 7.5 ms | 10.8 ms |
 | 5,000 | 36.5 ms | 46.6 ms |
 | **10,000** | **75.7 ms** | 96.2 ms |
 
-**Ordering: sort vs heap (10,000 candidates)**
-
-| Input order | Native sort | Binary min-heap |
+| Ordering 10,000 candidates | Native sort | Binary min-heap |
 |---|---|---|
-| Shuffled | 1.72 ms | 1.46 ms |
+| Shuffled input | 1.72 ms | 1.46 ms |
 | Already rank-ordered | **0.29 ms** | 1.25 ms |
 
-**Findings**
-
-- Scaling is **near-linear** (5× candidates → 4.9× time), matching the complexity analysis.
-- Ordering is only **~2%** of round time; preference traversal dominates.
-- Heap and sort tie on shuffled input, but sort is **2–5× faster on pre-ordered input** —
-  which is what a database `ORDER BY rank` returns. So sort is the default; the heap stays
-  available as `{ orderingMethod: 'heap' }`. Both produce identical decisions, asserted on every run.
-
-> These figures exclude database and network time. They show E3 will not be the bottleneck —
-> not that the full system meets its end-to-end targets.
+- Scaling is near-linear (5× candidates → 4.9× time).
+- Ordering is ~2% of round time. Heap and sort tie on shuffled input; sort is 2–5× faster on
+  pre-ordered input (what a database `ORDER BY rank` returns), so sort is the default.
+- Figures exclude database and network time; they show E3 will not be the bottleneck, not that
+  the whole system meets its end-to-end targets.
 
 ---
 
-## Project structure
+## Developer Commands
+
+Requires **Node.js 22+**. No dependencies.
+
+```bash
+# Run all 114 tests (Node's built-in test runner)
+npm test
+
+# Re-run tests on every save
+npm run test:watch
+
+# Run one test file
+node --test tests/reference-oracle.test.js
+
+# Print a small KCET-style round (quotas, age tie-break, upgrade, release)
+npm run demo
+
+# Benchmark: sort vs heap, full rounds at 250 / 1,000 / 5,000 / 10,000 candidates
+npm run benchmark
+npm run benchmark -- --quick
+```
+
+## Project Structure
 
 ```text
 src/
@@ -289,49 +351,28 @@ src/
 ├─ core/
 │  ├─ allocate-round.js              round coordinator
 │  ├─ order-candidates.js            merit order (sort | heap) + tie detection
-│  └─ dates.js                       ISO date validation and age comparison
+│  └─ dates.js                       ISO date validation, age comparison
 ├─ structures/
 │  ├─ seat-pool-index.js             nested-Map seat inventory
 │  └─ min-priority-queue.js          binary min-heap
-├─ validation/validate-context.js    input gatekeeper
+├─ validation/validate-context.js    fail-fast input gatekeeper
 ├─ resolvers/eligibility-resolver.js quota rules → eligible seat codes
-└─ algorithms/select-best-seat.js    preference-major search with upgrade limit
-
-tests/                               12 test files + helpers + reference oracle
-fixtures/scenarios/                  hand-checked rounds as JSON
+└─ algorithms/select-best-seat.js    preference-major search, upgrade bound
+tests/                               12 test files, helpers, reference oracle
+fixtures/scenarios/                  hand-checked KCET-style rounds (JSON)
 scripts/demo-round.js                npm run demo
 benchmarks/run-benchmark.js          npm run benchmark
-docs/                                decision log · policy assumptions
+docs/                                decision log, policy assumptions
 ```
 
----
-
-## Design decisions
-
-Full log with status and rejected alternatives: [`docs/decision-log.md`](docs/decision-log.md).
-Highlights:
-
-- **Pure, synchronous core** — atomic by construction; same input, same output.
-- **Seat codes used exactly as published** — the engine never synthesizes vertical × horizontal combinations.
-- **Validate everything first** — invalid input fails before a single seat moves.
-- **Refuse to guess** — unknown rules, unsupported modes and unresolvable rank ties are explicit errors.
-- **Upgrade = take new, then release old** — a failure can never leave a candidate without a seat.
-- **Measured, not assumed** — sort vs heap was decided by benchmark, overturning the initial guess.
-
----
-
-## Limitations & roadmap
-
-**Current limitations (v0.1.0)**
-
-- Quota codes and roster order are fixtures until confirmed from the official KEA booklet.
-- One pass per round: seats released by upgrades reach later candidates only.
-- A withdrawn candidate's seat is not released by E3 — E1 owns cancellation.
-- Same-rank candidates that age cannot separate stop the run (KEA uses a draw of lots).
-
-**Roadmap**
+## Limitations & Roadmap
 
 - [ ] Confirm seat codes, roster order and eligibility from official KEA documents
+- [ ] Planner adapter (HTTP/gRPC) for E2's `RoundJobs` / `Propose`
+- [ ] E1 snapshot adapter and `snapshotId` staleness check
 - [ ] Special-category phases and conversion of unfilled seats to GM
-- [ ] Optional multi-pass rounds, if policy requires them
-- [ ] E1 adapter: map database records to the E3 input, commit decisions transactionally, reject stale `snapshotId`s
+- [ ] Multi-pass rounds, only if official policy requires them
+
+Current behaviour to be aware of: one pass per round (released seats reach later candidates
+only); a withdrawn candidate's seat is not released by E3 (E1 owns cancellation). See
+[`docs/decision-log.md`](docs/decision-log.md) for every design decision and its status.

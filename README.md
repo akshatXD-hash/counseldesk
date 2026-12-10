@@ -139,3 +139,19 @@ remain pending the Gate 0/Gate 1 scope decision.
 - [Source analysis](docs/requirements-analysis.md)
 - [Schema dictionary](docs/schema.md)
 - [Remaining phases](docs/phases.md)
+
+## Render deployment status
+
+**The HTTP API is still to be built.** This repository currently provides Mongoose
+models, JavaScript services and CLI scripts. There is no Express dependency,
+listening server, `start` script or implemented HTTP endpoint. The routes below
+are the proposed E4 API contract, not URLs that work on the current checkout.
+Render hosts the eventual API; the counselling routes are application requirements.
+
+Before deploying, add `backend/app.js` for middleware and routes,
+`backend/server.js` for startup/shutdown, and controllers in the existing
+`backend/controllers/`, `backend/routes/` and `backend/middlewares/` folders.
+Controllers should call the existing `dbms` services. Add the HTTP framework,
+request validation, authentication, authorization, CORS and rate limiting.
+Add a backend `start` script running `node server.js`, plus a root `start` script
+delegating to `npm run start --workspace backend`.

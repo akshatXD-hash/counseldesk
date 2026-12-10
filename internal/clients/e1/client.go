@@ -189,3 +189,24 @@ func mapStoreError(err error) error {
 	}
 	return err
 }
+
+func (c *Client) Release(ctx context.Context, r ports.SeatRequest) error {
+	return fmt.Errorf("%w: seat release must be submitted via E1 /api/v1/me/allocations/:id/decisions", ports.ErrUnsupported)
+}
+
+func (c *Client) Upgrade(ctx context.Context, r ports.UpgradeRequest) (bool, error) {
+	return false, fmt.Errorf("%w: seat upgrade must be submitted via E1 /api/v1/me/allocations/:id/decisions", ports.ErrUnsupported)
+}
+
+func (c *Client) FetchSnapshot(ctx context.Context, round int) (json.RawMessage, error) {
+	roundID, err := c.ResolveRoundID(ctx, round)
+	if err != nil {
+		return nil, err
+	}
+	endpoint := fmt.Sprintf("%s/internal/v1/rounds/%s/snapshot", c.baseURL, url.PathEscape(roundID))
+	var raw json.RawMessage
+	if err := httpx.DoJSON(ctx, c.http, http.MethodGet, endpoint, c.authHeaders(""), nil, &raw); err != nil {
+		return nil, mapStoreError(err)
+	}
+	return raw, nil
+}

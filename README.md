@@ -252,3 +252,24 @@ The existing `reports.catalogue` returns seat pools, not a standalone list of al
 colleges. The 229 official institutions have no imported official branch/seat
 pools yet, so `/colleges` must query College separately. Use ObjectIds in route
 parameters; `KA2026_*` source identifiers are not official KEA institution codes.
+
+### Administrator catalogue endpoints
+
+Base path: `/api/v1/admin`. Every route requires an authorized administrator.
+The HTTP handlers are new; the listed service methods already exist.
+
+| Method / route to implement | Body | E1 service |
+| --- | --- | --- |
+| `POST /students` | `{ data, password }`; Student fields excluding `passwordHash` | `catalogue.createStudent` |
+| `PATCH /students/:studentId/verification` | `{ verificationStatus, eligibilityGroups }` | `catalogue.verifyStudent` |
+| `POST /colleges` | `{ data }`; College fields including optional official metadata | `catalogue.createCollege` |
+| `POST /branches` | `{ data }`; active college ObjectId and programme fields | `catalogue.createBranch` |
+| `POST /rule-sets` | `{ data }`; year, version, name and ordered category rules | `catalogue.createRules` |
+| `PUT /seat-pools` | `{ data: { academicYear, college, branch, category, totalSeats } }` | `catalogue.configurePool` |
+| `POST /rounds` | `{ data }`; year, roundNumber, name, ruleSet and dates | `catalogue.createRound` |
+
+The server supplies the actor and requestId. `configurePool` identifies a pool by
+year, branch and category; callers cannot set `availableSeats`. Student eligibility
+and capacity changes freeze once counselling starts. Rule-set changes create new
+versions. Generic update/delete routes for allocations, holdings, results or
+vacancies would bypass invariants and are not part of this contract.

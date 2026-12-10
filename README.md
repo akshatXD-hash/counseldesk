@@ -234,3 +234,21 @@ COUNSELLING_ADMIN; the existing services do not grant AUDITOR access to their
 admin reports. Synthetic seed passwords are discarded, so seeded students and the
 demo administrator are not usable login accounts. Provision real credentials
 through an authenticated account-management flow.
+
+### Catalogue read endpoints
+
+Base path: `/api/v1`. These routes can be public with sanitized responses.
+
+| Method / route to implement | Query / result | Existing service or new work |
+| --- | --- | --- |
+| `GET /colleges` | `academicYear`, optional `type`, `location`, bounded `page`/`limit`; active institution metadata | New paginated College query; for the official year filter use `matrixListings.academicYear` |
+| `GET /colleges/:collegeId` | Active institution and its source listings | New sanitized College lookup |
+| `GET /colleges/:collegeId/branches` | Active programmes belonging to that college | New paginated Branch query |
+| `GET /seat-pools` | Required `academicYear`; eligible catalogue pools with college/branch details | `reports.catalogue`; add bounded filtering/pagination in the read service |
+| `GET /rounds` | Required `academicYear`; public schedule and status | New sanitized Round query |
+| `GET /rounds/:roundId` | Public round schedule, status and decision window | New sanitized Round lookup |
+
+The existing `reports.catalogue` returns seat pools, not a standalone list of all
+colleges. The 229 official institutions have no imported official branch/seat
+pools yet, so `/colleges` must query College separately. Use ObjectIds in route
+parameters; `KA2026_*` source identifiers are not official KEA institution codes.

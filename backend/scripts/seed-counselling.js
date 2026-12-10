@@ -5,6 +5,7 @@ import { connectDB, disconnectDB } from '../config/db.js';
 import { initializeDatabase } from '../config/initialize-db.js';
 import { Admin, College, Branch, RuleSet, Round, SeatMatrix } from '../models/index.js';
 import { generateStudents, insertStudents, seedCategories } from '../seeds/students.seed.js';
+import { loadOfficialColleges, insertOfficialColleges } from '../seeds/colleges.seed.js';
 
 async function existingOrCreate(Model, filter, values) {
   const existing = await Model.findOne(filter);
@@ -18,6 +19,7 @@ try {
   if (await Round.exists({ academicYear, status: { $ne: 'DRAFT' } })) throw new Error('Counselling already started');
   const existingRules = await RuleSet.findOne({ academicYear, version: 1 });
   if (existingRules && existingRules.name !== 'Synthetic counselling rules') throw new Error('Existing rules conflict with demo configuration');
+  const officialColleges = await insertOfficialColleges(await loadOfficialColleges());
   let students;
   try {
     students = JSON.parse(await readFile(new URL('../seeds/generated/students.json', import.meta.url), 'utf8'));
@@ -60,7 +62,7 @@ try {
       endDate: new Date(start + offset + 3 * day), allowUpgrade: roundNumber < 3,
     });
   }
-  console.log(JSON.stringify({ students: inserted, colleges: 2, branches: 6, seatPools: poolCount, totalDemoSeats: 150, draftRounds: 3 }));
+  console.log(JSON.stringify({ students: inserted, officialColleges, demoColleges: 2, demoBranches: 6, demoSeatPools: poolCount, totalDemoSeats: 150, draftRounds: 3 }));
 } catch {
   console.error('Demo setup failed. Check the connection, synthetic dataset and existing records. Started rounds or conflicting rules cannot be overwritten.');
   process.exitCode = 1;

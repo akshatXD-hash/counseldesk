@@ -324,3 +324,37 @@ against E1's authoritative vacancy and preference selection. A replay returns th
 existing student/round result. Do not run a whole counselling round in one HTTP
 request or grant SYSTEM to an ordinary admin/student request. Round transitions
 remain admin-authorized through the existing transition service.
+
+### HTTP contract and release checks
+
+Allowlist input fields, validate ObjectIds/enums/dates, parse year and pagination
+queries as bounded integers, and reject oversized JSON bodies. Use a validated
+`X-Request-Id` of 1–100 characters or generate one on the server for audited calls.
+It is a correlation ID, not a blanket idempotency key: only the service's explicit
+replay guarantees apply. Return `201` for new resources, `200` for reads/actions
+and `204` for successful logout. Map ServiceError using its `status` and `code`;
+map validation failures to `400`, missing/invalid authentication to `401`, unique
+conflicts to `409`, and unexpected errors to a sanitized `500` response such as
+`{ "error": { "code": "INTERNAL_ERROR", "message": "Request failed", "requestId": "..." } }`.
+Never return password hashes, token secrets, database URIs or stack traces.
+
+Implementation/release checklist:
+
+- [ ] Add the server, start scripts, HTTP framework and request validation.
+- [ ] Implement authentication, durable session/refresh revocation, role and
+  ownership middleware, login throttling and explicit frontend CORS configuration.
+- [ ] Implement health handlers and the route/controller mappings above.
+- [ ] Add safe paginated reads for colleges, branches, rounds, preferences and reports.
+- [ ] Keep multi-record writes in E1 services; add HTTP integration tests for
+  expired credentials, cross-student access, optimistic conflicts and replay behavior.
+- [ ] Configure Render environment variables and Atlas access, initialize the
+  database during maintenance, then verify readiness on a staging deployment.
+- [ ] Run `npm test`, `npm run schema:check` and `npm run test:integration` against
+  a suitably scoped test account; the integration suite creates temporary databases.
+- [ ] Exercise login → preferences → lock → rank-ordered processing → publication
+  → result → decision in staging, and verify shutdown/restart and reconciliation.
+- [ ] Import verified official programmes, quotas and eligibility rules before
+  offering real allotments; the current official seed provides institution metadata.
+
+These are pending tasks. Committing this README does not deploy an HTTP service
+or make any of the proposed endpoints available.

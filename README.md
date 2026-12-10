@@ -214,3 +214,23 @@ Use `/health/ready` as the Render HTTP health check and finish its database chec
 within a short timeout, such as two seconds. Return no credentials, topology or
 driver errors. Render accepts successful HTTP health responses within five
 seconds; see its [health-check documentation](https://render.com/docs/health-checks).
+
+### Authentication endpoints
+
+All authentication handlers and token/session persistence are new work.
+
+| Method / route to implement | Access | Body / result |
+| --- | --- | --- |
+| `POST /api/v1/auth/students/login` | Public, rate limited | `{ academicYear, email, password }`; validate the student account and issue its session |
+| `POST /api/v1/auth/admins/login` | Public, rate limited | `{ email, password }`; require an ACTIVE admin and issue its session |
+| `POST /api/v1/auth/refresh` | Valid refresh credential | Rotate a persisted refresh credential and issue a new access token |
+| `POST /api/v1/auth/logout` | Authenticated session | Revoke its refresh/session credentials; use bounded access-token expiry |
+| `GET /api/v1/auth/me` | Authenticated | Return a sanitized identity and permitted role |
+
+Middleware must derive `{ type: 'Student', id }` or `{ type: 'Admin', id }` from
+verified credentials. Never accept `actor`, role, verification or rank claims from
+request bodies as authority. Admin mutations require an ACTIVE SUPER_ADMIN or
+COUNSELLING_ADMIN; the existing services do not grant AUDITOR access to their
+admin reports. Synthetic seed passwords are discarded, so seeded students and the
+demo administrator are not usable login accounts. Provision real credentials
+through an authenticated account-management flow.

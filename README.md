@@ -134,6 +134,20 @@ In case of error:
 
 ### Endpoints Reference
 
+CORS is enabled via `CORS_ORIGINS` (defaults to `*`, allowing `GET, POST, OPTIONS` and `Content-Type, Authorization, X-Request-Id`).
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/health` | Service health check |
+| `GET` | `/api/v1/rounds` | Status summary for rounds `1..3` |
+| `POST` | `/api/v1/rounds/{n}/start` | Start allocation round `1`, `2`, or `3` |
+| `GET` | `/api/v1/rounds/{n}` | Get live status for round `n` |
+| `POST` | `/api/v1/rounds/{n}/cancel` | Cancel running round `n` |
+| `GET` | `/api/v1/rounds/{n}/results` | Paginated results for round `n` |
+| `POST` | `/api/v1/seats/release` | Direct seat release (`fake` mode; `501` in `live` mode) |
+| `POST` | `/api/v1/seats/upgrade` | Direct seat upgrade (`fake` mode; `501` in `live` mode) |
+| `GET` | `/api/v1/jobs/failed` | Failed jobs registry |
+
 #### 1. Service Health
 - **`GET /health`**
   - **Success**: `200 OK`
@@ -154,7 +168,7 @@ In case of error:
     - `409 Conflict` (`ROUND_ORDER`): Previous round has not completed yet.
     - `409 Conflict` (`ROUND_DONE`): Round `n` was already completed.
 
-#### 3. Get Round Status
+#### 4. Get Round Status
 - **`GET /api/v1/rounds/{n}`**
   - **Success**: `200 OK`
   - **Response**:
@@ -170,21 +184,21 @@ In case of error:
       "queueDepth": 18
     }
     ```
-    Possible `state` values: `"RUNNING"`, `"COMPLETED"`, `"FAILED"`, `"CANCELLED"`.
-  - **Errors**: `404 Not Found` (`ROUND_NOT_STARTED`).
+    Possible `state` values: `"NOT_STARTED"`, `"RUNNING"`, `"COMPLETED"`, `"FAILED"`, `"CANCELLED"`.
+  - **Errors**: `400 Bad Request` (`INVALID_ROUND`), `404 Not Found` (`ROUND_NOT_STARTED`).
 
-#### 4. Cancel Round
+#### 5. Cancel Round
 - **`POST /api/v1/rounds/{n}/cancel`**
   - Stops round processing cleanly. Workers drain current jobs; remaining queue items are cancelled.
   - **Success**: `200 OK` (returns updated status with `state: "CANCELLED"`).
-  - **Errors**: `404 Not Found` (`ROUND_NOT_STARTED`).
+  - **Errors**: `400 Bad Request` (`INVALID_ROUND`), `404 Not Found` (`ROUND_NOT_STARTED`).
 
-#### 5. Get Round Results (Paginated)
+#### 6. Get Round Results (Paginated)
 - **`GET /api/v1/rounds/{n}/results?offset=0&limit=100`**
   - Query parameters:
     - `offset` (default `0`)
     - `limit` (default `100`)
-  - **Success**: `200 OK`
+  - **Success**: `200 OK` (always returns a JSON array, `[]` when empty)
   - **Response**:
     ```json
     [
@@ -193,8 +207,9 @@ In case of error:
       { "studentId": "S00003", "outcome": "UNALLOCATED" }
     ]
     ```
+  - **Errors**: `400 Bad Request` (`INVALID_ROUND`), `404 Not Found` (`ROUND_NOT_STARTED`).
 
-#### 6. Direct Seat Release
+#### 7. Direct Seat Release
 - **`POST /api/v1/seats/release`**
   - **Request Body**:
     ```json
@@ -207,9 +222,10 @@ In case of error:
   - **Success**: `200 OK` `{"released": true}`
   - **Errors**:
     - `400 Bad Request` (`INVALID_REQUEST`): Missing or malformed parameters.
+    - `501 Not Implemented` (`UNSUPPORTED_OPERATION`): In `live` mode, student releases go directly to E1 (`POST /api/v1/me/allocations/:allocationId/decisions`).
     - `503 Service Unavailable` (`STORE_UNAVAILABLE`): Database transient failure.
 
-#### 7. Direct Seat Upgrade
+#### 8. Direct Seat Upgrade
 - **`POST /api/v1/seats/upgrade`**
   - **Request Body**:
     ```json
@@ -221,11 +237,11 @@ In case of error:
     }
     ```
   - **Success**: `200 OK` `{"upgraded": true}` (or `{"upgraded": false}` if target pool was full).
-  - **Errors**: `400 Bad Request`, `503 Service Unavailable`.
+  - **Errors**: `400 Bad Request` (`INVALID_REQUEST`), `501 Not Implemented` (`UNSUPPORTED_OPERATION`), `503 Service Unavailable` (`STORE_UNAVAILABLE`).
 
-#### 8. Failed Jobs Registry
+#### 9. Failed Jobs Registry
 - **`GET /api/v1/jobs/failed`**
-  - Returns permanent student processing failures after retries were exhausted.
+  - Returns permanent student processing failures after retries were exhausted (`[]` when empty).
   - **Success**: `200 OK`
   - **Response**:
     ```json

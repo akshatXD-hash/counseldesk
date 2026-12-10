@@ -157,7 +157,18 @@ func (e *Engine) run(ctx context.Context, r *Round, n int) {
 		r.finish(Failed, err)
 		return
 	}
-	sort.SliceStable(jobs, func(i, j int) bool { return jobs[i].Rank < jobs[j].Rank })
+	for i := range jobs {
+		jobs[i].Round = n
+	}
+	sort.SliceStable(jobs, func(i, j int) bool {
+		if jobs[i].Rank != jobs[j].Rank {
+			return jobs[i].Rank < jobs[j].Rank
+		}
+		if jobs[i].Sequence != 0 && jobs[j].Sequence != 0 {
+			return jobs[i].Sequence < jobs[j].Sequence
+		}
+		return false
+	})
 
 	queue := make(chan item, e.cfg.QueueSize)
 	ready := make(chan item, e.cfg.QueueSize)

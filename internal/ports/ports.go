@@ -16,8 +16,10 @@ const (
 )
 
 type Job struct {
-	Rank      int
-	StudentID string
+	Sequence  int    `json:"sequence,omitempty"`
+	Rank      int    `json:"rank"`
+	StudentID string `json:"studentId"`
+	Round     int    `json:"round,omitempty"`
 }
 
 type Result struct {
@@ -49,9 +51,10 @@ type UpgradeRequest struct {
 }
 
 var (
-	ErrRankOrder = errors.New("RANK_ORDER_REQUIRED")
-	ErrStale     = errors.New("STALE_DECISION")
-	ErrTransient = errors.New("TRANSIENT_FAILURE")
+	ErrRankOrder   = errors.New("RANK_ORDER_REQUIRED")
+	ErrStale       = errors.New("STALE_DECISION")
+	ErrTransient   = errors.New("TRANSIENT_FAILURE")
+	ErrUnsupported = errors.New("UNSUPPORTED_OPERATION")
 )
 
 type Planner interface {

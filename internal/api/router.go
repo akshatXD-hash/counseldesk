@@ -51,6 +51,8 @@ func RouterWithCORS(eng *engine.Engine, allowedOrigins []string) http.Handler {
 	h := newHandler(eng)
 	mux := http.NewServeMux()
 
+	mux.HandleFunc("GET /{$}", h.index)
+	mux.HandleFunc("GET /docs", h.docs)
 	mux.HandleFunc("GET /health", h.health)
 	mux.HandleFunc("GET /api/v1/rounds", h.listRounds)
 	mux.HandleFunc("POST /api/v1/rounds/{n}/start", h.startRound)

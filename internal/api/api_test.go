@@ -218,3 +218,28 @@ func TestListRoundsAndCORS(t *testing.T) {
 		t.Fatalf("unexpected rounds summary: %+v", res.Data)
 	}
 }
+
+func TestIndexAndDocs(t *testing.T) {
+	handler, _, _ := setupTestServer()
+
+	req := httptest.NewRequest("GET", "/", nil)
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("GET /: got %d, want 200", rec.Code)
+	}
+
+	req = httptest.NewRequest("GET", "/docs", nil)
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("GET /docs: got %d, want 200", rec.Code)
+	}
+
+	req = httptest.NewRequest("GET", "/unknown-route", nil)
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusNotFound {
+		t.Fatalf("GET /unknown-route: got %d, want 404", rec.Code)
+	}
+}

@@ -18,6 +18,32 @@ func newHandler(eng *engine.Engine) *handler {
 	return &handler{eng: eng}
 }
 
+func (h *handler) index(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, map[string]any{
+		"engine": "e2",
+		"status": "ok",
+		"docs":   "/docs",
+		"endpoints": []string{
+			"GET    /health",
+			"GET    /docs",
+			"GET    /api/v1/rounds",
+			"POST   /api/v1/rounds/{n}/start",
+			"GET    /api/v1/rounds/{n}",
+			"POST   /api/v1/rounds/{n}/cancel",
+			"GET    /api/v1/rounds/{n}/results?offset=0&limit=100",
+			"POST   /api/v1/seats/release",
+			"POST   /api/v1/seats/upgrade",
+			"GET    /api/v1/jobs/failed",
+		},
+	})
+}
+
+func (h *handler) docs(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write([]byte(docsHTML))
+}
+
 func (h *handler) health(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{
 		"engine": "e2",

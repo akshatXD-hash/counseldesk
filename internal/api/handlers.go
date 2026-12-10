@@ -25,6 +25,10 @@ func (h *handler) health(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+func (h *handler) listRounds(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, h.eng.AllRoundStatuses())
+}
+
 func (h *handler) startRound(w http.ResponseWriter, r *http.Request) {
 	n, err := strconv.Atoi(r.PathValue("n"))
 	if err != nil {

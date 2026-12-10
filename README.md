@@ -139,7 +139,12 @@ In case of error:
   - **Success**: `200 OK`
   - **Response**: `{"engine": "e2", "status": "ok"}`
 
-#### 2. Start Allocation Round
+#### 2. List All Rounds Summary
+- **`GET /api/v1/rounds`**
+  - **Success**: `200 OK`
+  - **Response**: Array of status objects for rounds `1..3` (`"state": "NOT_STARTED"` for unstarted rounds).
+
+#### 3. Start Allocation Round
 - **`POST /api/v1/rounds/{n}/start`**
   - Path parameter `n`: `1`, `2`, or `3`.
   - **Success**: `202 Accepted`
@@ -261,6 +266,9 @@ make test
 # Run terminal demonstration suite (verifies all 9 OS concepts)
 make demo
 
-# Start local server on :8080 (or PORT env var)
+# Start local server on :8080 (or PORT env var; defaults to E2_MODE=fake)
 make run
+
+# Start local server wired to live E1 and E3 services
+E2_MODE=live E1_BASE_URL=http://localhost:10000 E3_BASE_URL=https://dsa-engine.onrender.com INTERNAL_API_TOKEN=... ACADEMIC_YEAR=2026 CORS_ORIGINS=http://localhost:5173 make run
 ```

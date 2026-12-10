@@ -3,6 +3,8 @@ package api
 import (
 	"encoding/json"
 	"net/http"
+	"slices"
+	"strings"
 
 	"os-engine/internal/engine"
 )
@@ -42,6 +44,10 @@ func writeError(w http.ResponseWriter, status int, code, message string) {
 }
 
 func Router(eng *engine.Engine) http.Handler {
+	return RouterWithCORS(eng, []string{"*"})
+}
+
+func RouterWithCORS(eng *engine.Engine, allowedOrigins []string) http.Handler {
 	h := newHandler(eng)
 	mux := http.NewServeMux()
 
@@ -54,5 +60,28 @@ func Router(eng *engine.Engine) http.Handler {
 	mux.HandleFunc("POST /api/v1/seats/upgrade", h.upgradeSeat)
 	mux.HandleFunc("GET /api/v1/jobs/failed", h.getFailedJobs)
 
-	return mux
+	return withCORS(mux, allowedOrigins)
+}
+
+func withCORS(next http.Handler, allowedOrigins []string) http.Handler {
+	if len(allowedOrigins) == 0 {
+		allowedOrigins = []string{"*"}
+	}
+	allowAll := slices.Contains(allowedOrigins, "*")
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		origin := strings.TrimSpace(r.Header.Get("Origin"))
+		if allowAll {
+			w.Header().Set("Access-Control-Allow-Origin", "*")
+		} else if origin != "" && slices.Contains(allowedOrigins, origin) {
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+			w.Header().Set("Vary", "Origin")
+		}
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Request-Id")
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }

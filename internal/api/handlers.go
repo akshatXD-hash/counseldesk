@@ -139,11 +139,7 @@ func (h *handler) releaseSeat(w http.ResponseWriter, r *http.Request) {
 		PoolID:    body.PoolID,
 	})
 	if err != nil {
-		if errors.Is(err, ports.ErrTransient) {
-			writeError(w, http.StatusServiceUnavailable, "STORE_UNAVAILABLE", err.Error())
-			return
-		}
-		writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "internal server error")
+		writeStoreError(w, err)
 		return
 	}
 
@@ -175,11 +171,7 @@ func (h *handler) upgradeSeat(w http.ResponseWriter, r *http.Request) {
 		NewPool:   body.NewPool,
 	})
 	if err != nil {
-		if errors.Is(err, ports.ErrTransient) {
-			writeError(w, http.StatusServiceUnavailable, "STORE_UNAVAILABLE", err.Error())
-			return
-		}
-		writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "internal server error")
+		writeStoreError(w, err)
 		return
 	}
 
@@ -188,4 +180,15 @@ func (h *handler) upgradeSeat(w http.ResponseWriter, r *http.Request) {
 
 func (h *handler) getFailedJobs(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, h.eng.Failures())
+}
+
+func writeStoreError(w http.ResponseWriter, err error) {
+	switch {
+	case errors.Is(err, ports.ErrTransient):
+		writeError(w, http.StatusServiceUnavailable, "STORE_UNAVAILABLE", err.Error())
+	case errors.Is(err, ports.ErrUnsupported):
+		writeError(w, http.StatusNotImplemented, "UNSUPPORTED_OPERATION", err.Error())
+	default:
+		writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "internal server error")
+	}
 }

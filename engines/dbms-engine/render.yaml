@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: counseldesk-api
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: INTERNAL_API_TOKEN
+        generateValue: true
+      - key: ACCESS_TOKEN_SECONDS
+        value: "900"
+      - key: REFRESH_TOKEN_SECONDS
+        value: "604800"

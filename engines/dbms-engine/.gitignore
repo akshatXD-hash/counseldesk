@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+.analysis/
+backend/seeds/generated/
+*.log
+.DS_Store

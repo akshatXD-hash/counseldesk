@@ -1,0 +1,44 @@
+{
+  "name": "Upgrade chain inside one pass",
+  "description": "FIXTURE. U1 moves B to A and frees B; U2 (processed next) moves C to B and frees C; F1 takes C; F2 falls to D. Released seats only reach LATER candidates.",
+  "context": {
+    "roundId": "SCN-03",
+    "academicYear": "2026-27",
+    "ruleSet": {
+      "id": "FIXTURE-OPEN",
+      "version": "1",
+      "strategy": "ORDERED_FIRST_FIT",
+      "inventoryMode": "DISJOINT_POOLS",
+      "roster": [{ "code": "GM", "requires": {} }]
+    },
+    "seatPools": [
+      { "id": "A", "collegeId": "A", "branchId": "CS", "seatCode": "GM", "totalSeats": 1, "availableSeats": 1 },
+      { "id": "B", "collegeId": "B", "branchId": "CS", "seatCode": "GM", "totalSeats": 1, "availableSeats": 0 },
+      { "id": "C", "collegeId": "C", "branchId": "CS", "seatCode": "GM", "totalSeats": 1, "availableSeats": 0 },
+      { "id": "D", "collegeId": "D", "branchId": "CS", "seatCode": "GM", "totalSeats": 1, "availableSeats": 1 }
+    ],
+    "candidates": [
+      { "id": "F2", "rank": 4, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": false, "kannadaMedium": false, "govtEligible": true, "region": null, "specialClaims": [] },
+        "preferences": [{ "collegeId": "A", "branchId": "CS" }, { "collegeId": "B", "branchId": "CS" }, { "collegeId": "C", "branchId": "CS" }, { "collegeId": "D", "branchId": "CS" }] },
+      { "id": "U1", "rank": 1, "status": "ACTIVE", "currentHolding": { "poolId": "B", "upgradeRequested": true }, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": false, "kannadaMedium": false, "govtEligible": true, "region": null, "specialClaims": [] },
+        "preferences": [{ "collegeId": "A", "branchId": "CS" }, { "collegeId": "B", "branchId": "CS" }] },
+      { "id": "F1", "rank": 3, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": false, "kannadaMedium": false, "govtEligible": true, "region": null, "specialClaims": [] },
+        "preferences": [{ "collegeId": "C", "branchId": "CS" }] },
+      { "id": "U2", "rank": 2, "status": "ACTIVE", "currentHolding": { "poolId": "C", "upgradeRequested": true }, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": false, "kannadaMedium": false, "govtEligible": true, "region": null, "specialClaims": [] },
+        "preferences": [{ "collegeId": "B", "branchId": "CS" }, { "collegeId": "C", "branchId": "CS" }] }
+    ]
+  },
+  "expected": {
+    "decisions": [
+      ["U1", "UPGRADED", "BETTER_SEAT_FOUND", "A"],
+      ["U2", "UPGRADED", "BETTER_SEAT_FOUND", "B"],
+      ["F1", "ALLOTTED", "SEAT_ALLOTTED", "C"],
+      ["F2", "ALLOTTED", "SEAT_ALLOTTED", "D"]
+    ],
+    "seatsLeft": { "A": 0, "B": 0, "C": 0, "D": 0 }
+  }
+}

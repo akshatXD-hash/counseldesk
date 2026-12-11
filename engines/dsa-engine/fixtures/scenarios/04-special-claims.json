@@ -1,0 +1,41 @@
+{
+  "name": "Special-claim seat needs the claim AND government-seat eligibility",
+  "description": "FIXTURE, not KEA policy. NCC needs specialClaims NCC and govtEligible. N1 has the claim but is not govtEligible; N2 has it among other claims.",
+  "context": {
+    "roundId": "SCN-04",
+    "academicYear": "2026-27",
+    "ruleSet": {
+      "id": "FIXTURE-SPECIAL",
+      "version": "1",
+      "strategy": "ORDERED_FIRST_FIT",
+      "inventoryMode": "DISJOINT_POOLS",
+      "roster": [
+        { "code": "GM", "requires": {} },
+        { "code": "NCC", "requires": { "specialClaims": ["NCC"], "govtEligible": true } }
+      ]
+    },
+    "seatPools": [
+      { "id": "X-CS-GM", "collegeId": "X", "branchId": "CS", "seatCode": "GM", "totalSeats": 1, "availableSeats": 0 },
+      { "id": "X-CS-NCC", "collegeId": "X", "branchId": "CS", "seatCode": "NCC", "totalSeats": 1, "availableSeats": 1 }
+    ],
+    "candidates": [
+      { "id": "N1", "rank": 5, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": false, "kannadaMedium": false, "govtEligible": false, "region": null, "specialClaims": ["NCC"] },
+        "preferences": [{ "collegeId": "X", "branchId": "CS" }] },
+      { "id": "N2", "rank": 9, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": false, "kannadaMedium": false, "govtEligible": true, "region": null, "specialClaims": ["SPORTS", "NCC"] },
+        "preferences": [{ "collegeId": "X", "branchId": "CS" }] },
+      { "id": "N3", "rank": 12, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": false, "kannadaMedium": false, "govtEligible": true, "region": null, "specialClaims": [] },
+        "preferences": [{ "collegeId": "X", "branchId": "CS" }] }
+    ]
+  },
+  "expected": {
+    "decisions": [
+      ["N1", "UNALLOCATED", "NO_SEAT_AVAILABLE", null],
+      ["N2", "ALLOTTED", "SEAT_ALLOTTED", "X-CS-NCC"],
+      ["N3", "UNALLOCATED", "NO_SEAT_AVAILABLE", null]
+    ],
+    "seatsLeft": { "X-CS-GM": 0, "X-CS-NCC": 0 }
+  }
+}

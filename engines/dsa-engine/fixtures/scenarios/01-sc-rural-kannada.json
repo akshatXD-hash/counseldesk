@@ -1,0 +1,65 @@
+{
+  "name": "SC, rural and Kannada-medium quotas at one college",
+  "description": "FIXTURE, not KEA policy. Roster order GM, GMK, GMR, SCG, SCK, SCR. Shows that a rural SC candidate takes GMR before SCG because GMR is earlier in the roster.",
+  "context": {
+    "roundId": "SCN-01",
+    "academicYear": "2026-27",
+    "ruleSet": {
+      "id": "FIXTURE-KCET-LIKE",
+      "version": "1",
+      "strategy": "ORDERED_FIRST_FIT",
+      "inventoryMode": "DISJOINT_POOLS",
+      "roster": [
+        { "code": "GM", "requires": {} },
+        { "code": "GMK", "requires": { "kannadaMedium": true } },
+        { "code": "GMR", "requires": { "rural": true } },
+        { "code": "SCG", "requires": { "verticalCategory": ["SC"] } },
+        { "code": "SCK", "requires": { "verticalCategory": ["SC"], "kannadaMedium": true } },
+        { "code": "SCR", "requires": { "verticalCategory": ["SC"], "rural": true } }
+      ]
+    },
+    "seatPools": [
+      { "id": "E001-CS-GM", "collegeId": "E001", "branchId": "CS", "seatCode": "GM", "totalSeats": 1, "availableSeats": 1 },
+      { "id": "E001-CS-GMK", "collegeId": "E001", "branchId": "CS", "seatCode": "GMK", "totalSeats": 1, "availableSeats": 1 },
+      { "id": "E001-CS-GMR", "collegeId": "E001", "branchId": "CS", "seatCode": "GMR", "totalSeats": 1, "availableSeats": 1 },
+      { "id": "E001-CS-SCG", "collegeId": "E001", "branchId": "CS", "seatCode": "SCG", "totalSeats": 1, "availableSeats": 1 },
+      { "id": "E001-CS-SCR", "collegeId": "E001", "branchId": "CS", "seatCode": "SCR", "totalSeats": 1, "availableSeats": 1 },
+      { "id": "E002-CS-GM", "collegeId": "E002", "branchId": "CS", "seatCode": "GM", "totalSeats": 2, "availableSeats": 2 }
+    ],
+    "candidates": [
+      { "id": "R1", "rank": 1, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": false, "kannadaMedium": false, "govtEligible": true, "region": null, "specialClaims": [] },
+        "preferences": [{ "collegeId": "E001", "branchId": "CS" }, { "collegeId": "E002", "branchId": "CS" }] },
+      { "id": "R2", "rank": 2, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "SC", "rural": true, "kannadaMedium": false, "govtEligible": true, "region": null, "specialClaims": [] },
+        "preferences": [{ "collegeId": "E001", "branchId": "CS" }] },
+      { "id": "R3", "rank": 3, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "SC", "rural": false, "kannadaMedium": false, "govtEligible": true, "region": null, "specialClaims": [] },
+        "preferences": [{ "collegeId": "E001", "branchId": "CS" }] },
+      { "id": "R4", "rank": 4, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "SC", "rural": true, "kannadaMedium": false, "govtEligible": true, "region": null, "specialClaims": [] },
+        "preferences": [{ "collegeId": "E001", "branchId": "CS" }] },
+      { "id": "R5", "rank": 5, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": false, "kannadaMedium": true, "govtEligible": true, "region": null, "specialClaims": [] },
+        "preferences": [{ "collegeId": "E001", "branchId": "CS" }, { "collegeId": "E002", "branchId": "CS" }] },
+      { "id": "R6", "rank": 6, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": true, "kannadaMedium": false, "govtEligible": true, "region": null, "specialClaims": [] },
+        "preferences": [{ "collegeId": "E001", "branchId": "CS" }, { "collegeId": "E002", "branchId": "CS" }] },
+      { "id": "R7", "rank": 7, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "SC", "rural": false, "kannadaMedium": true, "govtEligible": true, "region": null, "specialClaims": [] },
+        "preferences": [{ "collegeId": "E001", "branchId": "CS" }] }
+    ]
+  },
+  "expected": {
+    "decisions": [
+      ["R1", "ALLOTTED", "SEAT_ALLOTTED", "E001-CS-GM"],
+      ["R2", "ALLOTTED", "SEAT_ALLOTTED", "E001-CS-GMR"],
+      ["R3", "ALLOTTED", "SEAT_ALLOTTED", "E001-CS-SCG"],
+      ["R4", "ALLOTTED", "SEAT_ALLOTTED", "E001-CS-SCR"],
+      ["R5", "ALLOTTED", "SEAT_ALLOTTED", "E001-CS-GMK"],
+      ["R6", "ALLOTTED", "SEAT_ALLOTTED", "E002-CS-GM"],
+      ["R7", "UNALLOCATED", "NO_SEAT_AVAILABLE", null]
+    ],
+    "seatsLeft": { "E001-CS-GM": 0, "E001-CS-GMK": 0, "E001-CS-GMR": 0, "E001-CS-SCG": 0, "E001-CS-SCR": 0, "E002-CS-GM": 1 }
+  }
+}

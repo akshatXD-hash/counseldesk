@@ -1,0 +1,41 @@
+{
+  "name": "Region-restricted seat (KK) skips a better-ranked candidate from another region",
+  "description": "FIXTURE, not KEA policy. GMH needs region KK. O1 (rank 15, region RK) ranks above K2 (rank 20, region KK) but cannot take the GMH seat.",
+  "context": {
+    "roundId": "SCN-02",
+    "academicYear": "2026-27",
+    "ruleSet": {
+      "id": "FIXTURE-REGION",
+      "version": "1",
+      "strategy": "ORDERED_FIRST_FIT",
+      "inventoryMode": "DISJOINT_POOLS",
+      "roster": [
+        { "code": "GM", "requires": {} },
+        { "code": "GMH", "requires": { "region": ["KK"] } }
+      ]
+    },
+    "seatPools": [
+      { "id": "E010-ME-GM", "collegeId": "E010", "branchId": "ME", "seatCode": "GM", "totalSeats": 1, "availableSeats": 1 },
+      { "id": "E010-ME-GMH", "collegeId": "E010", "branchId": "ME", "seatCode": "GMH", "totalSeats": 1, "availableSeats": 1 }
+    ],
+    "candidates": [
+      { "id": "K2", "rank": 20, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": false, "kannadaMedium": false, "govtEligible": true, "region": "KK", "specialClaims": [] },
+        "preferences": [{ "collegeId": "E010", "branchId": "ME" }] },
+      { "id": "O1", "rank": 15, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": false, "kannadaMedium": false, "govtEligible": true, "region": "RK", "specialClaims": [] },
+        "preferences": [{ "collegeId": "E010", "branchId": "ME" }] },
+      { "id": "K1", "rank": 10, "status": "ACTIVE", "currentHolding": null, "preferencesLocked": true,
+        "facts": { "verticalCategory": "GM", "rural": false, "kannadaMedium": false, "govtEligible": true, "region": "KK", "specialClaims": [] },
+        "preferences": [{ "collegeId": "E010", "branchId": "ME" }] }
+    ]
+  },
+  "expected": {
+    "decisions": [
+      ["K1", "ALLOTTED", "SEAT_ALLOTTED", "E010-ME-GM"],
+      ["O1", "UNALLOCATED", "NO_SEAT_AVAILABLE", null],
+      ["K2", "ALLOTTED", "SEAT_ALLOTTED", "E010-ME-GMH"]
+    ],
+    "seatsLeft": { "E010-ME-GM": 0, "E010-ME-GMH": 0 }
+  }
+}

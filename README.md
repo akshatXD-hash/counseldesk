@@ -232,6 +232,21 @@ SIGTERM/SIGINT stop new connections, allow bounded draining, and disconnect Mong
 See [Render health checks](https://render.com/docs/health-checks).
 This repository configuration does not itself create or deploy a Render service.
 
+### Troubleshooting startup
+
+On Render, `.env not found. Continuing without it.` is expected: the server reads
+the variables configured in the service's Environment settings. Startup failures
+now log a JSON `startup_failed` event with a safe `stage`, `code` and action message.
+No connection strings, secret values or raw driver errors are logged.
+
+Configuration codes identify the setting to correct. `MONGODB_AUTH_FAILED` means
+check database credentials/authSource; `MONGODB_UNREACHABLE` means check the cluster,
+hostname and network access; `MONGODB_PERMISSION_DENIED` means check database roles.
+`DATABASE_NOT_INITIALIZED` or `DATABASE_INDEX_MISSING` identifies the collection
+that needs initialization. Run `npm run db:init` during maintenance against the
+same database named in Render, then redeploy. Administrator accounts are not
+required for startup or public health checks.
+
 ## Implemented HTTP endpoints
 
 All body-bearing requests use `Content-Type: application/json`. Protected routes

@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { databaseConfig } from './env.js';
+import { StartupError, databaseFailure } from './startup-error.js';
 
 export async function connectDB(env = process.env) {
   const { uri, dbName } = databaseConfig(env);
@@ -10,12 +11,12 @@ export async function connectDB(env = process.env) {
     });
     const hello = await mongoose.connection.db.admin().command({ hello: 1 });
     if (!hello.setName && hello.msg !== 'isdbgrid') {
-      throw new Error('Replica set or sharded cluster required');
+      throw new StartupError('MONGODB_REPLICA_SET_REQUIRED', 'MongoDB must be a replica set or sharded cluster; use the Atlas connection string');
     }
     return mongoose.connection;
-  } catch {
+  } catch (error) {
     await mongoose.disconnect();
-    throw new Error('MongoDB connection failed. Check credentials, access, and replica-set/Atlas configuration.');
+    throw databaseFailure(error);
   }
 }
 
